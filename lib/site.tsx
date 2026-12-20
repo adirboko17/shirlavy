@@ -18,6 +18,7 @@ import {
 } from "@/lib/shop-model";
 import { lockPageScroll } from "@/lib/scroll-lock";
 import { browserCookieChoice } from "@/lib/consent";
+import { pushEvent } from "@/lib/analytics";
 
 type SiteValue = {
   shop: ShopSnapshot;
@@ -122,6 +123,11 @@ export function SiteProvider({ shop = EMPTY_SHOP, children }: { shop?: ShopSnaps
       return current.map((item) => (item.key === line.key ? { ...line, quantity: Math.min(99, item.quantity + line.quantity) } : item));
     });
     if (open) setCartOpen(true);
+    pushEvent("add_to_cart", {
+      currency: "ILS",
+      value: (Number(line.unitPrice) || 0) * (Number(line.quantity) || 1),
+      items: [{ item_name: line.name || "", price: Number(line.unitPrice) || 0, quantity: Number(line.quantity) || 1 }],
+    });
     if (!track || browserCookieChoice() !== "analytics") return;
     void fetch("/api/storely/event", {
       method: "POST",
