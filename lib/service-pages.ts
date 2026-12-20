@@ -29,6 +29,7 @@ export type ServicePageData = {
   faq: readonly { q: string; a: string }[];
   closingTitle: string;
   related: readonly { href: string; label: string; text: string }[];
+  articles?: readonly { href: string; label: string; text: string }[];
 };
 
 export const LEAD_SERVICES = [
@@ -126,6 +127,9 @@ export const LASER_PAGE: ServicePageData = {
     { href: "/rf-face", label: "טיפולי RF לפנים", text: "מיצוק, מרקם וצלקות אקנה בהתאמה אישית." },
     { href: "/microblading", label: "מיקרובליידינג ואיפור קבוע", text: "הדמיית שיער טבעית לגבות, בהתאמה למבנה הפנים." },
   ],
+  articles: [
+    { href: "/articles/laser-hair-removal-beersheba", label: "הסרת שיער בלייזר — המדריך המלא", text: "איך לייזר דיודה מסיר שיער, למי זה מתאים וכמה טיפולים צריך." },
+  ],
 };
 
 export const RF_FACE_PAGE: ServicePageData = {
@@ -199,6 +203,12 @@ export const RF_FACE_PAGE: ServicePageData = {
     { href: "/rf-body", label: "טיפולי RF לגוף", text: "מיצוק, צלוליט וסימני מתיחה בבטן, בירכיים ובזרועות." },
     { href: "/laser-hair-removal", label: "הסרת שיער בלייזר LUMÉRA", text: "טיפול בודד, בלי התחייבות לסדרה." },
     { href: "/microblading", label: "מיקרובליידינג ואיפור קבוע", text: "גבות טבעיות בהדמיית שיער מדויקת." },
+  ],
+  articles: [
+    { href: "/articles/rf-skin-tightening-beersheba", label: "מיצוק עור ב־RF — המדריך המלא", text: "איך RF ומיקרונידלינג בונים קולגן מחדש, ולמה קרמים לא מספיקים." },
+  ],
+  articles: [
+    { href: "/articles/rf-skin-tightening-beersheba", label: "מיצוק עור ב־RF — המדריך המלא", text: "איך RF ומיקרונידלינג בונים קולגן, ולמי הטיפול מתאים." },
   ],
 };
 
@@ -358,6 +368,10 @@ export const MICROBLADING_PAGE: ServicePageData = {
     { href: "/removal", label: "הסרת איפור קבוע בלייזר", text: "הבהרה או הסרה של איפור קבוע ישן או כושל." },
     { href: "/academy", label: "האקדמיה", text: "ללמוד מיקרובליידינג ואיפור קבוע משיר, מהבסיס." },
   ],
+  articles: [
+    { href: "/articles/pmu-removal-laser-beersheba", label: "הסרת איפור קבוע בלייזר — המדריך", text: "למה איפור קבוע משנה צבע, ואיך בונים גבות חדשות אחרי הסרה." },
+    { href: "/articles/how-to-choose-microblading-course", label: "איך בוחרים קורס מיקרובליידינג", text: "חושבת ללמוד את המקצוע? שבעה דברים לבדוק לפני שנרשמים." },
+  ],
 };
 
 export const LUMERA_PAGE: ServicePageData = {
@@ -441,6 +455,9 @@ export const LUMERA_PAGE: ServicePageData = {
     { href: "/revera", label: "הכירו את REVÉRA", text: "RF ומיקרונידלינג לפנים ולגוף, במכשיר אחד." },
     { href: "/rf-body", label: "טיפולי RF לגוף", text: "מיצוק, צלוליט וסימני מתיחה במכשיר REVÉRA." },
   ],
+  articles: [
+    { href: "/articles/laser-hair-removal-beersheba", label: "הסרת שיער בלייזר — המדריך המלא", text: "איך לייזר דיודה מסיר שיער, למי זה מתאים וכמה טיפולים צריך." },
+  ],
 };
 
 export const REVERA_PAGE: ServicePageData = {
@@ -514,6 +531,9 @@ export const REVERA_PAGE: ServicePageData = {
     { href: "/rf-face", label: "טיפולי RF לפנים", text: "מיצוק, מרקם וצלקות אקנה בהתאמה אישית." },
     { href: "/rf-body", label: "טיפולי RF לגוף", text: "מיצוק, צלוליט וסימני מתיחה בבטן, בירכיים ובזרועות." },
     { href: "/lumera", label: "הכירו את LUMÉRA", text: "לייזר דיודה להסרת שיער, במודל טיפול בודד." },
+  ],
+  articles: [
+    { href: "/articles/rf-skin-tightening-beersheba", label: "מיצוק עור ב־RF — המדריך המלא", text: "איך RF ומיקרונידלינג בונים קולגן מחדש, ולמה קרמים לא מספיקים." },
   ],
 };
 
