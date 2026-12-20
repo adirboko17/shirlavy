@@ -1,0 +1,69 @@
+/* Service landing pages + lead form. Reuses treatment design tokens. */
+.treatment-laser-hair-removal .treatment-hero__photo img { object-position: 68% center; }
+.treatment-rf-face .treatment-hero__photo img, .treatment-rf-body .treatment-hero__photo img { object-position: 32% center; }
+.service-device { margin-top: 28px; }
+.service-device__photo { position: relative; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: #e8dfd3; }
+.service-device__photo img { object-fit: cover; }
+.service-device figcaption { margin-top: 10px; font-size: 12px; color: #8c7762; }
+.service-disclaimer { font-size: 12px !important; }
+.service-benefits { background: #f5f1eb; }
+.service-benefits__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); }
+.service-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 28px); }
+.service-extra { background: #f5f1eb; }
+.service-extra__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.service-extra__grid p + p { margin-top: 14px; }
+.service-pricing__options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 28px); margin-bottom: 24px; }
+.service-pricing__options article { padding: clamp(20px, 2.5vw, 30px); border-radius: 18px; background: #f5f1eb; }
+.service-pricing__options h3 { font-size: 20px; font-weight: 400; margin-bottom: 8px; }
+.service-pricing__note { max-width: 640px; }
+.service-pricing__note + .service-pricing__note { margin-top: 10px; }
+.service-related__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 28px); }
+.service-related__grid a { display: block; padding: clamp(20px, 2.5vw, 30px); border-radius: 18px; background: #f5f1eb; color: var(--t-ink); transition: background .2s; }
+.service-related__grid a:hover { background: #eee6dc; }
+.service-related__grid h3 { font-size: 19px; font-weight: 400; margin-bottom: 8px; }
+.service-related__grid span { display: inline-block; margin-top: 14px; font-size: 13px; color: var(--t-clay); }
+.service-hub__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.service-hub__label { display: block; margin: 0 0 8px !important; font-size: 12px; letter-spacing: .04em; }
+.service-hub__grid h3 { font-size: 22px; }
+.academy-includes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 28px); margin-top: 28px; }
+.academy-includes article { padding: clamp(20px, 2.5vw, 30px); border-radius: 18px; background: #f5f1eb; }
+.academy-includes h3 { font-size: 19px; font-weight: 400; margin-bottom: 8px; }
+.academy-motto { margin-top: 28px; text-align: center; font-size: 13px; letter-spacing: .18em; color: var(--t-clay, #85644e); }
+
+.service-lead { padding: clamp(52px, 6vw, 80px) clamp(22px, 5vw, 64px); background: #f3efe9; }
+.service-lead__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.service-lead__intro h2 { margin: 20px 0; }
+.service-lead__note { margin-top: 18px; font-size: 15px; }
+.service-lead__note a { color: var(--t-clay); text-decoration: underline; text-underline-offset: 4px; }
+.service-lead__form { display: grid; gap: 16px; padding: clamp(22px, 3vw, 34px); border-radius: 18px; background: #fffdf9; border: 1px solid var(--t-line); }
+.service-lead__field { display: grid; gap: 7px; font-size: 13px; color: var(--t-muted); }
+.service-lead__field input, .service-lead__field select, .service-lead__field textarea {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--t-line); border-radius: 12px;
+  background: #fff; color: var(--t-ink); font: inherit; font-size: 15px;
+}
+.service-lead__field input:focus-visible, .service-lead__field select:focus-visible, .service-lead__field textarea:focus-visible {
+  outline: 2px solid var(--t-clay); outline-offset: 2px;
+}
+.service-lead__error { font-size: 12px; color: #a33b2e; }
+.service-lead__consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.6; color: var(--t-muted); cursor: pointer; }
+.service-lead__consent input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--t-clay); flex: none; }
+.service-lead__consent a { color: var(--t-clay); text-decoration: underline; text-underline-offset: 3px; }
+.service-lead__submit { justify-self: start; border: 0; cursor: pointer; font: inherit; }
+.service-lead__fineprint { font-size: 12px !important; }
+.service-lead__done { padding: clamp(22px, 3vw, 34px); border-radius: 18px; background: #fffdf9; border: 1px solid var(--t-line); }
+.service-lead__done h3 { font-size: 22px; font-weight: 400; margin: 10px 0; }
+.service-lead__mark { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--t-clay); color: #fff9ef; }
+.service-lead__edit { margin-top: 14px; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; color: var(--t-clay); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+.service-wa-fab {
+  position: fixed; bottom: 22px; inset-inline-end: 22px; z-index: 40;
+  display: none; align-items: center; gap: 9px; padding: 12px 18px; border-radius: 999px;
+  background: #2f7d4f; color: #fff; font-size: 14px; box-shadow: 0 10px 26px rgba(41, 37, 34, .22);
+}
+@media (min-width: 761px) { .service-wa-fab { display: inline-flex; } }
+
+@media (max-width: 760px) {
+  .service-benefits__grid, .service-gallery, .service-extra__grid,
+  .service-pricing__options, .service-related__grid, .service-lead__grid, .academy-includes { grid-template-columns: 1fr; }
+  .service-gallery--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -5,7 +5,8 @@ import "./globals.css";
 import "./commerce.css";
 import "./legal.css";
 // Page-specific stylesheets are imported by their own route files
-// (home.css, about.css, treatments.css, academy.css, contact.css, checkout.css)
+// (home.css, about.css, treatments.css, academy.css, contact.css, checkout.css,
+// service-pages.css)
 // so every page only downloads the CSS it actually renders.
 import { AccessibilityTools, CookiePreferences } from "@/components/legal-controls";
 import { Analytics } from "@/components/analytics";
