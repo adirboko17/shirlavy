@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import Image from "next/image";
 import { FACEBOOK_PROFILE_URL, INSTAGRAM_PROFILE_URL, TIKTOK_PROFILE_URL, YOUTUBE_PROFILE_URL } from "@/lib/data";
 import slotMap from "@/lib/slot-map.json";
 
@@ -10,10 +11,14 @@ export function Slot({
   id,
   placeholder,
   fit = "cover",
+  priority = false,
+  sizes = "(max-width: 760px) 100vw, 50vw",
 }: {
   id: string;
   placeholder?: string;
   fit?: "cover" | "contain";
+  priority?: boolean;
+  sizes?: string;
 }) {
   const src = slots[id];
   if (!src) {
@@ -36,16 +41,13 @@ export function Slot({
     );
   }
   return (
-    <img
+    <Image
       src={src}
       alt=""
-      style={{
-        position: "absolute",
-        inset: 0,
-        width: "100%",
-        height: "100%",
-        objectFit: fit,
-      }}
+      fill
+      sizes={sizes}
+      priority={priority}
+      style={{ objectFit: fit }}
     />
   );
 }
@@ -292,7 +294,7 @@ export function ResultPhotoCard({
           overflow: "hidden",
         }}
       >
-        <Slot id={slotId} placeholder={placeholder} fit="contain" />
+        <Slot id={slotId} placeholder={placeholder} fit="contain" sizes="(max-width: 760px) 50vw, 33vw" />
       </div>
       {caption ? (
         <figcaption style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, padding: "0 6px" }}>

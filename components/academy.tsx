@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { waLink } from "@/lib/data";
 import { GRADUATE_TESTIMONIALS } from "@/lib/content";
 import slotMap from "@/lib/slot-map.json";
+import Image from "next/image";
 import { ResponsiveCarousel } from "./ui";
 
 const CONSULT = waLink("היי שיר, אשמח לשמוע על הלימודים באקדמיה ולבדוק איזה מסלול מתאים לי.");
@@ -51,7 +52,7 @@ function AcademyLabel({ children }: { children: ReactNode }) {
 
 function AcademyPhoto({ slot, caption, className = "", priority = false }: { slot: keyof typeof slotMap; caption: string; className?: string; priority?: boolean }) {
   return <figure className={`academy-photo ${className}`}>
-    <div><img src={slotMap[slot]} alt={caption} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} /></div>
+    <div><Image src={slotMap[slot]} alt={caption} fill sizes="(max-width: 760px) 72vw, 33vw" priority={priority} /></div>
     <figcaption>{caption}</figcaption>
   </figure>;
 }
@@ -80,7 +81,7 @@ function AcademyHeroVideo() {
 
   return <div className="academy-hero__photo">
     {failed ? (
-      <img src={slotMap["ac-gal-0"]} alt="שיר מלמדת בשיעור באקדמיה לאיפור קבוע" />
+      <Image src={slotMap["ac-gal-0"]} alt="שיר מלמדת בשיעור באקדמיה לאיפור קבוע" fill sizes="(max-width: 760px) 100vw, 50vw" />
     ) : (
       <>
         <video
@@ -127,7 +128,7 @@ export function AcademyPage() {
       <div className="academy-hero__layout">
         <div className="academy-hero__intro">
           <AcademyLabel>האקדמיה של שיר לביא · איפור קבוע</AcademyLabel>
-          <h1>המקצוע שלך.<br /><span>העתיד שלך.</span></h1>
+          <h1>קורס מיקרובליידינג ואיפור קבוע בבאר שבע<br /><span>המקצוע שלך. העתיד שלך.</span></h1>
           <p className="academy-hero__description">גם אם את מתחילה מאפס, כאן מתחילה הדרך שלך לעולם האיפור הקבוע. ללמוד מקרוב עם שיר, בקצב שלך — מהבסיס ועד לביטחון בידיים.</p>
           <div className="academy-hero__actions"><AcademyLink href="#tracks">בואי להכיר את המסלולים</AcademyLink><a className="academy-text-link" href={CONSULT} target="_blank" rel="noopener noreferrer">לשיחה עם שיר <span aria-hidden="true">←</span></a></div>
           <ul className="academy-hero__details" aria-label="הלימודים באקדמיה"><li>קבוצות קטנות או אחת על אחת</li><li>ליווי גם אחרי הלימודים</li></ul>

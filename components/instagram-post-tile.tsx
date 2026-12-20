@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import type { InstagramWallPost } from "@/lib/instagram";
 import { IgIcon, Slot } from "./ui";
 
@@ -15,7 +17,7 @@ export function InstagramPostTile({ post, fill = false, reel = false }: { post: 
       <span className="ig-tile__media" style={fill || reel ? undefined : { aspectRatio: post.aspectRatio.replace("/", " / ") }}>
         {post.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={post.imageUrl} alt="" loading="lazy" decoding="async" draggable={false} />
+          <Image src={post.imageUrl} alt="" fill sizes="(max-width: 760px) 50vw, 25vw" draggable={false} />
         ) : post.slotId ? (
           <Slot id={post.slotId} placeholder="פוסט" />
         ) : (

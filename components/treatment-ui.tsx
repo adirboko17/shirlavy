@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useId, useState, type ReactNode } from "react";
 import slotMap from "@/lib/slot-map.json";
 
@@ -28,7 +29,7 @@ export function TreatmentHero({ label, title, text, image, caption, children, ba
             <div className="treatment-actions">{children}</div>
           </div>
           <figure className={`treatment-hero__figure${image === "brand" ? " treatment-hero__figure--brand" : ""}${cutout ? " treatment-hero__figure--cutout" : ""}`}>
-            <div className="treatment-hero__photo"><img src={image === "brand" ? "/assets/monogram-gold.png" : slotMap[image]} alt="" loading="eager" fetchPriority="high" /></div>
+            <div className="treatment-hero__photo"><Image src={image === "brand" ? "/assets/monogram-gold.png" : slotMap[image]} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" priority /></div>
             {fullBleed ? null : <figcaption>{caption}</figcaption>}
           </figure>
         </div>

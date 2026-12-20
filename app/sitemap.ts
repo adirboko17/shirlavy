@@ -3,40 +3,45 @@ import { SITE_URL } from "@/lib/data";
 import { loadShop } from "@/lib/storely";
 import { productPath } from "@/lib/shop-model";
 
-const STATIC_PATHS = [
-  "",
-  "/about",
-  "/brows",
-  "/removal",
-  "/aesthetics",
-  "/medical-aesthetics",
-  "/academy",
-  "/shop",
-  "/contact",
-  "/policies/privacy",
-  "/policies/terms",
-  "/policies/shipping",
-  "/policies/return",
-  "/policies/accessibility",
-  "/policies/cookies",
+// Static pages were updated on 2026-12-20 (metadata/schema/performance pass).
+const STATIC_PAGES: { path: string; lastModified: string; priority: number }[] = [
+  { path: "", lastModified: "2026-12-20", priority: 1 },
+  { path: "/about", lastModified: "2026-12-20", priority: 0.8 },
+  { path: "/brows", lastModified: "2026-12-20", priority: 0.9 },
+  { path: "/removal", lastModified: "2026-12-20", priority: 0.9 },
+  { path: "/aesthetics", lastModified: "2026-12-20", priority: 0.7 },
+  { path: "/academy", lastModified: "2026-12-20", priority: 0.9 },
+  { path: "/shop", lastModified: "2026-12-20", priority: 0.8 },
+  { path: "/contact", lastModified: "2026-12-20", priority: 0.7 },
+  { path: "/policies/privacy", lastModified: "2026-12-20", priority: 0.3 },
+  { path: "/policies/terms", lastModified: "2026-12-20", priority: 0.3 },
+  { path: "/policies/shipping", lastModified: "2026-12-20", priority: 0.3 },
+  { path: "/policies/return", lastModified: "2026-12-20", priority: 0.3 },
+  { path: "/policies/accessibility", lastModified: "2026-12-20", priority: 0.3 },
+  { path: "/policies/cookies", lastModified: "2026-12-20", priority: 0.3 },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const shop = await loadShop("www.shirlavy.co.il");
-  const now = new Date();
-  const entries: MetadataRoute.Sitemap = STATIC_PATHS.map((path) => ({
-    url: `${SITE_URL}${path}`,
-    lastModified: now,
-    changeFrequency: path === "" ? "weekly" : "monthly",
-    priority: path === "" ? 1 : 0.8,
+  const entries: MetadataRoute.Sitemap = STATIC_PAGES.map((page) => ({
+    url: `${SITE_URL}${page.path}`,
+    lastModified: new Date(page.lastModified),
+    changeFrequency: page.path === "" ? "weekly" : "monthly",
+    priority: page.priority,
   }));
+  // Product last-modified dates are not exposed by the store API; omit rather than fabricate.
   for (const product of shop.products) {
     entries.push({
       url: `${SITE_URL}${productPath(product, shop.products)}`,
-      lastModified: now,
       changeFrequency: "weekly",
       priority: 0.7,
     });
+  }
+  if (shop.events.length > 0) {
+    entries.push({ url: `${SITE_URL}/events`, changeFrequency: "weekly", priority: 0.6 });
+    for (const event of shop.events) {
+      entries.push({ url: `${SITE_URL}/events/${event.slug}`, changeFrequency: "weekly", priority: 0.6 });
+    }
   }
   return entries;
 }

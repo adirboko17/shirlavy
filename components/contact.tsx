@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CONTACT_TREATMENT_TOPICS, PHONE, SITE_EMAIL, waLink } from "@/lib/data";
 import slotMap from "@/lib/slot-map.json";
+import Image from "next/image";
 import { Socials } from "./ui";
 
 const TOPICS = [
@@ -40,7 +41,7 @@ export function ContactPage() {
         <div className="contact-container contact-intro__inner">
           <div>
             <span className="contact-label">יצירת קשר</span>
-            <h1 id="contact-title">בואי נדבר.</h1>
+            <h1 id="contact-title">יצירת קשר עם שיר לביא בבאר שבע</h1>
             <p className="contact-intro__subtitle">כל התחלה טובה מתחילה בשיחה אישית.</p>
           </div>
           <div className="contact-intro__aside">
@@ -124,7 +125,7 @@ export function ContactPage() {
 
           <aside className="contact-clinic" aria-label="הקליניקה ופרטי הקשר">
             <figure className="contact-clinic-figure">
-              <div className="contact-clinic-photo"><img src={slotMap["contact-clinic"]} alt="פינת הייעוץ בקליניקה של שיר לביא" loading="lazy" width={1536} height={2048} /></div>
+              <div className="contact-clinic-photo"><Image src={slotMap["contact-clinic"]} alt="פינת הייעוץ בקליניקה של שיר לביא" width={768} height={1024} sizes="(max-width: 760px) 100vw, 50vw" /></div>
               <figcaption><span className="contact-label">הקליניקה של שיר לביא</span><span>קליניקת בוטיק לנשים בלבד</span></figcaption>
             </figure>
             <dl className="contact-details">

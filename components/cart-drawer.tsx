@@ -139,7 +139,7 @@ function CartLineRow({ line, currency }: { line: CartLine; currency: Currency })
   return (
     <article className="cart-line">
       <Link href={href} onClick={site.closeCart} className="cart-line__photo" aria-label={line.name}>
-        {line.image ? <img src={line.image} alt="" /> : null}
+        {line.image ? <img src={line.image} alt="" width={96} height={96} loading="lazy" /> : null}
       </Link>
       <div className="cart-line__body">
         <div className="cart-line__top">

@@ -237,7 +237,7 @@ export function CheckoutPage() {
         <div id="checkout-summary-body" className="checkout-summary-body">
           <div className="checkout-summary-heading"><h2>ההזמנה שלך</h2><span>{count === 1 ? "פריט אחד" : `${count} פריטים`}</span><button type="button" disabled={pending} onClick={site.openCart}>עריכה</button></div>
           <ul className="summary-lines">{site.cart.map(line => <li key={line.key}>
-            <span className="summary-lines__photo">{line.image ? <img src={line.image} alt="" /> : <CommerceIcon name="bag" />}<i aria-label={`כמות: ${line.quantity}`}>{line.quantity}</i></span>
+            <span className="summary-lines__photo">{line.image ? <img src={line.image} alt="" width={96} height={96} loading="lazy" /> : <CommerceIcon name="bag" />}<i aria-label={`כמות: ${line.quantity}`}>{line.quantity}</i></span>
             <span className="summary-lines__name"><strong>{line.name}</strong>{line.detail ? <small>{line.detail}</small> : null}</span><b>{formatMoney(line.unitPrice * line.quantity, currency)}</b>
           </li>)}</ul>
           <form className="summary-codes" onSubmit={applyCodes}>

@@ -4,6 +4,7 @@ import {
   ABOUT_SECTION_SLICES,
 } from "@/lib/about-narrative";
 import { Slot } from "./ui";
+import Image from "next/image";
 
 const CHAPTER_META = [
   {
@@ -90,7 +91,7 @@ export function AboutPage() {
       </div>
 
       <section className="about-quote">
-        <img src="/assets/monogram-gold.png" alt="" />
+        <Image src="/assets/monogram-gold.png" alt="" width={72} height={72} sizes="36px" />
         <blockquote>
           <AboutNarrativeParagraphs indices={ABOUT_SECTION_SLICES.quote} />
           <footer>

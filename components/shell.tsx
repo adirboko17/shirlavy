@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { MENU_ROUTES, NAV, SITE_EMAIL, TOP_NAV, waLink } from "@/lib/data";
@@ -195,7 +196,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           <div style={{ maxWidth: 1320, margin: "0 auto", padding: "clamp(40px,6vw,72px) clamp(24px,5vw,64px) 28px", display: "flex", flexDirection: "column", gap: "clamp(40px,5vw,64px)" }}>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,200px),1fr))", gap: 40 }}>
               <div style={{ display: "flex", flexDirection: "column", gap: 20, alignItems: "flex-start" }}>
-                <img src="/assets/logo-gold.png" alt="שיר לביא אסתטיקה מתקדמת" style={{ width: 132, height: "auto" }} />
+                <Image src="/assets/logo-gold.png" alt="שיר לביא אסתטיקה מתקדמת" width={264} height={208} sizes="132px" style={{ width: 132, height: "auto" }} />
                 <span style={{ fontSize: 14, lineHeight: 1.7, color: "#5A5A5A", maxWidth: 240 }}>קליניקת בוטיק לאיפור קבוע ואסתטיקה, ואקדמיה מקצועית לנשים.</span>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
@@ -271,8 +272,8 @@ function Logo({ onDark, small }: { onDark: boolean; small?: boolean }) {
   const h = small ? 13 : 14;
   return (
     <Link href="/" aria-label="שיר לביא אסתטיקה מתקדמת, דף הבית" dir="ltr" style={{ background: "none", border: 0, padding: small ? 0 : "0 12px", cursor: "pointer", display: "flex", alignItems: "center", gap: small ? 9 : 10, flex: "none" }}>
-      <img src={onDark ? "/assets/monogram-ivory.png" : "/assets/monogram-gold.png"} alt="" style={{ width: m, height: m }} />
-      <img src={onDark ? "/assets/name-ivory.png" : "/assets/name-gold.png"} alt="" style={{ height: h, width: "auto" }} />
+      <Image src={onDark ? "/assets/monogram-ivory.png" : "/assets/monogram-gold.png"} alt="" width={60} height={60} sizes="30px" style={{ width: m, height: m }} />
+      <Image src={onDark ? "/assets/name-ivory.png" : "/assets/name-gold.png"} alt="" width={240} height={29} sizes="120px" style={{ height: h, width: "auto" }} />
     </Link>
   );
 }
