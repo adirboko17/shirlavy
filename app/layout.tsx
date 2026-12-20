@@ -11,6 +11,7 @@ import "./academy.css";
 import "./contact.css";
 import "./legal.css";
 import { AccessibilityTools, CookiePreferences } from "@/components/legal-controls";
+import { Analytics } from "@/components/analytics";
 import { SiteProvider } from "@/lib/site";
 import { Shell } from "@/components/shell";
 import { loadShop } from "@/lib/storely";
@@ -78,6 +79,26 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         telephone: `+${PHONE}`,
         image: `${SITE_URL}/assets/logo-gold.png`,
         inLanguage: "he",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "באר שבע",
+          addressCountry: "IL",
+        },
+        areaServed: "באר שבע והדרום",
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+            opens: "08:30",
+            closes: "18:00",
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Friday"],
+            opens: "08:30",
+            closes: "12:30",
+          },
+        ],
       },
     ],
   };
@@ -85,6 +106,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang="he" dir="rtl" className={heebo.variable}>
       <body className={heebo.className}>
+        <Analytics />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         <SiteProvider shop={shop}>
           <ShabbatGate>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { formatMoney, type Currency } from "@/lib/shop-model";
 import { useSite } from "@/lib/site";
+import { pushEvent } from "@/lib/analytics";
 import { CommerceIcon } from "./commerce-icon";
 
 type ReceiptLine = { title: string; quantity: number; unitPrice: number };
@@ -79,6 +80,18 @@ export function PaymentReturn() {
           currency: currencyOf(body.currency),
           lines,
         });
+        const purchaseKey = `shirlavy-purchase-${number}`;
+        if (!sessionStorage.getItem(purchaseKey)) {
+          sessionStorage.setItem(purchaseKey, "1");
+          pushEvent("purchase", {
+            transaction_id: number,
+            value: moneyOf(body.total),
+            currency: currencyOf(body.currency),
+            shipping: moneyOf(body.shipping),
+            discount: moneyOf(body.discount),
+            items: lines.map((line: ReceiptLine) => ({ item_name: line.title, price: line.unitPrice, quantity: line.quantity })),
+          });
+        }
       })
       .catch(() => setReason("לא התקבל אישור מהשרת. רענני את העמוד לפני ניסיון נוסף."));
   }, []);
