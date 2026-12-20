@@ -79,6 +79,29 @@ export default function Page() {
           </div>
         </section>
 
+        <section className="treatment-section" id="aesthetic-devices" aria-labelledby="aesthetic-devices-title">
+          <div className="treatment-container">
+            <div className="treatment-heading">
+              <div><TreatmentLabel>המכשירים של הקליניקה</TreatmentLabel><h2 id="aesthetic-devices-title">הכירו את המכשירים</h2></div>
+              <p>הטכנולוגיה שמאחורי הטיפולים — מה היא עושה, איך היא עובדת ולמי היא מתאימה.</p>
+            </div>
+            <nav className="service-related__grid service-hub__grid" aria-label="מכשירי הקליניקה">
+              <Link href="/lumera">
+                <span className="service-hub__label">LUMÉRA</span>
+                <h3>הסרת שיער בלייזר LUMÉRA</h3>
+                <p>לייזר דיודה עם קירור ספיר, במודל טיפול בודד בלי התחייבות לסדרה.</p>
+                <span>לפרטים <span aria-hidden="true">←</span></span>
+              </Link>
+              <Link href="/revera">
+                <span className="service-hub__label">REVÉRA</span>
+                <h3>טיפולי RF ומיקרונידלינג REVÉRA</h3>
+                <p>מיצוק, מרקם, צלקות אקנה, צלוליט וסימני מתיחה — לפנים ולגוף.</p>
+                <span>לפרטים <span aria-hidden="true">←</span></span>
+              </Link>
+            </nav>
+          </div>
+        </section>
+
         <LeadForm defaultService="הסרת שיער בלייזר LUMÉRA" heading="לא בטוחה איזה טיפול מתאים לך?" intro="השאירי פרטים, ושיר תחזור אלייך לשיחה אישית ולבדיקת התאמה." />
 
         <section className="treatment-closing">

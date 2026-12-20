@@ -14,6 +14,8 @@ const STATIC_PAGES: { path: string; lastModified: string; priority: number }[] =
   { path: "/rf-face", lastModified: "2026-12-20", priority: 0.9 },
   { path: "/rf-body", lastModified: "2026-12-20", priority: 0.9 },
   { path: "/microblading", lastModified: "2026-12-20", priority: 0.9 },
+  { path: "/lumera", lastModified: "2026-12-20", priority: 0.9 },
+  { path: "/revera", lastModified: "2026-12-20", priority: 0.9 },
   { path: "/academy", lastModified: "2026-12-20", priority: 0.9 },
   { path: "/shop", lastModified: "2026-12-20", priority: 0.8 },
   { path: "/contact", lastModified: "2026-12-20", priority: 0.7 },

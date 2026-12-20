@@ -1,6 +1,6 @@
 /* Service landing pages + lead form. Reuses treatment design tokens. */
-.treatment-laser-hair-removal .treatment-hero__photo img { object-position: 68% center; }
-.treatment-rf-face .treatment-hero__photo img, .treatment-rf-body .treatment-hero__photo img { object-position: 32% center; }
+.treatment-laser-hair-removal .treatment-hero__photo img, .treatment-lumera .treatment-hero__photo img { object-position: 68% center; }
+.treatment-rf-face .treatment-hero__photo img, .treatment-rf-body .treatment-hero__photo img, .treatment-revera .treatment-hero__photo img { object-position: 32% center; }
 .service-device { margin-top: 28px; }
 .service-device__photo { position: relative; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: #e8dfd3; }
 .service-device__photo img { object-fit: cover; }
