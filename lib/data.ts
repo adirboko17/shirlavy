@@ -7,6 +7,7 @@ export const SITE_DESCRIPTION = "שיר לביא אסתטיקה מתקדמת. ק
 export const INSTAGRAM_PROFILE_URL = "https://www.instagram.com/shir_aesthetics/";
 export const FACEBOOK_PROFILE_URL = "https://www.facebook.com/lavyshir";
 export const TIKTOK_PROFILE_URL = "https://www.tiktok.com/@shir_lavy";
+export const YOUTUBE_PROFILE_URL = "https://www.youtube.com/@shirlavy";
 export const INSTAGRAM_HANDLE = "@shir_aesthetics";
 
 export const CATS = {

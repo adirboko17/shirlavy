@@ -85,6 +85,12 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           addressCountry: "IL",
         },
         areaServed: "באר שבע והדרום",
+        sameAs: [
+          "https://www.instagram.com/shir_aesthetics/",
+          "https://www.facebook.com/lavyshir",
+          "https://www.tiktok.com/@shir_lavy",
+          "https://www.youtube.com/@shirlavy",
+        ],
         openingHoursSpecification: [
           {
             "@type": "OpeningHoursSpecification",

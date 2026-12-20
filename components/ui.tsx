@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { FACEBOOK_PROFILE_URL, INSTAGRAM_PROFILE_URL, TIKTOK_PROFILE_URL } from "@/lib/data";
+import { FACEBOOK_PROFILE_URL, INSTAGRAM_PROFILE_URL, TIKTOK_PROFILE_URL, YOUTUBE_PROFILE_URL } from "@/lib/data";
 import slotMap from "@/lib/slot-map.json";
 
 const slots = slotMap as Record<string, string>;
@@ -330,11 +330,21 @@ export function TtIcon() {
   );
 }
 
+
+export function YtIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d="M21.6 7.2a2.8 2.8 0 00-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.8 2.8 0 00-2 2A29.2 29.2 0 002 12a29.2 29.2 0 00.4 4.8 2.8 2.8 0 002 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.8 2.8 0 002-2A29.2 29.2 0 0022 12a29.2 29.2 0 00-.4-4.8zM10 15.2V8.8L15.5 12 10 15.2z" />
+    </svg>
+  );
+}
+
 export function Socials() {
   const items = [
     { label: "Instagram", href: INSTAGRAM_PROFILE_URL, icon: <IgIcon /> },
     { label: "Facebook", href: FACEBOOK_PROFILE_URL, icon: <FbIcon /> },
     { label: "TikTok", href: TIKTOK_PROFILE_URL, icon: <TtIcon /> },
+    { label: "YouTube", href: YOUTUBE_PROFILE_URL, icon: <YtIcon /> },
   ];
   return (
     <div style={{ display: "flex", gap: 10 }}>
