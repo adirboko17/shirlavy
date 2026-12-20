@@ -3,6 +3,9 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { waLink } from "@/lib/data";
 import { GRADUATE_TESTIMONIALS } from "@/lib/content";
+import { LeadForm } from "./lead-form";
+import { TreatmentFaq } from "./treatment-ui";
+import Link from "next/link";
 import slotMap from "@/lib/slot-map.json";
 import Image from "next/image";
 import { ResponsiveCarousel } from "./ui";
@@ -216,6 +219,46 @@ export function AcademyPage() {
           <div className="academy-testimonials__quote" aria-live="polite" aria-atomic="true"><figure key={quote}><blockquote>״{testimonial.q}״</blockquote><figcaption><strong>{testimonial.name}</strong><span>{testimonial.meta}</span></figcaption></figure></div>
           <div className="academy-testimonials__controls"><button type="button" aria-label="ההמלצה הקודמת" onClick={() => setQuote(current => (current - 1 + GRADUATE_TESTIMONIALS.length) % GRADUATE_TESTIMONIALS.length)}>→</button><span>{quote + 1} / {GRADUATE_TESTIMONIALS.length}</span><button type="button" aria-label="ההמלצה הבאה" onClick={() => setQuote(current => (current + 1) % GRADUATE_TESTIMONIALS.length)}>←</button></div>
         </div>
+      </div>
+    </section>
+
+    <section className="academy-section academy-includes-section">
+      <div className="academy-container">
+        <div className="academy-section-heading"><div><AcademyLabel>מה כוללת ההכשרה</AcademyLabel><h2>מקצוע, לא סדנה.</h2></div><p>האקדמיה היא מסגרת להכשרה מקצועית מלאה — ידע, טכניקה וביטחון לצאת לדרך עצמאית.</p></div>
+        <div className="academy-includes">
+          {[
+            ["חוברת לימוד מקיפה", "חוברת לימוד של כ־60 עמודים בעברית, שמלווה אותך לאורך הקורס וגם אחריו."],
+            ["סילבוס מיקרובליידינג Silver", "תוכנית לימודים מובנית במיקרובליידינג, מהבסיס ועד לעבודה מעשית על מודליסטית."],
+            ["תעודת סיום", "בסיום ההכשרה והמבחן המעשי האישי מקבלים תעודת סיום של האקדמיה."],
+            ["ליווי ללא הגבלת זמן", "הליווי המקצועי והאישי של שיר ממשיך גם אחרי סיום הקורס — שאלות, התייעצויות וחיזוק הביטחון."],
+          ].map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}
+        </div>
+        <p className="academy-motto" dir="ltr">KNOWLEDGE • TECHNIQUE • CONFIDENCE</p>
+        <p className="academy-motto" dir="ltr">More than Beauty, It&apos;s a Profession</p>
+      </div>
+    </section>
+
+    <div className="treatment-page">
+    <TreatmentFaq items={[
+      { q: "צריך ניסיון קודם כדי להירשם?", a: "לא. ההכשרה בנויה שלב אחר שלב ומתאימה גם למתחילות מאפס, עם ליווי אישי של שיר לאורך כל הדרך." },
+      { q: "מה ההבדל בין המסלול האישי לקבוצתי?", a: "במסלול האישי הלימודים מתקיימים אחת על אחת, בקצב שלך. במסלול הקבוצתי לומדים בקבוצות קטנות ואינטימיות, והמבחן המעשי בסיום מתקיים באופן פרטני. בשני המסלולים הליווי ממשיך גם אחרי הקורס." },
+      { q: "כמה זמן נמשך הקורס ומתי הוא נפתח?", a: "משך ההכשרה ומועדי הפתיחה משתנים לפי המסלול. לפרטים מדויקים ולבדיקת התאמה, השאירי פרטים או כתבי לשיר בוואטסאפ." },
+      { q: "מה מקבלים בסיום ההכשרה?", a: "תעודת סיום של האקדמיה, חוברת לימוד מקיפה, וליווי מקצועי ואישי ללא הגבלת זמן גם לאחר סיום הקורס." },
+      { q: "איפה מתקיימים הלימודים?", a: "באקדמיה של שיר לביא בבאר שבע. הכתובת המדויקת נמסרת עם אישור ההרשמה." },
+      { q: "איך נרשמים?", a: "מתחילות בשיחה אישית עם שיר: מכירות, בודקות איזה מסלול מתאים לך, ומקבלות את כל הפרטים. אפשר להשאיר פרטים בטופס או לכתוב בוואטסאפ." },
+    ]} />
+
+    <LeadForm defaultService="קורס מיקרובליידינג — האקדמיה" heading="רוצה לשמוע על הקורס?" intro="השאירי פרטים, ושיר תחזור אלייך לשיחה אישית על המסלולים ומועדי הפתיחה." />
+    </div>
+
+    <section className="academy-section academy-related">
+      <div className="academy-container">
+        <div className="academy-section-heading"><div><AcademyLabel>לפני שמחליטים</AcademyLabel><h2>להכיר את העבודה מקרוב</h2></div></div>
+        <nav className="service-related__grid" aria-label="קישורים נוספים">
+          <Link href="/microblading"><h3>מיקרובליידינג ואיפור קבוע</h3><p>השיטות, התהליך ועבודות מהקליניקה.</p><span>לפרטים <span aria-hidden="true">←</span></span></Link>
+          <Link href="/brows"><h3>גלריית טיפולי הגבות</h3><p>לפני ואחרי מעבודות הקליניקה.</p><span>לפרטים <span aria-hidden="true">←</span></span></Link>
+          <Link href="/removal"><h3>הסרת איפור קבוע בלייזר</h3><p>חלק מהידע המקצועי: להבין גם תיקון והסרה.</p><span>לפרטים <span aria-hidden="true">←</span></span></Link>
+        </nav>
       </div>
     </section>
 

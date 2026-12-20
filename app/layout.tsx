@@ -7,6 +7,7 @@ import "./checkout.css";
 import "./home.css";
 import "./about.css";
 import "./treatments.css";
+import "./service-pages.css";
 import "./academy.css";
 import "./contact.css";
 import "./legal.css";
