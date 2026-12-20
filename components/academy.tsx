@@ -258,6 +258,7 @@ export function AcademyPage() {
           <Link href="/microblading"><h3>מיקרובליידינג ואיפור קבוע</h3><p>השיטות, התהליך ועבודות מהקליניקה.</p><span>לפרטים <span aria-hidden="true">←</span></span></Link>
           <Link href="/brows"><h3>גלריית טיפולי הגבות</h3><p>לפני ואחרי מעבודות הקליניקה.</p><span>לפרטים <span aria-hidden="true">←</span></span></Link>
           <Link href="/removal"><h3>הסרת איפור קבוע בלייזר</h3><p>חלק מהידע המקצועי: להבין גם תיקון והסרה.</p><span>לפרטים <span aria-hidden="true">←</span></span></Link>
+          <Link href="/articles/how-to-choose-microblading-course"><h3>איך בוחרים קורס מיקרובליידינג</h3><p>המדריך המלא: מה לבדוק לפני שנרשמים לקורס.</p><span>לקריאה <span aria-hidden="true">←</span></span></Link>
         </nav>
       </div>
     </section>
