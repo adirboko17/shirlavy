@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/data";
 import { loadShop } from "@/lib/storely";
 import { productPath } from "@/lib/shop-model";
+import { ARTICLES } from "@/lib/articles";
 
 // Static pages were updated on 2026-12-20 (metadata/schema/performance pass).
 const STATIC_PAGES: { path: string; lastModified: string; priority: number }[] = [
@@ -18,6 +19,7 @@ const STATIC_PAGES: { path: string; lastModified: string; priority: number }[] =
   { path: "/revera", lastModified: "2026-12-20", priority: 0.9 },
   { path: "/academy", lastModified: "2026-12-20", priority: 0.9 },
   { path: "/shop", lastModified: "2026-12-20", priority: 0.8 },
+  { path: "/articles", lastModified: "2026-12-20", priority: 0.8 },
   { path: "/contact", lastModified: "2026-12-20", priority: 0.7 },
   { path: "/policies/privacy", lastModified: "2026-12-20", priority: 0.3 },
   { path: "/policies/terms", lastModified: "2026-12-20", priority: 0.3 },
@@ -35,6 +37,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: page.path === "" ? "weekly" : "monthly",
     priority: page.priority,
   }));
+  for (const article of ARTICLES) {
+    entries.push({
+      url: `${SITE_URL}/articles/${article.slug}`,
+      lastModified: new Date(article.dateModified),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    });
+  }
   // Product last-modified dates are not exposed by the store API; omit rather than fabricate.
   for (const product of shop.products) {
     entries.push({
