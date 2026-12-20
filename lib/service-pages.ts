@@ -207,9 +207,6 @@ export const RF_FACE_PAGE: ServicePageData = {
   articles: [
     { href: "/articles/rf-skin-tightening-beersheba", label: "מיצוק עור ב־RF — המדריך המלא", text: "איך RF ומיקרונידלינג בונים קולגן מחדש, ולמה קרמים לא מספיקים." },
   ],
-  articles: [
-    { href: "/articles/rf-skin-tightening-beersheba", label: "מיצוק עור ב־RF — המדריך המלא", text: "איך RF ומיקרונידלינג בונים קולגן, ולמי הטיפול מתאים." },
-  ],
 };
 
 export const RF_BODY_PAGE: ServicePageData = {
@@ -283,6 +280,9 @@ export const RF_BODY_PAGE: ServicePageData = {
     { href: "/rf-face", label: "טיפולי RF לפנים", text: "מיצוק, מרקם וצלקות אקנה בהתאמה אישית." },
     { href: "/laser-hair-removal", label: "הסרת שיער בלייזר LUMÉRA", text: "טיפול בודד, בלי התחייבות לסדרה." },
     { href: "/microblading", label: "מיקרובליידינג ואיפור קבוע", text: "גבות טבעיות בהדמיית שיער מדויקת." },
+  ],
+  articles: [
+    { href: "/articles/rf-skin-tightening-beersheba", label: "מיצוק עור ב־RF — המדריך המלא", text: "מיצוק בטן וירכיים, סימני מתיחה וצלוליט — המדריך המלא." },
   ],
 };
 
