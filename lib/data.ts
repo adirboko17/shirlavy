@@ -238,8 +238,12 @@ export const TOP_NAV: {
   {
     label: "טיפולים",
     kids: [
+      { href: "/microblading", label: "מיקרובליידינג ואיפור קבוע" },
       { href: "/brows", label: "טיפולי גבות" },
       { href: "/removal", label: "הסרת איפור קבוע" },
+      { href: "/laser-hair-removal", label: "הסרת שיער בלייזר" },
+      { href: "/rf-face", label: "טיפולי RF לפנים" },
+      { href: "/rf-body", label: "טיפולי RF לגוף" },
       { href: "/aesthetics", label: "טיפולי אסתטיקה" },
     ],
   },

@@ -1,29 +1,91 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
-import { AestheticsPage } from "@/components/treatments";
+import { waLink } from "@/lib/data";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
-import "./coming-soon.css";
+import { TreatmentHero, TreatmentLabel, TreatmentCta } from "@/components/treatment-ui";
+import { LeadForm } from "@/components/lead-form";
 
-// Switch to false at launch. The original page and its content remain intact.
-const AESTHETICS_COMING_SOON = true;
+export const metadata: Metadata = pageMetadata({
+  path: "/aesthetics",
+  title: "טיפולי אסתטיקה בבאר שבע | שיר לביא",
+  description: "טיפולי אסתטיקה מתקדמת בבאר שבע: הסרת שיער בלייזר LUMÉRA, טיפולי RF ומיקרונידלינג REVÉRA לפנים ולגוף, בהתאמה אישית ובדיקת התאמה לפני כל טיפול.",
+  image: "/assets/devices/devices-duo.webp",
+});
 
-export const metadata: Metadata = pageMetadata({ path: "/aesthetics", title: "טיפולי אסתטיקה בבאר שבע | שיר לביא", description: "טיפולי אסתטיקה מתקדמת של שיר לביא בבאר שבע — העמוד בבנייה וכל הפרטים יעלו כאן בקרוב." });
+const SERVICES = [
+  {
+    href: "/laser-hair-removal",
+    label: "LUMÉRA",
+    title: "הסרת שיער בלייזר",
+    text: "טיפול בודד, בלי התחייבות לסדרה. אזור אחד, שלושה אזורים או גוף מלא — בהתאמה לגוון העור ולסוג השיער.",
+  },
+  {
+    href: "/rf-face",
+    label: "REVÉRA · פנים",
+    title: "טיפולי RF לפנים",
+    text: "מיצוק והידוק עור, שיפור מרקם, קמטוטים וצלקות אקנה, בתוכנית אישית לאחר בדיקת התאמה.",
+  },
+  {
+    href: "/rf-body",
+    label: "REVÉRA · גוף",
+    title: "טיפולי RF לגוף",
+    text: "מיצוק, שיפור מראה צלוליט וסימני מתיחה בבטן, בירכיים, בישבן ובזרועות.",
+  },
+  {
+    href: "/medical-aesthetics",
+    label: "בידי רופא מוסמך",
+    title: "אסתטיקה רפואית",
+    text: "טיפולי אסתטיקה רפואית בקליניקה, לאחר ייעוץ והתאמה אישית.",
+  },
+] as const;
 
 export default function Page() {
-  if (AESTHETICS_COMING_SOON) {
-    return <><JsonLd data={breadcrumbSchema([["ראשי", "/"], ["טיפולי אסתטיקה", "/aesthetics"]])} /><section className="aesthetics-coming-soon" aria-labelledby="aesthetics-coming-soon-title">
-      <div className="aesthetics-coming-soon__content">
-        <div className="aesthetics-coming-soon__brand">
-          <Image src="/assets/logo-gold.png" alt="שיר לביא אסתטיקה מתקדמת" width={440} height={347} sizes="220px" priority />
-        </div>
-        <span className="aesthetics-coming-soon__label">טיפולי אסתטיקה</span>
-        <h1 id="aesthetics-coming-soon-title">טיפולי אסתטיקה בבאר שבע — בקרוב.</h1>
-        <p>משהו יפה בדרך.<br />כל הפרטים על טיפולי האסתטיקה יעלו כאן בקרוב.</p>
-        <Link className="aesthetics-coming-soon__back" href="/">בחזרה לעמוד הבית <span aria-hidden="true">←</span></Link>
+  return (
+    <>
+      <JsonLd data={breadcrumbSchema([["ראשי", "/"], ["טיפולי אסתטיקה", "/aesthetics"]])} />
+      <div className="treatment-page treatment-aesthetics">
+        <TreatmentHero
+          label="טיפולי אסתטיקה"
+          title={<>טיפולי אסתטיקה בבאר שבע<em>להרגיש טוב. להישאר את.</em></>}
+          text="טיפולים לעור ולגוף במכשור המתקדם של הקליניקה — LUMÉRA להסרת שיער ו־REVÉRA לטיפולי RF ומיקרונידלינג. כל טיפול מתחיל בבדיקת התאמה אישית."
+          image="devices-duo"
+          fullBleed
+          caption="LUMÉRA ו־REVÉRA · מכשור הקליניקה"
+        >
+          <TreatmentCta href={waLink("היי שיר, אשמח לייעוץ לגבי טיפולי אסתטיקה.")}>לשיחת ייעוץ</TreatmentCta>
+          <a className="treatment-link" href="#aesthetic-services">להכיר את הטיפולים <span aria-hidden="true">↓</span></a>
+        </TreatmentHero>
+
+        <section className="treatment-section" id="aesthetic-services" aria-labelledby="aesthetic-services-title">
+          <div className="treatment-container">
+            <div className="treatment-heading">
+              <div><TreatmentLabel>הטיפולים בקליניקה</TreatmentLabel><h2 id="aesthetic-services-title">בחרי את הטיפול שלך</h2></div>
+              <p>כל טיפול בעמוד משלו — עם הסבר מלא, שאלות נפוצות ובדיקת התאמה.</p>
+            </div>
+            <nav className="service-related__grid service-hub__grid" aria-label="טיפולי אסתטיקה">
+              {SERVICES.map((service) => (
+                <Link key={service.href} href={service.href}>
+                  <span className="service-hub__label">{service.label}</span>
+                  <h3>{service.title}</h3>
+                  <p>{service.text}</p>
+                  <span>לפרטים <span aria-hidden="true">←</span></span>
+                </Link>
+              ))}
+            </nav>
+            <p className="service-disclaimer">כל טיפול מותנה בתשאול בריאותי ובדיקת התאמה לטיפול. התוצאות משתנות מאישה לאישה.</p>
+          </div>
+        </section>
+
+        <LeadForm defaultService="הסרת שיער בלייזר LUMÉRA" heading="לא בטוחה איזה טיפול מתאים לך?" intro="השאירי פרטים, ושיר תחזור אלייך לשיחה אישית ולבדיקת התאמה." />
+
+        <section className="treatment-closing">
+          <div className="treatment-container">
+            <div><TreatmentLabel>שיר לביא · הקליניקה בבאר שבע</TreatmentLabel><h2>נתחיל בשיחה אישית.</h2></div>
+            <TreatmentCta href={waLink("היי שיר, אשמח לייעוץ ללא עלות לגבי טיפולי אסתטיקה.")}>בואי נדבר על הטיפול</TreatmentCta>
+          </div>
+        </section>
       </div>
-    </section></>;
-  }
-  return <AestheticsPage />;
+    </>
+  );
 }

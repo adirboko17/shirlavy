@@ -13,10 +13,11 @@ import { InstagramWall } from "./instagram-wall";
 import { ResponsiveCarousel, ResultPhotoCard, Slot } from "./ui";
 
 const TREATMENTS = [
-  ["01", "מיקרובליידינג", "MICROBLADING", "הדמיית שיער בגבות בטכניקה טבעית, בכיוון צמיחת השערה.", "/brows"],
+  ["01", "מיקרובליידינג", "MICROBLADING", "הדמיית שיער בגבות בטכניקה טבעית, בכיוון צמיחת השערה.", "/microblading"],
   ["02", "הצללת פודרה ושיטה משולבת", "POWDER & COMBINATION", "מראה רך ומוגדר, בהתאמה למבנה הפנים ולסוג העור.", "/brows"],
   ["03", "הסרת איפור קבוע בלייזר", "LASER REMOVAL", "טיפול מותאם אישית להסרת איפור קבוע ישן, כושל או לא רצוי.", "/removal"],
-  ["04", "טיפולי אסתטיקה מתקדמים", "ADVANCED AESTHETICS", "הסרת שיער בלייזר, מיצוק והידוק העור ואסתטיקה רפואית.", "/aesthetics"],
+  ["04", "הסרת שיער בלייזר LUMÉRA", "LASER HAIR REMOVAL", "טיפול בודד, בלי התחייבות לסדרה. אזור אחד, שלושה אזורים או גוף מלא.", "/laser-hair-removal"],
+  ["05", "טיפולי RF REVÉRA", "RF & MICRONEEDLING", "מיצוק, צלוליט וסימני מתיחה לפנים ולגוף, בהתאמה אישית.", "/rf-body"],
 ] as const;
 
 const ACADEMY = [
