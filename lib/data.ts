@@ -225,6 +225,7 @@ export const NAV = [
   ["/removal", "הסרת איפור קבוע"],
   ["/aesthetics", "טיפולי אסתטיקה"],
   ["/shop", "חנות"],
+  ["/articles", "מאמרים"],
   ["/contact", "יצירת קשר"],
 ] as const;
 
@@ -249,6 +250,7 @@ export const TOP_NAV: {
   },
   { href: "/academy", label: "האקדמיה" },
   { href: "/shop", label: "חנות" },
+  { href: "/articles", label: "מאמרים" },
   { href: "/contact", label: "יצירת קשר" },
 ];
 
