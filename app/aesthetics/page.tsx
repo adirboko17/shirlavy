@@ -5,6 +5,8 @@ import { JsonLd } from "@/components/json-ld";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { TreatmentHero, TreatmentLabel, TreatmentCta } from "@/components/treatment-ui";
 import { LeadForm } from "@/components/lead-form";
+import "../treatments.css";
+import "../service-pages.css";
 
 export const metadata: Metadata = pageMetadata({
   path: "/aesthetics",

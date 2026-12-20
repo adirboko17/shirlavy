@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BrowsPage } from "@/components/brows";
+import "../treatments.css";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbSchema, pageMetadata, serviceSchema } from "@/lib/seo";
 

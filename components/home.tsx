@@ -5,11 +5,13 @@ import Image from "next/image";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useSite } from "@/lib/site";
 import { ProductCard } from "./product-card";
-import { StoreQuiz } from "./store-quiz";
+import dynamic from "next/dynamic";
+// Below-the-fold interactive sections: split into async chunks (SSR kept for the wall).
+const StoreQuiz = dynamic(() => import("./store-quiz").then((m) => m.StoreQuiz));
+const InstagramWall = dynamic(() => import("./instagram-wall").then((m) => m.InstagramWall));
 import { GRADUATE_TESTIMONIALS } from "@/lib/content";
 import type { InstagramWallData } from "@/lib/instagram";
 import { INSTAGRAM_HANDLE, INSTAGRAM_PROFILE_URL } from "@/lib/data";
-import { InstagramWall } from "./instagram-wall";
 import { ResponsiveCarousel, ResultPhotoCard, Slot } from "./ui";
 
 const TREATMENTS = [
@@ -91,10 +93,42 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
 
   useEffect(() => {
     let timer = 0;
-    const start = () => { timer = window.setTimeout(() => setVideoReady(true), 500); };
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
-    return () => { window.removeEventListener("load", start); window.clearTimeout(timer); };
+    let idleId = 0;
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      cleanup();
+      setVideoReady(true);
+    };
+    const cleanup = () => {
+      window.removeEventListener("load", onLoad);
+      window.removeEventListener("pointerdown", start);
+      window.removeEventListener("scroll", start);
+      if (idleId && "cancelIdleCallback" in window) (window as unknown as { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(idleId);
+      window.clearTimeout(timer);
+    };
+    const onLoad = () => {
+      // Desktop keeps the previous behaviour (video shortly after load).
+      // On mobile the hero image is the LCP element: keep the 1.4MB video off
+      // the network until the browser is idle (or the user interacts), so it
+      // cannot compete with the LCP image on throttled connections.
+      if (window.matchMedia("(max-width: 759px)").matches) {
+        const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+        if (ric) {
+          idleId = ric(start, { timeout: 4000 });
+        } else {
+          timer = window.setTimeout(start, 3000);
+        }
+        window.addEventListener("pointerdown", start, { once: true, passive: true });
+        window.addEventListener("scroll", start, { once: true, passive: true });
+      } else {
+        timer = window.setTimeout(start, 500);
+      }
+    };
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad, { once: true });
+    return cleanup;
   }, []);
 
   useEffect(() => {
@@ -166,7 +200,6 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
             loop
             playsInline
             preload="none"
-            poster="/slots/home-hero-main.webp"
             aria-hidden
             controls={false}
             disablePictureInPicture

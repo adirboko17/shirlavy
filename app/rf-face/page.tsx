@@ -4,6 +4,8 @@ import { ServicePage } from "@/components/service-page";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbSchema, pageMetadata, serviceSchema } from "@/lib/seo";
 import slotMap from "@/lib/slot-map.json";
+import "../treatments.css";
+import "../service-pages.css";
 
 const page = RF_FACE_PAGE;
 

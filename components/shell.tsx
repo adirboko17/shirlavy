@@ -8,8 +8,11 @@ import { MENU_ROUTES, NAV, SITE_EMAIL, TOP_NAV, waLink } from "@/lib/data";
 import { useSite } from "@/lib/site";
 import { pageScrollY } from "@/lib/scroll-lock";
 import { MenuButton, MobileMenu } from "./mobile-menu";
-import { CartDrawer } from "./cart-drawer";
-import { StorePopups } from "./store-popups";
+import dynamic from "next/dynamic";
+// Cart drawer and store popups are interaction-only UI (closed on first paint):
+// load their code lazily so it stays out of the initial bundle on every page.
+const CartDrawer = dynamic(() => import("./cart-drawer").then((m) => m.CartDrawer), { ssr: false });
+const StorePopups = dynamic(() => import("./store-popups").then((m) => m.StorePopups), { ssr: false });
 import { Socials } from "./ui";
 import { LegalLinks } from "./legal-controls";
 

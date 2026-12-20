@@ -139,7 +139,7 @@ function ProductDetails({ slug }: { slug: string }) {
       <div className="product-layout">
         <div className="product-gallery">
           <div className="product-gallery__main">
-            {current ? <Image key={current} src={current} alt={product.name} fill sizes="(max-width: 760px) 100vw, 560px" priority className="product-gallery__image" /> : <CommerceIcon name="bag" width="80" height="80" />}
+            {current ? <Image key={current} src={current} alt={product.name} fill sizes="(max-width: 760px) 100vw, 560px" priority fetchPriority="high" className="product-gallery__image" /> : <CommerceIcon name="bag" width="80" height="80" />}
             {product.tag ? <span className="product-gallery__tag">{product.tag}</span> : null}
             <span className="product-gallery__signature" aria-hidden="true">SHIR LAVY · THE COLLECTION</span>
             {photos.length > 1 ? <span className="product-gallery__count" dir="ltr">{image + 1} / {photos.length}</span> : null}
