@@ -95,18 +95,19 @@ export function Analytics() {
 
   useEffect(() => {
     if (!pathname) return;
-    if (pathname.startsWith("/shop/") && pathname.length > "/shop/".length) {
-      pushEvent("view_item", { item_id: decodeURIComponent(pathname.slice("/shop/".length)), page_path: pathname });
-    }
+    // view_item is pushed by ProductDetails with the catalog product UUID (content_ids).
     if (pathname === "/checkout") {
       try {
         const raw = localStorage.getItem("shirlavy-cart");
-        const cart = raw ? (JSON.parse(raw) as Array<{ name?: string; unitPrice?: number; quantity?: number }>) : [];
+        const cart = raw ? (JSON.parse(raw) as Array<{ productId?: string; name?: string; unitPrice?: number; quantity?: number }>) : [];
         const value = cart.reduce((sum, item) => sum + (Number(item.unitPrice) || 0) * (Number(item.quantity) || 0), 0);
+        const contentIds = Array.from(new Set(cart.map((item) => item.productId || "").filter(Boolean)));
         pushEvent("begin_checkout", {
           value,
           currency: "ILS",
-          items: cart.map((item) => ({ item_name: item.name || "", price: Number(item.unitPrice) || 0, quantity: Number(item.quantity) || 1 })),
+          content_ids: contentIds,
+          content_type: "product",
+          items: cart.map((item) => ({ item_id: item.productId || "", item_name: item.name || "", price: Number(item.unitPrice) || 0, quantity: Number(item.quantity) || 1 })),
         });
       } catch {
         pushEvent("begin_checkout", { currency: "ILS" });

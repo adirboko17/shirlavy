@@ -7,7 +7,7 @@ import { useSite } from "@/lib/site";
 import { pushEvent } from "@/lib/analytics";
 import { CommerceIcon } from "./commerce-icon";
 
-type ReceiptLine = { title: string; quantity: number; unitPrice: number };
+type ReceiptLine = { title: string; quantity: number; unitPrice: number; productId?: string };
 
 type Receipt = {
   orderNumber: string;
@@ -56,18 +56,30 @@ export function PaymentReturn() {
           setReason(typeof body?.reason === "string" ? body.reason : "לא הצלחנו לאשר את התשלום.");
           return;
         }
+        const cartSnapshot: Array<{ productId: string; name: string }> = (() => {
+          try {
+            const raw = localStorage.getItem("shirlavy-cart");
+            const parsed = raw ? (JSON.parse(raw) as Array<{ productId?: unknown; name?: unknown }>) : [];
+            return Array.isArray(parsed)
+              ? parsed.flatMap((item) => (typeof item?.productId === "string" && item.productId ? [{ productId: item.productId, name: typeof item.name === "string" ? item.name : "" }] : []))
+              : [];
+          } catch {
+            return [];
+          }
+        })();
         localStorage.setItem("shirlavy-cart", "[]");
         site.clearCart();
         site.closeCart();
         const lines = Array.isArray(body.lines)
           ? body.lines.flatMap((item: unknown) => {
               if (!item || typeof item !== "object") return [];
-              const row = item as { title?: unknown; quantity?: unknown; unitPrice?: unknown };
+              const row = item as { title?: unknown; quantity?: unknown; unitPrice?: unknown; productId?: unknown };
               const title = typeof row.title === "string" ? row.title.trim() : "";
               const quantity = Number(row.quantity);
               const unitPrice = moneyOf(row.unitPrice);
               if (!title || !Number.isInteger(quantity) || quantity < 1) return [];
-              return [{ title, quantity, unitPrice }];
+              const productId = typeof row.productId === "string" && row.productId ? row.productId : cartSnapshot.find((entry) => entry.name === title)?.productId;
+              return [{ title, quantity, unitPrice, ...(productId ? { productId } : {}) }];
             })
           : [];
         setReceipt({
@@ -83,13 +95,16 @@ export function PaymentReturn() {
         const purchaseKey = `shirlavy-purchase-${number}`;
         if (!sessionStorage.getItem(purchaseKey)) {
           sessionStorage.setItem(purchaseKey, "1");
+          const contentIds = Array.from(new Set(lines.map((line: ReceiptLine) => line.productId || "").filter(Boolean)));
           pushEvent("purchase", {
             transaction_id: number,
             value: moneyOf(body.total),
             currency: currencyOf(body.currency),
             shipping: moneyOf(body.shipping),
             discount: moneyOf(body.discount),
-            items: lines.map((line: ReceiptLine) => ({ item_name: line.title, price: line.unitPrice, quantity: line.quantity })),
+            content_ids: contentIds.length ? contentIds : Array.from(new Set(cartSnapshot.map((entry) => entry.productId))),
+            content_type: "product",
+            items: lines.map((line: ReceiptLine) => ({ item_id: line.productId || "", item_name: line.title, price: line.unitPrice, quantity: line.quantity })),
           });
         }
       })
