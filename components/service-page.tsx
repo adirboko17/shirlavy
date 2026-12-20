@@ -123,6 +123,19 @@ export function ServicePage({ page }: { page: ServicePageData }) {
         <TreatmentFaq items={page.faq} />
       </div>
 
+      {page.articles ? (
+        <section className="treatment-section service-articles" aria-labelledby={`${prefix}-articles-title`}>
+          <div className="treatment-container">
+            <div className="treatment-heading"><div><TreatmentLabel>קריאה נוספת</TreatmentLabel><h2 id={`${prefix}-articles-title`}>לקרוא לפני שמחליטים</h2></div></div>
+            <nav className="service-related__grid" aria-label="מאמרים קשורים">
+              {page.articles.map((item) => (
+                <Link key={item.href} href={item.href}><h3>{item.label}</h3><p>{item.text}</p><span>לקריאה <span aria-hidden="true">←</span></span></Link>
+              ))}
+            </nav>
+          </div>
+        </section>
+      ) : null}
+
       <LeadForm defaultService={page.serviceName} />
 
       <section className="treatment-section service-related" aria-labelledby={`${prefix}-related-title`}>
