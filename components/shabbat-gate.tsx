@@ -1,24 +1,42 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { shabbatSchedule, type ShabbatSchedule } from "@/lib/shabbat";
+import { shabbatSchedule } from "@/lib/shabbat";
+import { lockPageScroll } from "@/lib/scroll-lock";
 import { LegalLinks } from "./legal-controls";
 
-type Phase = { ready: false } | { ready: true; schedule: ShabbatSchedule; preview: "shabbat" | "open" | null };
+type Props = {
+  children: React.ReactNode;
+  /** Computed on the server so SSR HTML already matches the closed/open state. */
+  initialClosed: boolean;
+  /** ISO timestamp of the next reopening (for the closure overlay). */
+  opensAtIso: string;
+  /** Allows the ?shabbat=1/0 preview override. Never true in production. */
+  allowPreview: boolean;
+};
 
-export function ShabbatGate({ children }: { children: React.ReactNode }) {
+/**
+ * Renders the full page content on the server at all times (so crawlers and
+ * users receive identical HTML), and layers a full-screen closure overlay
+ * during Shabbat that blocks interaction. Commerce/lead actions are also
+ * rejected server-side (see lib/shabbat-guard.ts).
+ */
+export function ShabbatGate({ children, initialClosed, opensAtIso, allowPreview }: Props) {
   const path = usePathname();
-  const [phase, setPhase] = useState<Phase>({ ready: false });
+  const [closed, setClosed] = useState(initialClosed);
+  const [opensAt, setOpensAt] = useState(() => new Date(opensAtIso));
+  const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const preview = readPreview();
+    const preview = readPreview(allowPreview);
     let timer = 0;
     const tick = () => {
       window.clearTimeout(timer);
       const now = new Date();
       const schedule = shabbatSchedule(now);
-      setPhase({ ready: true, schedule, preview });
+      setOpensAt(schedule.opensAt);
+      setClosed(preview === "open" ? false : preview === "shabbat" || schedule.closed);
       if (preview) return;
       const delay = Math.min(Math.max(schedule.changesAt.getTime() - now.getTime() + 400, 1000), 60 * 60 * 1000);
       timer = window.setTimeout(tick, delay);
@@ -32,24 +50,36 @@ export function ShabbatGate({ children }: { children: React.ReactNode }) {
       window.clearTimeout(timer);
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, []);
+  }, [allowPreview]);
 
-  if (path.startsWith("/policies/")) return children;
-  if (!phase.ready) return <div className="reno" aria-hidden />;
-  const closed = phase.preview === "open" ? false : phase.preview === "shabbat" || phase.schedule.closed;
-  if (!closed) return children;
-  return <ShabbatPage opensAt={phase.schedule.opensAt} />;
+  const showOverlay = closed && !path.startsWith("/policies/");
+
+  useEffect(() => {
+    const el = contentRef.current;
+    if (el) el.inert = showOverlay;
+    if (!showOverlay) return;
+    return lockPageScroll();
+  }, [showOverlay]);
+
+  return (
+    <>
+      <div ref={contentRef} aria-hidden={showOverlay || undefined}>
+        {children}
+      </div>
+      {showOverlay ? <ShabbatOverlay opensAt={opensAt} /> : null}
+    </>
+  );
 }
 
-function readPreview(): "shabbat" | "open" | null {
-  if (process.env.NODE_ENV === "production") return null;
+function readPreview(allowPreview: boolean): "shabbat" | "open" | null {
+  if (!allowPreview) return null;
   const value = new URLSearchParams(window.location.search).get("shabbat");
   if (value === "1") return "shabbat";
   if (value === "0") return "open";
   return null;
 }
 
-function ShabbatPage({ opensAt }: { opensAt: Date }) {
+function ShabbatOverlay({ opensAt }: { opensAt: Date }) {
   const time = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Jerusalem",
     hour: "2-digit",
@@ -58,14 +88,14 @@ function ShabbatPage({ opensAt }: { opensAt: Date }) {
   }).format(opensAt);
 
   return (
-    <main className="reno" aria-labelledby="shabbat-title">
+    <div className="reno reno-overlay" role="dialog" aria-modal="true" aria-labelledby="shabbat-title">
       <img className="reno-mark" src="/assets/monogram-tone.png" alt="" aria-hidden />
       <span />
       <div className="reno-content">
         <img className="reno-logo" src="/assets/logo-foil.png" alt="שיר לביא אסתטיקה מתקדמת" />
         <div className="reno-rule" />
         <div className="reno-copy">
-          <h1 id="shabbat-title">האתר שומר שבת</h1>
+          <h2 id="shabbat-title">האתר שומר שבת</h2>
           <p>האתר ייפתח שוב בצאת השבת.</p>
           <p className="reno-when">
             בשעה <span dir="ltr">{time}</span>
@@ -77,6 +107,6 @@ function ShabbatPage({ opensAt }: { opensAt: Date }) {
         <span>קליניקת בוטיק לנשים · אקדמיה לאיפור קבוע</span>
         <span>© שיר לביא אסתטיקה מתקדמת</span>
       </footer>
-    </main>
+    </div>
   );
 }

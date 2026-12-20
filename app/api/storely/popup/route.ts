@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { submitPopupLead } from "@/lib/storely";
+import { shabbatBlock } from "@/lib/shabbat-guard";
 
 export async function POST(request: Request) {
+  const block = shabbatBlock();
+  if (block) return block;
   const body = await request.json().catch(() => null);
   const popupId = typeof body?.popupId === "string" ? body.popupId.trim() : "";
   const pagePath = typeof body?.pagePath === "string" ? body.pagePath.slice(0, 300) : "/";

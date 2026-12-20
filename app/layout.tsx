@@ -16,6 +16,8 @@ import { SiteProvider } from "@/lib/site";
 import { Shell } from "@/components/shell";
 import { loadShop } from "@/lib/storely";
 import { ShabbatGate } from "@/components/shabbat-gate";
+import { shabbatSchedule } from "@/lib/shabbat";
+import { shabbatForceClosed } from "@/lib/shabbat-guard";
 import { SITE_DESCRIPTION, SITE_EMAIL, SITE_NAME, SITE_URL, PHONE } from "@/lib/data";
 
 const heebo = Heebo({
@@ -57,6 +59,7 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const shop = await loadShop((await headers()).get("host"));
+  const schedule = shabbatSchedule(new Date());
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -115,7 +118,11 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <Analytics />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         <SiteProvider shop={shop}>
-          <ShabbatGate>
+          <ShabbatGate
+            initialClosed={schedule.closed || shabbatForceClosed()}
+            opensAtIso={schedule.opensAt.toISOString()}
+            allowPreview={process.env.VERCEL_ENV !== "production"}
+          >
             <Shell>{children}</Shell>
           </ShabbatGate>
         </SiteProvider>

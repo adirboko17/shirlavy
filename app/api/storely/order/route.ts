@@ -4,6 +4,7 @@ import { beginPayment, loadShop, quoteShop, type StoreLine } from "@/lib/storely
 import { isPickupZone } from "@/lib/shop-model";
 import { allowsAnalytics, CONSENT_COOKIE } from "@/lib/consent";
 import { createVisitorKey, validVisitorKey, VISITOR_COOKIE, visitorCookieOptions } from "@/lib/visitor";
+import { shabbatBlock } from "@/lib/shabbat-guard";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -29,6 +30,8 @@ function linesOf(value: unknown): StoreLine[] | null {
 }
 
 export async function POST(request: Request) {
+  const block = shabbatBlock();
+  if (block) return block;
   const body = await request.json().catch(() => null);
   const lines = linesOf(body?.lines);
   const name = typeof body?.name === "string" ? body.name.trim() : "";
