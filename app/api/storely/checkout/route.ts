@@ -2,8 +2,11 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { saveCheckout, type StoreLine } from "@/lib/storely";
 import { createVisitorKey, validVisitorKey, VISITOR_COOKIE, visitorCookieOptions } from "@/lib/visitor";
+import { shabbatBlock } from "@/lib/shabbat-guard";
 
 export async function POST(request: Request) {
+  const block = shabbatBlock();
+  if (block) return block;
   const body = await request.json().catch(() => null);
   const raw = Array.isArray(body?.lines) ? body.lines : [];
   const lines: StoreLine[] = [];

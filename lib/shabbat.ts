@@ -35,6 +35,11 @@ export function shabbatSchedule(now: Date): ShabbatSchedule {
   }
 }
 
+/** Server-side convenience: is the site inside the Shabbat window right now? */
+export function isShabbatClosed(now: Date = new Date()): boolean {
+  return shabbatSchedule(now).closed;
+}
+
 function schedule(now: Date): ShabbatSchedule {
   const today = jerusalemDate(now);
   let friday = fridayOf(today);
