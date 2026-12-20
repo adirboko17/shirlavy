@@ -46,6 +46,7 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
   const [t, setT] = useState(0);
   const [mobileTreatment, setMobileTreatment] = useState<number | null>(0);
   const [videoReady, setVideoReady] = useState(false);
+  const [videoSrc, setVideoSrc] = useState<string | null>(null);
   const narrow = (width || 1200) < 760;
   const mobile = (width || 1200) < 760;
 
@@ -99,6 +100,10 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
       if (started) return;
       started = true;
       cleanup();
+      // Pick exactly one file at activation time. The media attribute on
+      // <source> inside <video> is unreliable (PageSpeed showed the desktop
+      // file downloading on mobile), so never render both sources.
+      setVideoSrc(window.matchMedia("(max-width: 759px)").matches ? "/assets/hero-video.mp4" : "/assets/hero-video-desktop.mp4");
       setVideoReady(true);
     };
     const cleanup = () => {
@@ -208,10 +213,7 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
             onError={() => { setVOk(false); setPlaying(false); dismissIntro.current(); }}
             style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", zIndex: 0, opacity: vOk === true ? 1 : 0, pointerEvents: "none", transition: "opacity 1.2s ease" }}
           >
-            {videoReady ? <>
-              <source src="/assets/hero-video.mp4" type="video/mp4" media="(max-width: 759px)" />
-              <source src="/assets/hero-video-desktop.mp4" type="video/mp4" />
-            </> : null}
+            {videoReady && videoSrc ? <source src={videoSrc} type="video/mp4" /> : null}
           </video>
           <div aria-hidden style={{ position: "absolute", inset: 0, zIndex: 1, background: shade }} />
           {vOk !== true ? <div className="home-hero-fallback" aria-hidden><Slot id="home-hero-main" priority sizes="100vw" /></div> : null}
@@ -242,7 +244,7 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
               onClick={() => {
                 const v = videoRef.current;
                 if (!v) return;
-                if (!videoReady) { setVideoReady(true); return; }
+                if (!videoReady) { setVideoSrc(window.matchMedia("(max-width: 759px)").matches ? "/assets/hero-video.mp4" : "/assets/hero-video-desktop.mp4"); setVideoReady(true); return; }
                 if (v.paused) {
                   videoPausedByUser.current = false;
                   v.muted = true;
@@ -419,7 +421,7 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
           <InstagramWall posts={instagram.posts} />
         </div>
       </section>
-      {intro ? <div className={introLeave ? "home-intro home-intro--leave" : "home-intro"} aria-hidden="true"><img className="home-intro__mark" src="/assets/monogram-tone.png" alt="" /><div className="home-intro__brand"><img className="home-intro__logo" src="/assets/logo-foil.png" alt="" /><span className="home-intro__line" /></div></div> : null}
+      {intro ? <div className={introLeave ? "home-intro home-intro--leave" : "home-intro"} aria-hidden="true"><img className="home-intro__mark" src="/assets/monogram-tone.png" alt="" /><div className="home-intro__brand"><Image className="home-intro__logo" src="/assets/logo-foil.png" alt="" width={800} height={632} sizes="(max-width: 411px) 68vw, 280px" priority /><span className="home-intro__line" /></div></div> : null}
     </div>
   );
 }

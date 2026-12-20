@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { shabbatSchedule } from "@/lib/shabbat";
 import { lockPageScroll } from "@/lib/scroll-lock";
@@ -92,7 +93,7 @@ function ShabbatOverlay({ opensAt }: { opensAt: Date }) {
       <img className="reno-mark" src="/assets/monogram-tone.png" alt="" aria-hidden />
       <span />
       <div className="reno-content">
-        <img className="reno-logo" src="/assets/logo-foil.png" alt="שיר לביא אסתטיקה מתקדמת" />
+        <Image className="reno-logo" src="/assets/logo-foil.png" alt="שיר לביא אסתטיקה מתקדמת" width={800} height={632} sizes="(max-width: 718px) 230px, (max-width: 906px) 32vw, 290px" />
         <div className="reno-rule" />
         <div className="reno-copy">
           <h2 id="shabbat-title">האתר שומר שבת</h2>
