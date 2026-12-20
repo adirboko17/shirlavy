@@ -629,8 +629,9 @@ export async function completePayment(input: { hostHeader: string | null; query:
         const title = text(row?.title, 160);
         const quantity = Number(row?.quantity);
         const unitPrice = amount(row?.unitPrice);
+        const productId = text(row?.productId, 80) || text(row?.product_id, 80);
         if (!title || !Number.isInteger(quantity) || quantity < 1 || unitPrice == null) return [];
-        return [{ title, quantity, unitPrice }];
+        return [{ title, quantity, unitPrice, ...(productId ? { productId } : {}) }];
       })
     : [];
   return {
