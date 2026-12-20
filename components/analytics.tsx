@@ -22,7 +22,12 @@ const CONSENT_DENIED = {
 function applyConsent() {
   const choice = browserCookieChoice();
   if (!choice) return false;
-  pushDataLayer({ event: "consent_update", consent_state: choice === "analytics" ? CONSENT_GRANTED : CONSENT_DENIED });
+  const state = choice === "analytics" ? CONSENT_GRANTED : CONSENT_DENIED;
+  const gtagFn = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+  if (typeof gtagFn === "function") {
+    gtagFn("consent", "update", state);
+  }
+  pushDataLayer({ event: "consent_update", consent_state: state });
   return true;
 }
 
@@ -30,6 +35,10 @@ export function Analytics() {
   const pathname = usePathname();
 
   useEffect(() => {
+    const onPreferences = () => {
+      applyConsent();
+    };
+    window.addEventListener("shirlavy:cookie-preferences", onPreferences);
     if (!applyConsent()) {
       const timer = window.setInterval(() => {
         if (applyConsent()) window.clearInterval(timer);
@@ -38,8 +47,10 @@ export function Analytics() {
       return () => {
         window.clearInterval(timer);
         window.clearTimeout(stop);
+        window.removeEventListener("shirlavy:cookie-preferences", onPreferences);
       };
     }
+    return () => window.removeEventListener("shirlavy:cookie-preferences", onPreferences);
   }, []);
 
   useEffect(() => {
