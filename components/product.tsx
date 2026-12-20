@@ -3,9 +3,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useParams } from "next/navigation";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { findShopProduct, formatMoney, type Currency, type ShopBundle, type ShopProduct, type ShopVariant } from "@/lib/shop-model";
 import { productLine, useSite } from "@/lib/site";
+import { pushEvent } from "@/lib/analytics";
 import { ProductCard } from "./product-card";
 import { CommerceIcon } from "./commerce-icon";
 
@@ -120,6 +121,19 @@ function ProductDetails({ slug }: { slug: string }) {
   const bundle = product?.bundles.find((item) => item.qty === bundleQty);
   const price = bundle?.price ?? variant?.price ?? product?.price ?? 0;
   const soldOut = variant?.stock === 0;
+  const viewedProductId = useRef("");
+  useEffect(() => {
+    if (!product || viewedProductId.current === product.id) return;
+    viewedProductId.current = product.id;
+    pushEvent("view_item", {
+      currency: shop.currency,
+      value: product.price,
+      content_ids: [product.id],
+      content_type: "product",
+      items: [{ item_id: product.id, item_name: product.name, price: product.price, quantity: 1 }],
+      page_path: window.location.pathname,
+    });
+  }, [product, shop.currency]);
 
   if (!product || !variant) return <section className="commerce product-missing"><CommerceIcon name="bag" width="42" height="42" /><h1>המוצר לא נמצא</h1><Link href="/shop" className="commerce-text-link">חזרה לחנות <CommerceIcon name="arrow" /></Link></section>;
 
