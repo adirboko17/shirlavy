@@ -104,7 +104,17 @@ export default function Page() {
 
         <LeadForm defaultService="הסרת שיער בלייזר LUMÉRA" heading="לא בטוחה איזה טיפול מתאים לך?" intro="השאירי פרטים, ושיר תחזור אלייך לשיחה אישית ולבדיקת התאמה." />
 
-        <section className="treatment-closing">
+                <section className="treatment-section service-articles" aria-labelledby="aesthetic-articles-title">
+          <div className="treatment-container">
+            <div className="treatment-heading"><div><TreatmentLabel>קריאה נוספת</TreatmentLabel><h2 id="aesthetic-articles-title">לקרוא לפני שמחליטים</h2></div></div>
+            <nav className="service-related__grid" aria-label="מאמרים קשורים">
+              <Link href="/articles/rf-skin-tightening-beersheba"><h3>מיצוק עור ב־RF — המדריך המלא</h3><p>איך RF ומיקרונידלינג בונים קולגן, ולמי הטיפול מתאים.</p><span>לקריאה <span aria-hidden="true">←</span></span></Link>
+              <Link href="/articles/laser-hair-removal-beersheba"><h3>הסרת שיער בלייזר — המדריך המלא</h3><p>איך לייזר דיודה מסיר שיער וכמה טיפולים צריך.</p><span>לקריאה <span aria-hidden="true">←</span></span></Link>
+            </nav>
+          </div>
+        </section>
+
+<section className="treatment-closing">
           <div className="treatment-container">
             <div><TreatmentLabel>שיר לביא · הקליניקה בבאר שבע</TreatmentLabel><h2>נתחיל בשיחה אישית.</h2></div>
             <TreatmentCta href={waLink("היי שיר, אשמח לייעוץ ללא עלות לגבי טיפולי אסתטיקה.")}>בואי נדבר על הטיפול</TreatmentCta>

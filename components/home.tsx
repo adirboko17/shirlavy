@@ -333,6 +333,22 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
         </div>
       </section>
 
+      <section className="home-articles" id="home-articles">
+        <div className="home-container">
+          <HomeSectionLabel>מדריכים מהקליניקה</HomeSectionLabel>
+          <div className="home-section-heading">
+            <h2>לקרוא לפני שמחליטים</h2>
+            <p>מדריכים מקצועיים מהקליניקה — בלי הבטחות ובלי קיצורי דרך.</p>
+          </div>
+          <div className="home-articles__grid">
+            <Link href="/articles/rf-skin-tightening-beersheba" className="home-article-link"><h3>מיצוק עור ב־RF בבאר שבע — המדריך המלא</h3><p>איך RF ומיקרונידלינג בונים קולגן מחדש, ולמי הטיפול מתאים.</p><span>לקריאה <span aria-hidden>←</span></span></Link>
+            <Link href="/articles/laser-hair-removal-beersheba" className="home-article-link"><h3>הסרת שיער בלייזר — המדריך המלא</h3><p>איך לייזר דיודה מסיר שיער, כמה טיפולים צריך ואיך מתכוננים.</p><span>לקריאה <span aria-hidden>←</span></span></Link>
+            <Link href="/articles/how-to-choose-microblading-course" className="home-article-link"><h3>איך בוחרים קורס מיקרובליידינג</h3><p>שבעה דברים לבדוק לפני שנרשמים לקורס איפור קבוע.</p><span>לקריאה <span aria-hidden>←</span></span></Link>
+          </div>
+          <Link href="/articles" className="home-text-link">לכל המאמרים והמדריכים <span aria-hidden>←</span></Link>
+        </div>
+      </section>
+
       <section className="home-academy" id="home-academy">
         <figure className="home-academy__photo">
           <div><Slot id="home-academy-1" placeholder="תלמידות בהכשרה" /></div>
