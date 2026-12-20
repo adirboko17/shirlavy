@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AboutPage } from "@/components/about";
+import "../about.css";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 

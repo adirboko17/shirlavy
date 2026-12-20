@@ -3,13 +3,10 @@ import { Heebo } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
 import "./commerce.css";
-import "./checkout.css";
-import "./home.css";
-import "./about.css";
-import "./treatments.css";
-import "./academy.css";
-import "./contact.css";
 import "./legal.css";
+// Page-specific stylesheets are imported by their own route files
+// (home.css, about.css, treatments.css, academy.css, contact.css, checkout.css)
+// so every page only downloads the CSS it actually renders.
 import { AccessibilityTools, CookiePreferences } from "@/components/legal-controls";
 import { Analytics } from "@/components/analytics";
 import { SiteProvider } from "@/lib/site";

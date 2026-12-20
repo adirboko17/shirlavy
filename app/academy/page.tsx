@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AcademyPage } from "@/components/academy";
+import "../academy.css";
 import { JsonLd } from "@/components/json-ld";
 import { BUSINESS_ID, breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/data";

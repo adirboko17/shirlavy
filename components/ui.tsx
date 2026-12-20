@@ -47,6 +47,7 @@ export function Slot({
       fill
       sizes={sizes}
       priority={priority}
+      fetchPriority={priority ? "high" : undefined}
       style={{ objectFit: fit }}
     />
   );

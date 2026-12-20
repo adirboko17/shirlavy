@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "./home.css";
 import { HomePage } from "@/components/home";
 import { SITE_URL } from "@/lib/data";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
