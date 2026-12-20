@@ -84,3 +84,42 @@ export function serviceSchema({
     inLanguage: "he",
   };
 }
+
+export function articleSchema({
+  headline,
+  description,
+  path,
+  image,
+  datePublished,
+  dateModified,
+  keywords,
+}: {
+  headline: string;
+  description: string;
+  path: string;
+  image?: string;
+  datePublished: string;
+  dateModified: string;
+  keywords?: string;
+}) {
+  const url = `${SITE_URL}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline,
+    description,
+    inLanguage: "he",
+    mainEntityOfPage: url,
+    url,
+    datePublished,
+    dateModified,
+    ...(image ? { image: `${SITE_URL}${image}` } : {}),
+    ...(keywords ? { keywords } : {}),
+    author: {
+      "@type": "Person",
+      name: "שיר לביא",
+      url: `${SITE_URL}/about`,
+    },
+    publisher: { "@id": BUSINESS_ID },
+  };
+}
