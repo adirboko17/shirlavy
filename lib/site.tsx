@@ -126,7 +126,9 @@ export function SiteProvider({ shop = EMPTY_SHOP, children }: { shop?: ShopSnaps
     pushEvent("add_to_cart", {
       currency: "ILS",
       value: (Number(line.unitPrice) || 0) * (Number(line.quantity) || 1),
-      items: [{ item_name: line.name || "", price: Number(line.unitPrice) || 0, quantity: Number(line.quantity) || 1 }],
+      content_ids: line.productId ? [line.productId] : [],
+      content_type: "product",
+      items: [{ item_id: line.productId || "", item_name: line.name || "", price: Number(line.unitPrice) || 0, quantity: Number(line.quantity) || 1 }],
     });
     if (!track || browserCookieChoice() !== "analytics") return;
     void fetch("/api/storely/event", {
