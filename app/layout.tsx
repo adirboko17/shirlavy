@@ -70,9 +70,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         name: SITE_NAME,
         alternateName: ["שיר לביא", "SHIR LAVY"],
         inLanguage: "he",
+        publisher: { "@id": `${SITE_URL}/#business` },
       },
       {
-        "@type": ["BeautySalon", "EducationalOrganization"],
+        "@type": ["BeautySalon", "EducationalOrganization", "Organization"],
         "@id": `${SITE_URL}/#business`,
         name: SITE_NAME,
         alternateName: "SHIR LAVY",
@@ -81,6 +82,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         email: SITE_EMAIL,
         telephone: `+${PHONE}`,
         image: `${SITE_URL}/assets/logo-gold.png`,
+        logo: `${SITE_URL}/assets/logo-gold.png`,
         inLanguage: "he",
         address: {
           "@type": "PostalAddress",
@@ -106,6 +108,12 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             dayOfWeek: ["Friday"],
             opens: "08:30",
             closes: "12:30",
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Saturday"],
+            opens: "00:00",
+            closes: "00:00",
           },
         ],
       },

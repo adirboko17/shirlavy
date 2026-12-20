@@ -1,6 +1,6 @@
 /** Canonical About narrative — verbatim from user source (2026-11-08). Do not edit. */
 
-export const ABOUT_HEADING = "נעים להכיר, אני שיר לביא 🤍";
+export const ABOUT_HEADING = "נעים להכיר, אני שיר לביא — איפור קבוע בבאר שבע";
 
 export const ABOUT_PARAGRAPHS = [
   "כבר למעלה מעשור שאני חיה ונושמת את עולם האיפור הקבוע והאסתטיקה, ומה שהתחיל מאהבה גדולה לתחום הפך עם השנים למקצוע, לאקדמיה ולמקום שהוא לגמרי שלי.",

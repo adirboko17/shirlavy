@@ -370,7 +370,7 @@ function BlockView({ block }: { block: Block }) {
     const Tag = block.type === "heading" ? "strong" : "p";
     return <Tag style={{ margin: 0, color: block.color, fontSize: block.size, textAlign: block.align, fontWeight: block.type === "heading" ? 500 : 400, whiteSpace: "pre-wrap" }}>{block.text}</Tag>;
   }
-  if (block.type === "image") return <img src={block.src} alt={block.alt} style={{ width: "100%", borderRadius: block.radius }} />;
+  if (block.type === "image") return <img src={block.src} alt={block.alt} width={1200} height={800} loading="lazy" style={{ width: "100%", height: "auto", borderRadius: block.radius }} />;
   if (block.type === "button") {
     return <a href={block.href} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 46, padding: "0 18px", borderRadius: block.radius, background: block.background, color: block.color, textDecoration: "none" }}>{block.label}</a>;
   }

@@ -26,7 +26,7 @@ export function ShopPage() {
       <div className="commerce-container shop-intro__inner">
         <div>
           <span className="commerce-eyebrow">THE SHIR LAVY EDIT</span>
-          <h1>החנות<br /><em>שלנו</em></h1>
+          <h1>חנות מוצרי איפור קבוע<br /><em>מקצועיים</em></h1>
           <p className="shop-intro__description--desktop">{SHOP_INTRO}<br />{SHOP_INTRO_SECOND}</p>
           <p className="shop-intro__description--mobile">מוצרים וציוד מקצועי שנבחרו בקפידה, עם שירות אישי ומשלוחים לכל הארץ.</p>
           <a className="commerce-text-link" href="#catalog">לכל המוצרים שלנו <CommerceIcon name="arrow" /></a>

@@ -48,10 +48,15 @@ const nextConfig: NextConfig = {
   // Allow an isolated preview build alongside an existing development server.
   distDir: process.env.NEXT_DIST_DIR || ".next",
   images: {
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [360, 480, 640, 750, 828, 1080, 1200, 1920],
+    imageSizes: [16, 32, 48, 64, 96, 120, 128, 256, 257, 384, 560, 660],
+    minimumCacheTTL: 31536000,
     remotePatterns: [
       { protocol: "https", hostname: "behold.pictures", pathname: "/**" },
       { protocol: "https", hostname: "cdn2.behold.pictures", pathname: "/**" },
       { protocol: "https", hostname: "*.cdninstagram.com", pathname: "/**" },
+      { protocol: "https", hostname: "htxxawoyysmxzlxdwgng.supabase.co", pathname: "/**" },
     ],
   },
   async headers() {
@@ -59,6 +64,14 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: securityHeaders,
+      },
+      {
+        source: "/assets/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=604800" }],
+      },
+      {
+        source: "/slots/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=604800" }],
       },
     ];
   },

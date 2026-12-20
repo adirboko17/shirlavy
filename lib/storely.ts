@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { legalPolicies } from "./legal";
 import {
   currencyOf,
@@ -340,10 +341,9 @@ async function loadEvents() {
   return eventsOf(payload);
 }
 
-export const loadShop = cache(async (hostHeader: string | null): Promise<ShopSnapshot> => {
-  const hostname = storefrontHostname(hostHeader);
+async function fetchShopSnapshot(hostname: string): Promise<ShopSnapshot> {
   const env = storelyEnv();
-  if (!hostname || !env) return EMPTY_SHOP;
+  if (!env) return EMPTY_SHOP;
   const [payload, events] = await Promise.all([
     rpc("storefront_shop", { tracking_key: env.trackingKey, hostname }),
     loadEvents(),
@@ -361,6 +361,18 @@ export const loadShop = cache(async (hostHeader: string | null): Promise<ShopSna
     quiz: record.quiz && typeof record.quiz === "object" ? record.quiz : null,
     events,
   };
+}
+
+const cachedShopSnapshot = unstable_cache(
+  async (hostname: string) => fetchShopSnapshot(hostname),
+  ["storely-shop-snapshot"],
+  { revalidate: 300, tags: ["storely-shop"] },
+);
+
+export const loadShop = cache(async (hostHeader: string | null): Promise<ShopSnapshot> => {
+  const hostname = storefrontHostname(hostHeader);
+  if (!hostname) return EMPTY_SHOP;
+  return cachedShopSnapshot(hostname);
 });
 
 export type StoreLine = { variantId: string; quantity: number; bundle?: boolean; bundleQty?: number };

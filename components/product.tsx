@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useParams } from "next/navigation";
 import { useId, useState } from "react";
 import { findShopProduct, formatMoney, type Currency, type ShopBundle, type ShopProduct, type ShopVariant } from "@/lib/shop-model";
@@ -138,12 +139,12 @@ function ProductDetails({ slug }: { slug: string }) {
       <div className="product-layout">
         <div className="product-gallery">
           <div className="product-gallery__main">
-            {current ? <img key={current} src={current} alt={product.name} className="product-gallery__image" /> : <CommerceIcon name="bag" width="80" height="80" />}
+            {current ? <Image key={current} src={current} alt={product.name} fill sizes="(max-width: 760px) 100vw, 560px" priority className="product-gallery__image" /> : <CommerceIcon name="bag" width="80" height="80" />}
             {product.tag ? <span className="product-gallery__tag">{product.tag}</span> : null}
             <span className="product-gallery__signature" aria-hidden="true">SHIR LAVY · THE COLLECTION</span>
             {photos.length > 1 ? <span className="product-gallery__count" dir="ltr">{image + 1} / {photos.length}</span> : null}
           </div>
-          {photos.length > 1 ? <div className="product-gallery__thumbs" role="group" aria-label="תמונות המוצר">{photos.map((src, index) => <button key={`${src}-${index}`} type="button" aria-label={`תמונה ${index + 1} של ${product.name}`} aria-pressed={index === image && current === src} onClick={() => setManualImage(index)}><img src={src} alt="" loading="lazy" /></button>)}</div> : null}
+          {photos.length > 1 ? <div className="product-gallery__thumbs" role="group" aria-label="תמונות המוצר">{photos.map((src, index) => <button key={`${src}-${index}`} type="button" aria-label={`תמונה ${index + 1} של ${product.name}`} aria-pressed={index === image && current === src} onClick={() => setManualImage(index)}><Image src={src} alt="" width={120} height={120} sizes="120px" /></button>)}</div> : null}
         </div>
         <div className="product-info">
           <span className="commerce-eyebrow">{product.catName || "THE SHIR LAVY COLLECTION"}</span>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { formatMoney, productPath, type ShopProduct } from "@/lib/shop-model";
 import { productLine, useSite } from "@/lib/site";
@@ -17,8 +18,8 @@ export function ProductCard({ product }: { product: ShopProduct }) {
   return <article className="boutique-card">
     <Link href={href} className="boutique-card__link">
       <div className="boutique-card__media">
-        {product.images[0] ? <img src={product.images[0]} alt={product.name} loading="lazy" className="boutique-card__image" /> : <CommerceIcon name="bag" className="boutique-card__placeholder" width="48" height="48" />}
-        {product.images[1] ? <img src={product.images[1]} alt="" loading="lazy" className="boutique-card__image boutique-card__image--alternate" /> : null}
+        {product.images[0] ? <Image src={product.images[0]} alt={product.name} fill sizes="(max-width: 760px) 50vw, 257px" className="boutique-card__image" /> : <CommerceIcon name="bag" className="boutique-card__placeholder" width="48" height="48" />}
+        {product.images[1] ? <Image src={product.images[1]} alt="" fill sizes="(max-width: 760px) 50vw, 257px" className="boutique-card__image boutique-card__image--alternate" /> : null}
         {tag ? <span className="boutique-card__tag">{tag}</span> : null}
         <span className="boutique-card__discover" aria-hidden="true"><CommerceIcon name="arrow" /></span>
       </div>

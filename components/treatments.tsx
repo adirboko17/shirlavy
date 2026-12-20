@@ -6,7 +6,7 @@ const WA = waLink("היי שיר, אשמח לבדיקת התאמה להסרת א
 
 export function RemovalPage() {
   return <div className="treatment-page treatment-removal">
-    <TreatmentHero label="הסרת איפור קבוע בלייזר" title={<>מקום להתחלה<em>מדויקת יותר.</em></>} text="איפור קבוע שכבר לא מתאים לך? מתחילות בבדיקת העור והפיגמנט, מתאמות ציפיות ובונות יחד את הדרך להבהרה או להסרה." image="removal-hero-portrait" fullBleed caption="שיר לביא · ייעוץ והתאמה אישית">
+    <TreatmentHero label="הסרת איפור קבוע בלייזר" title={<>הסרת איפור קבוע בלייזר בבאר שבע<em>מקום להתחלה מדויקת יותר.</em></>} text="איפור קבוע שכבר לא מתאים לך? מתחילות בבדיקת העור והפיגמנט, מתאמות ציפיות ובונות יחד את הדרך להבהרה או להסרה." image="removal-hero-portrait" fullBleed caption="שיר לביא · ייעוץ והתאמה אישית">
       <TreatmentCta href={WA}>לבדיקת התאמה ללא עלות</TreatmentCta>
       <a className="treatment-link" href="#removal-results">לפני ואחרי <span aria-hidden="true">↓</span></a>
     </TreatmentHero>

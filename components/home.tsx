@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useSite } from "@/lib/site";
 import { ProductCard } from "./product-card";
@@ -41,6 +42,7 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
   const [introLeave, setIntroLeave] = useState(false);
   const [t, setT] = useState(0);
   const [mobileTreatment, setMobileTreatment] = useState<number | null>(0);
+  const [videoReady, setVideoReady] = useState(false);
   const narrow = (width || 1200) < 760;
   const mobile = (width || 1200) < 760;
 
@@ -60,14 +62,20 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
     if (introSkip.current || introGone.current) return;
     introGone.current = true;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const minimum = reduce ? 180 : 1200;
+    const minimum = reduce ? 0 : 250;
     const wait = Math.max(0, minimum - (performance.now() - introStarted.current));
     window.setTimeout(() => {
       try { sessionStorage.setItem(INTRO_KEY, "1"); } catch { /* ignore */ }
       setIntroLeave(true);
-      window.setTimeout(() => setIntro(false), reduce ? 0 : 720);
+      window.setTimeout(() => setIntro(false), reduce ? 0 : 180);
     }, wait);
   };
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => dismissIntro.current(), 300);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (!intro) return;
@@ -81,8 +89,16 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
   }, [intro]);
 
   useEffect(() => {
+    let timer = 0;
+    const start = () => { timer = window.setTimeout(() => setVideoReady(true), 500); };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => { window.removeEventListener("load", start); window.clearTimeout(timer); };
+  }, []);
+
+  useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || !videoReady) return;
     let playPending = false;
     let disposed = false;
     const tryPlay = () => {
@@ -109,6 +125,7 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
     document.addEventListener("pointerup", tryPlay, { passive: true });
     document.addEventListener("touchend", tryPlay, { passive: true });
     document.addEventListener("keydown", tryPlay);
+    video.load();
     tryPlay();
     return () => {
       disposed = true;
@@ -120,7 +137,7 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
       document.removeEventListener("touchend", tryPlay);
       document.removeEventListener("keydown", tryPlay);
     };
-  }, []);
+  }, [videoReady]);
 
   const featured = [...products].sort((a, b) => a.rank - b.rank).slice(0, 4);
   const shade = narrow
@@ -147,7 +164,7 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
             muted
             loop
             playsInline
-            preload="auto"
+            preload="none"
             poster="/slots/home-hero-main.webp"
             aria-hidden
             controls={false}
@@ -157,14 +174,16 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
             onError={() => { setVOk(false); setPlaying(false); dismissIntro.current(); }}
             style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", zIndex: 0, opacity: vOk === true ? 1 : 0, pointerEvents: "none", transition: "opacity 1.2s ease" }}
           >
-            <source src="/assets/hero-video.mp4" type="video/mp4" media="(max-width: 759px)" />
-            <source src="/assets/hero-video-desktop.mp4" type="video/mp4" />
+            {videoReady ? <>
+              <source src="/assets/hero-video.mp4" type="video/mp4" media="(max-width: 759px)" />
+              <source src="/assets/hero-video-desktop.mp4" type="video/mp4" />
+            </> : null}
           </video>
           <div aria-hidden style={{ position: "absolute", inset: 0, zIndex: 1, background: shade }} />
-          {vOk !== true ? <div className="home-hero-fallback" aria-hidden><Slot id="home-hero-main" /></div> : null}
+          {vOk !== true ? <div className="home-hero-fallback" aria-hidden><Slot id="home-hero-main" priority sizes="100vw" /></div> : null}
           <div className="home-hero__copy" style={{ position: "absolute", inset: "auto 0 0 0", zIndex: 2, padding: "0 clamp(20px,4.5vw,64px) clamp(32px,6vh,64px)", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 24 }}>
             <h1 style={{ margin: 0, fontWeight: 200, fontSize: "clamp(42px,6.4vw,100px)", lineHeight: 0.94, letterSpacing: "-.045em", textWrap: "balance", color: "#fff" }}>
-              היופי שלך.
+              איפור קבוע לגבות בבאר שבע.
               <br />
               <span style={{ fontWeight: 500 }}>בדיוק שלך.</span>
             </h1>
@@ -189,6 +208,7 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
               onClick={() => {
                 const v = videoRef.current;
                 if (!v) return;
+                if (!videoReady) { setVideoReady(true); return; }
                 if (v.paused) {
                   videoPausedByUser.current = false;
                   v.muted = true;
@@ -244,7 +264,7 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
                 <div id={`home-treatment-preview-${i}`} hidden={mobileTreatment !== i}>
                   {mobileTreatment === i ? <figure className="home-treatment-photo home-treatment-photo--mobile">
                     <div className="home-treatment-photo__frame">
-                      {i >= 3 ? <div className="home-treatment-logo"><img src="/assets/logo-gold.png" alt="" /><span className="home-treatment-logo__soon">בקרוב</span></div>
+                      {i >= 3 ? <div className="home-treatment-logo"><Image src="/assets/logo-gold.png" alt="" width={250} height={197} sizes="250px" /><span className="home-treatment-logo__soon">בקרוב</span></div>
                         : <Slot id={"home-tr-" + (i + 1)} placeholder={item[1]} fit="cover" />}
                     </div>
                     <figcaption><Link href={item[4]} className="home-text-link" aria-label={`למידע על ${item[1]}`}>למידע על הטיפול <span aria-hidden>←</span></Link></figcaption>
@@ -263,7 +283,7 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
                 {TREATMENTS.map((item, i) => <div key={item[0]} className="home-treatment-photo__slide" data-active={t === i} aria-hidden={t !== i}>
                   {i >= 3 ? (
                     <div className="home-treatment-logo">
-                      <img src="/assets/logo-gold.png" alt="" />
+                      <Image src="/assets/logo-gold.png" alt="" width={250} height={197} sizes="250px" />
                       <span className="home-treatment-logo__soon">בקרוב</span>
                     </div>
                   ) : (

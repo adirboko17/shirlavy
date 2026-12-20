@@ -78,7 +78,7 @@ export function StoreQuiz() {
   return (
     <section style={{ padding: "0 clamp(16px,4vw,48px) clamp(56px,8vw,80px)" }}>
       <div style={{ maxWidth: 860, margin: "0 auto", background: "#F7F5F2", borderRadius: 28, padding: "clamp(24px,4vw,40px)", display: "flex", flexDirection: "column", gap: 16 }}>
-        {quiz.image && step === "intro" ? <img src={quiz.image} alt="" style={{ width: "100%", borderRadius: 20, maxHeight: 280, objectFit: "cover" }} /> : null}
+        {quiz.image && step === "intro" ? <img src={quiz.image} alt="" width={1200} height={630} loading="lazy" style={{ width: "100%", height: "auto", borderRadius: 20, maxHeight: 280, objectFit: "cover" }} /> : null}
         {step === "intro" ? (
           <>
             <h2 style={{ margin: 0, fontWeight: 400, fontSize: 32 }}>{quiz.introTitle}</h2>
