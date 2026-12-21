@@ -369,6 +369,7 @@ export const MICROBLADING_PAGE: ServicePageData = {
     { href: "/academy", label: "האקדמיה", text: "ללמוד מיקרובליידינג ואיפור קבוע משיר, מהבסיס." },
   ],
   articles: [
+    { href: "/articles/pmu-brows-beersheba", label: "איפור קבוע לגבות - המדריך המלא", text: "מיקרובליידינג, פודרה או משולב? איך בוחרים שיטה לפי העור והמראה." },
     { href: "/articles/pmu-removal-laser-beersheba", label: "הסרת איפור קבוע בלייזר — המדריך", text: "למה איפור קבוע משנה צבע, ואיך בונים גבות חדשות אחרי הסרה." },
     { href: "/articles/how-to-choose-microblading-course", label: "איך בוחרים קורס מיקרובליידינג", text: "חושבת ללמוד את המקצוע? שבעה דברים לבדוק לפני שנרשמים." },
   ],
