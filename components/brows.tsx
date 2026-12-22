@@ -52,7 +52,7 @@ export function BrowsPage() {
   const items = GAL.map((g, i) => ({ cat: g[0], label: g[1], i })).filter((g) => filter === "all" || g.cat === filter);
   return <div className="treatment-page treatment-brows">
     <TreatmentHero label="איפור קבוע לגבות" title={<>מיקרובליידינג ואיפור קבוע לגבות בבאר שבע<em>גבות שמרגישות כמו שלך.</em></>} text="איפור קבוע לגבות והדמיית שיער, בהתאמה אישית למבנה הפנים, לגבה הטבעית, לסוג העור ולהעדפות שלך." image="brows-hero-portrait" fullBleed caption="שיר לביא · איפור קבוע בהתאמה אישית">
-      <TreatmentCta href={WA} /><a className="treatment-link" href="#brow-results">לפני ואחרי <span aria-hidden="true">↓</span></a>
+      <TreatmentCta href={WA} /><a className="treatment-link" href="#brow-results">לפני ואחרי <span aria-hidden="true">↓</span></a><a className="treatment-link" href="/brows-landing#simulator">הדמיית גבות על הפנים שלך <span aria-hidden="true">←</span></a>
     </TreatmentHero>
     <nav className="treatment-page-nav" aria-label="בעמוד טיפולי גבות"><a href="#brow-results">לפני ואחרי</a><a href="#brow-techniques">שיטות הטיפול</a></nav>
     <section className="treatment-section treatment-gallery" id="brow-results">

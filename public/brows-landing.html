@@ -382,6 +382,39 @@ try{
   .reveal{opacity:1; transform:none}
   .reveal.in{opacity:1; transform:none}
   @media (prefers-reduced-motion: reduce){ .reveal{opacity:1; transform:none} }
+
+  /* ---------- brow simulator ---------- */
+  .sim{background:linear-gradient(160deg,var(--sand),var(--bg))}
+  .sim-grid{display:grid;grid-template-columns:minmax(0,460px) 1fr;gap:36px;margin-top:36px;align-items:start}
+  @media(max-width:860px){.sim-grid{grid-template-columns:1fr}}
+  .sim-stage{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);touch-action:none;user-select:none}
+  .sim-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .sim-after{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+  .sim-after svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .sim-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:28px;color:var(--muted)}
+  .sim-empty .face{width:150px;height:190px;border:2px dashed var(--gold-2);border-radius:50% 50% 46% 46%;margin:0 auto 16px;position:relative}
+  .sim-empty .face::before,.sim-empty .face::after{content:"";position:absolute;top:62px;width:34px;height:9px;border-top:4px solid var(--gold);border-radius:50%}
+  .sim-empty .face::before{inset-inline-start:24px;transform:rotate(6deg)}
+  .sim-empty .face::after{inset-inline-end:24px;transform:rotate(-6deg)}
+  .sim-tag{position:absolute;top:14px;z-index:3;background:rgba(69,51,34,.72);color:#fdf9f1;font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px;pointer-events:none}
+  .sim-tag.before{inset-inline-start:14px}.sim-tag.after{inset-inline-end:14px}
+  .sim-line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fdf9f1;box-shadow:0 0 0 1px rgba(69,51,34,.35);z-index:3;pointer-events:none}
+  .sim-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:4;width:44px;height:44px;border-radius:50%;background:#fdf9f1;color:#5d4630;display:grid;place-items:center;font-weight:900;box-shadow:var(--shadow);pointer-events:none}
+  .sim-panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow)}
+  .sim-panel h3{margin-bottom:8px}
+  .sim-panel .hint{color:var(--muted);font-size:15px}
+  .sim-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+  .sim-actions .btn{min-height:48px;padding:11px 20px;font-size:15.5px}
+  .sim-seg{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .sim-seg button{font-family:inherit;font-weight:800;font-size:15px;min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer}
+  .sim-seg button[aria-pressed="true"]{background:var(--wa);border-color:var(--wa);color:#fff}
+  .sim-swatches{display:flex;gap:10px;margin:8px 0 4px}
+  .sim-swatches button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
+  .sim-swatches button[aria-pressed="true"]{border-color:var(--gold);outline:2px solid var(--surface);outline-offset:-5px}
+  .sim-ctl{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:12px;margin-top:12px;font-weight:700;font-size:15px}
+  .sim-ctl input[type="range"]{width:100%;accent-color:var(--wa);min-height:36px}
+  .sim-note{margin-top:18px;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  .sim-status{font-size:15px;font-weight:700;color:var(--gold);min-height:24px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -419,6 +452,7 @@ try{
             בדיקת התאמה בוואטסאפ — שלחי תמונה
           </a>
           <a class="btn btn-ghost" href="#results">לראות תוצאות אמיתיות</a>
+          <a class="btn btn-ghost" href="#simulator">נסי הדמיית גבות עלייך</a>
         </div>
         <p class="hero-micro">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
@@ -501,6 +535,75 @@ try{
       <div class="honesty reveal">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
         <p><b>רוצה לראות איך זה נראה אחרי החלמה מלאה?</b> בקשי ממני בוואטסאפ — אשלח לך תמונות של תוצאות מוחלמות מלקוחות שאישרו לפרסם. ככה מחליטים על הפנים, לא מתמונה של יום הטיפול בלבד.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BROW SIMULATOR -->
+  <section id="simulator" class="sim wm">
+    <div class="wrap">
+      <p class="kicker">הדמיה אישית, כאן ועכשיו</p>
+      <h2>רוצה לראות את הגבות<br>על הפנים שלך?</h2>
+      <p class="lead">צלמי את הפנים בלי איפור, באור יום ומול המצלמה — וראי הדמיית גבות עלייך, עם סליידר לפני/אחרי. התמונה נשארת במכשיר שלך בלבד ולא נשלחת לשום מקום.</p>
+      <div class="sim-grid">
+        <div>
+          <div class="sim-stage" id="simStage" aria-label="הדמיית גבות אישית — גררי להשוואת לפני ואחרי">
+            <div class="sim-empty" id="simEmpty">
+              <div>
+                <div class="face" aria-hidden="true"></div>
+                <p><b>הפנים שלך כאן</b><br>בלי איפור, שיער אסוף מהמצח,<br>מבט ישר למצלמה</p>
+              </div>
+            </div>
+            <img id="simBefore" alt="התמונה שלך לפני ההדמיה" hidden>
+            <div class="sim-after" id="simAfter" hidden>
+              <img id="simAfterImg" alt="" aria-hidden="true">
+              <svg id="simSvg" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"></svg>
+            </div>
+            <span class="sim-tag before">לפני</span>
+            <span class="sim-tag after">הדמיה</span>
+            <div class="sim-line" id="simLine" hidden></div>
+            <div class="sim-knob" id="simKnob" hidden aria-hidden="true">‹›</div>
+          </div>
+          <div class="sim-ctl">
+            <label for="simCompare">לפני / אחרי</label>
+            <input type="range" id="simCompare" min="0" max="100" value="50" disabled>
+          </div>
+        </div>
+        <div class="sim-panel">
+          <h3>ככה זה עובד</h3>
+          <p class="hint">1. צלמי או העלי תמונת פנים בלי איפור. 2. כווני את הגבות למקום שלהן עם המחוונים או בגרירה על התמונה. 3. בחרי שיטה וגוון, גררי את הסליידר — ושלחי לי את ההדמיה בוואטסאפ לבדיקת התאמה חינם.</p>
+          <div class="sim-actions">
+            <label class="btn btn-wa" for="simCamera">לצלם עכשיו</label>
+            <input type="file" id="simCamera" accept="image/*" capture="user" hidden>
+            <label class="btn btn-outline" for="simUpload">להעלות תמונה</label>
+            <input type="file" id="simUpload" accept="image/*" hidden>
+          </div>
+          <p class="hint"><b>שיטה</b></p>
+          <div class="sim-seg" id="simStyle" role="group" aria-label="שיטת הדמיה">
+            <button type="button" data-style="micro" aria-pressed="true">מיקרובליידינג</button>
+            <button type="button" data-style="powder" aria-pressed="false">הצללת פודרה</button>
+            <button type="button" data-style="combo" aria-pressed="false">משולבת</button>
+          </div>
+          <p class="hint"><b>גוון</b></p>
+          <div class="sim-swatches" id="simColor" role="group" aria-label="גוון גבות">
+            <button type="button" data-color="#8a6844" style="background:#8a6844" aria-label="חום בהיר" aria-pressed="false"></button>
+            <button type="button" data-color="#5d4030" style="background:#5d4030" aria-label="חום" aria-pressed="true"></button>
+            <button type="button" data-color="#3e2a20" style="background:#3e2a20" aria-label="חום כהה" aria-pressed="false"></button>
+            <button type="button" data-color="#2b2320" style="background:#2b2320" aria-label="שחור רך" aria-pressed="false"></button>
+          </div>
+          <div class="sim-ctl"><label for="simY">גובה</label><input type="range" id="simY" min="90" max="240" value="168"></div>
+          <div class="sim-ctl"><label for="simSpread">מרחק</label><input type="range" id="simSpread" min="38" max="86" value="58"></div>
+          <div class="sim-ctl"><label for="simWidth">אורך</label><input type="range" id="simWidth" min="70" max="130" value="98"></div>
+          <div class="sim-ctl"><label for="simThick">עובי</label><input type="range" id="simThick" min="6" max="22" value="12"></div>
+          <div class="sim-ctl"><label for="simArch">קשת</label><input type="range" id="simArch" min="0" max="30" value="13"></div>
+          <div class="sim-ctl"><label for="simOpacity">עוצמה</label><input type="range" id="simOpacity" min="25" max="100" value="82"></div>
+          <div class="sim-actions">
+            <button class="btn btn-outline" type="button" id="simDownload" disabled>להוריד את ההדמיה</button>
+            <a class="btn btn-wa" id="simWa" href="https://wa.me/972502444994?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%99%D7%A8%2C%20%D7%A2%D7%A9%D7%99%D7%AA%D7%99%20%D7%94%D7%93%D7%9E%D7%99%D7%99%D7%AA%20%D7%92%D7%91%D7%95%D7%AA%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%99%D7%A7%D7%AA%20%D7%94%D7%AA%D7%90%D7%9E%D7%94%20%D7%97%D7%99%D7%A0%D7%9D.%20%D7%9E%D7%A6%D7%A8%D7%A4%D7%AA%20%D7%90%D7%AA%20%D7%94%D7%94%D7%93%D7%9E%D7%99%D7%94%20%D7%A9%D7%94%D7%95%D7%A8%D7%93%D7%AA%D7%99." target="_blank" rel="noopener">לשלוח לשיר בוואטסאפ</a>
+          </div>
+          <p class="sim-status" id="simStatus" aria-live="polite"></p>
+          <p class="sim-note">ההדמיה היא להמחשה בלבד ואינה תוצאה מובטחת. הצורה והגוון הסופיים נקבעים במיפוי אישי בקליניקה, לפי מבנה הפנים, העור והגבה הטבעית — ואת מאשרת אותם לפני שנוגעים בעור. התמונה מעובדת במכשיר שלך בלבד; היא לא מועלית לשרת ולא נשמרת אצלנו.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1135,6 +1238,138 @@ try{
   } else {
     revealEls.forEach(function(el){ el.classList.add("in"); });
   }
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var stage=document.getElementById('simStage'); if(!stage) return;
+  var before=document.getElementById('simBefore'), after=document.getElementById('simAfter'),
+      afterImg=document.getElementById('simAfterImg'), svg=document.getElementById('simSvg'),
+      empty=document.getElementById('simEmpty'), line=document.getElementById('simLine'),
+      knob=document.getElementById('simKnob'), compare=document.getElementById('simCompare'),
+      status=document.getElementById('simStatus'), download=document.getElementById('simDownload');
+  var P={y:168,spread:58,width:98,thick:12,arch:13,opacity:.82,color:'#5d4030',style:'micro'};
+  var photoUrl=null, hasPhoto=false;
+  function track(name){ try{ window.dataLayer=window.dataLayer||[]; window.dataLayer.push({event:name}); }catch(e){} }
+  // Brow outline in a 400x500 stage. side: -1 left of image, +1 right of image.
+  function browPoints(side){
+    var cx=200+side*P.spread, w=P.width, t=P.thick, a=P.arch, y=P.y, pts=[], i, u, x, top, bot;
+    for(i=0;i<=24;i++){ u=i/24; x=cx-side*w/2+side*w*u;
+      top=y-Math.sin(Math.PI*Math.pow(u,.8))*a-(1-u)*t*.18;
+      pts.push([x,top]); }
+    for(i=24;i>=0;i--){ u=i/24; x=cx-side*w/2+side*w*u;
+      var taper=Math.sin(Math.PI*Math.min(1,.12+u*.95));
+      bot=y-Math.sin(Math.PI*Math.pow(u,.8))*a+t*(.25+.75*taper);
+      pts.push([x,bot]); }
+    return pts;
+  }
+  function pathFrom(pts){ return 'M'+pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1);}).join(' L')+' Z'; }
+  function hairs(side){
+    var cx=200+side*P.spread,w=P.width,t=P.thick,a=P.arch,y=P.y,out='',i,u,x,y0,len,lean;
+    for(i=0;i<30;i++){ u=i/29; x=cx-side*w/2+side*w*u;
+      y0=y-Math.sin(Math.PI*Math.pow(u,.8))*a+t*.72;
+      len=t*(.75+.45*Math.sin(Math.PI*u));
+      lean=side*(2+7*u);
+      out+='<path d="M'+x.toFixed(1)+' '+y0.toFixed(1)+' q '+(lean*.4).toFixed(1)+' '+(-len*.6).toFixed(1)+' '+lean.toFixed(1)+' '+(-len).toFixed(1)+'" fill="none" stroke="'+P.color+'" stroke-width="1.7" stroke-linecap="round" opacity="'+(P.opacity*.9)+'"/>';
+    }
+    return out;
+  }
+  function render(){
+    var html='<defs><filter id="simSoft" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="2.6"/></filter></defs>';
+    [-1,1].forEach(function(side){
+      var d=pathFrom(browPoints(side));
+      if(P.style==='powder'||P.style==='combo')
+        html+='<path d="'+d+'" fill="'+P.color+'" opacity="'+(P.style==='combo'?P.opacity*.42:P.opacity*.78)+'" filter="url(#simSoft)"/>';
+      if(P.style==='micro'||P.style==='combo'){
+        if(P.style==='micro') html+='<path d="'+d+'" fill="'+P.color+'" opacity="'+(P.opacity*.16)+'"/>';
+        html+=hairs(side);
+      }
+    });
+    svg.innerHTML=html;
+  }
+  function setCompare(v){
+    v=Math.max(0,Math.min(100,v)); compare.value=v;
+    after.style.clipPath='inset(0 0 0 '+v+'%)';
+    line.style.left=v+'%'; knob.style.left=v+'%';
+  }
+  function loadFile(file){
+    if(!file) return;
+    if(file.type && file.type.indexOf('image/')!==0){ status.textContent='בחרי קובץ תמונה.'; return; }
+    if(photoUrl) URL.revokeObjectURL(photoUrl);
+    photoUrl=URL.createObjectURL(file);
+    before.src=photoUrl; afterImg.src=photoUrl;
+    before.hidden=false; after.hidden=false; empty.hidden=true;
+    line.hidden=false; knob.hidden=false; compare.disabled=false; download.disabled=false;
+    hasPhoto=true; setCompare(50); render();
+    status.textContent='ההדמיה מוכנה. כווני את הגובה והמרחק עד שהגבות יושבות על הגבות שלך, ואז גררי את הסליידר.';
+    track('brow_simulator_photo');
+  }
+  ['simCamera','simUpload'].forEach(function(id){
+    document.getElementById(id).addEventListener('change',function(e){ loadFile(e.target.files&&e.target.files[0]); e.target.value=''; });
+  });
+  compare.addEventListener('input',function(){ setCompare(+compare.value); });
+  [['simY','y',1],['simSpread','spread',1],['simWidth','width',1],['simThick','thick',1],['simArch','arch',1],['simOpacity','opacity',.01]].forEach(function(cfg){
+    document.getElementById(cfg[0]).addEventListener('input',function(e){ P[cfg[1]]=+e.target.value*cfg[2]; render(); });
+  });
+  document.getElementById('simStyle').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    P.style=b.dataset.style;
+    this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    render(); track('brow_simulator_style');
+  });
+  document.getElementById('simColor').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    P.color=b.dataset.color;
+    this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    render();
+  });
+  // Drag: near the brows moves them; elsewhere moves the comparison line.
+  var drag=null;
+  stage.addEventListener('pointerdown',function(e){
+    if(!hasPhoto) return;
+    var r=stage.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*400, y=(e.clientY-r.top)/r.height*500;
+    drag={mode:Math.abs(y-P.y)<46?'brows':'compare',dx:x,dy:y,y0:P.y,s0:P.spread};
+    stage.setPointerCapture(e.pointerId);
+    if(drag.mode==='compare') setCompare((e.clientX-r.left)/r.width*100);
+  });
+  stage.addEventListener('pointermove',function(e){
+    if(!drag) return;
+    var r=stage.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*400, y=(e.clientY-r.top)/r.height*500;
+    if(drag.mode==='compare'){ setCompare((e.clientX-r.left)/r.width*100); return; }
+    P.y=Math.max(90,Math.min(240,drag.y0+(y-drag.dy)));
+    P.spread=Math.max(38,Math.min(86,drag.s0+Math.abs(x-200)-Math.abs(drag.dx-200)));
+    document.getElementById('simY').value=P.y; document.getElementById('simSpread').value=P.spread;
+    render();
+  });
+  ['pointerup','pointercancel'].forEach(function(ev){ stage.addEventListener(ev,function(){drag=null;}); });
+  download.addEventListener('click',function(){
+    if(!hasPhoto) return;
+    var W=880,H=1100,c=document.createElement('canvas'); c.width=W; c.height=H;
+    var ctx=c.getContext('2d'), img=new Image();
+    img.onload=function(){
+      var scale=Math.max(W/img.naturalWidth,H/img.naturalHeight),
+          dw=img.naturalWidth*scale, dh=img.naturalHeight*scale;
+      ctx.drawImage(img,(W-dw)/2,(H-dh)/2,dw,dh);
+      var svgUrl=URL.createObjectURL(new Blob(['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="'+W+'" height="'+H+'">'+svg.innerHTML+'</svg>'],{type:'image/svg+xml'}));
+      var overlay=new Image();
+      overlay.onload=function(){
+        ctx.drawImage(overlay,0,0,W,H); URL.revokeObjectURL(svgUrl);
+        c.toBlob(function(blob){
+          var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+          a.download='shir-lavy-brow-simulation.jpg'; a.click();
+          setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+          status.textContent='ההדמיה הורדה. שלחי אותה לשיר בוואטסאפ לבדיקת התאמה חינם.';
+          track('brow_simulator_download');
+        },'image/jpeg',.92);
+      };
+      overlay.src=svgUrl;
+    };
+    img.src=photoUrl;
+  });
+  document.getElementById('simWa').addEventListener('click',function(){ track('brow_simulator_whatsapp'); });
+  render();
 })();
 </script>
 </body>
