@@ -1109,16 +1109,28 @@ try{
     return t ? Date.now() - t : -1;
   }
   function goToSite(){
+    /* While WhatsApp is in front the page is hidden: an iPhone drops a
+       navigation started then, and clearing the flag first left nothing
+       to trigger the move on return (she landed back on this page).
+       Keep the flag armed while hidden; the return handlers below fire
+       the move the moment she is back in the browser. */
+    if(document.hidden){ return; }
     waFlagClear();
     dl("lead_thank_you_redirect");
     window.location.href = SITE_THANKS;
   }
+  function waReturnCheck(){
+    var age = waFlagAge();
+    if(age < 0 || document.hidden){ return; }
+    if(age > 30 * 60 * 1000){ waFlagClear(); return; }
+    if(waHiddenAt || age > 600){ goToSite(); }
+  }
   document.addEventListener("visibilitychange", function(){
     if(document.hidden){
       if(waFlagAge() >= 0){ waHiddenAt = Date.now(); }
-    } else if(waHiddenAt && Date.now() - waHiddenAt > 600 && waFlagAge() >= 0){
-      /* Back from WhatsApp before the armed redirect fired: go to the site. */
-      goToSite();
+    } else {
+      /* Back from WhatsApp: move to the main site now. */
+      waReturnCheck();
     }
   });
   window.addEventListener("pageshow", function(e){
@@ -1130,6 +1142,7 @@ try{
       goToSite();
     }
   });
+  window.addEventListener("focus", waReturnCheck);
   document.getElementById("waForm").addEventListener("submit", function(e){
     e.preventDefault();
     var name = document.getElementById("fName").value.trim();
@@ -1144,9 +1157,7 @@ try{
       document.getElementById("fPhone").focus();
       return;
     }
-    var msg = "היי שיר" + (name ? ", אני " + name : "") +
-      ". מעניין אותי: " + interest + ". " + prev +
-      ". אשמח לבדיקת התאמה וייעוץ. שולחת תמונה של הגבות:";
+    var msg = "היי שיר, אשמח לבדיקת התאמה לאיפור קבוע בגבות. שולחת תמונה של הגבות שלי:";
     btn.disabled = true;
     status.textContent = "שולחת את הפרטים…";
     status.classList.add("show");
