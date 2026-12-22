@@ -1,0 +1,217 @@
+/* ARIA chatbot — cream / gold / rose-gold, RTL, mobile-first */
+.aria-chat {
+  position: fixed;
+  inset-inline-start: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  font-family: inherit;
+}
+.aria-chat__fab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px 6px 6px;
+  border: 1px solid #d9bd8f;
+  border-radius: 999px;
+  background: #fffaf2;
+  color: #5c4326;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(92, 67, 38, 0.22);
+}
+.aria-chat__fab img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #c9a45c;
+}
+.aria-chat__nudge {
+  display: block;
+  margin-bottom: 10px;
+  max-width: 240px;
+  padding: 10px 14px;
+  border: 1px solid #d9bd8f;
+  border-radius: 16px;
+  background: #fffaf2;
+  color: #5c4326;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(92, 67, 38, 0.18);
+}
+.aria-chat__panel {
+  width: min(380px, calc(100vw - 24px));
+  max-height: min(620px, calc(100dvh - 32px));
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e3cfa5;
+  border-radius: 22px;
+  background: #fffdf8;
+  box-shadow: 0 24px 60px rgba(92, 67, 38, 0.28);
+  overflow: hidden;
+}
+.aria-chat__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #f7ecd9, #f3e2cf);
+  border-bottom: 1px solid #e3cfa5;
+}
+.aria-chat__head img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #c9a45c;
+}
+.aria-chat__head strong {
+  display: block;
+  color: #5c4326;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+}
+.aria-chat__head span {
+  color: #8a6d45;
+  font-size: 12.5px;
+}
+.aria-chat__head button {
+  margin-inline-start: auto;
+  border: 0;
+  background: transparent;
+  color: #5c4326;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+.aria-chat__body {
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.aria-chat__msg {
+  margin: 0;
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.aria-chat__msg--aria {
+  align-self: flex-start;
+  background: #f7ecd9;
+  color: #4a3820;
+  border-end-start-radius: 4px;
+}
+.aria-chat__msg--user {
+  align-self: flex-end;
+  background: #8f6a4b;
+  color: #fffaf2;
+  border-end-end-radius: 4px;
+}
+.aria-chat__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.aria-chat__chips button,
+.aria-chat__chips a {
+  padding: 9px 14px;
+  border: 1px solid #c9a45c;
+  border-radius: 999px;
+  background: #fff;
+  color: #5c4326;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.aria-chat__chips button:hover,
+.aria-chat__chips a:hover {
+  background: #f7ecd9;
+}
+.aria-chat__chip--faq {
+  border-style: dashed !important;
+  font-weight: 500 !important;
+}
+.aria-chat__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.aria-chat__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #5c4326;
+}
+.aria-chat__form input[type="text"],
+.aria-chat__form input:not([type]) ,
+.aria-chat__form input[inputmode="tel"] {
+  padding: 11px 14px;
+  border: 1px solid #d9bd8f;
+  border-radius: 12px;
+  font-size: 16px;
+  background: #fff;
+  color: #333;
+}
+.aria-chat__consent {
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 10px !important;
+  font-weight: 500 !important;
+  line-height: 1.5;
+}
+.aria-chat__consent input {
+  margin-top: 4px;
+  width: 18px;
+  height: 18px;
+  accent-color: #8f6a4b;
+}
+.aria-chat__form button {
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #8f6a4b;
+  color: #fffaf2;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.aria-chat__error {
+  color: #b3261e;
+  font-size: 13.5px;
+}
+.aria-chat__foot {
+  padding: 10px 16px;
+  border-top: 1px solid #efe3cd;
+  font-size: 13.5px;
+  color: #8a6d45;
+  text-align: center;
+}
+.aria-chat__foot a {
+  color: #5c4326;
+  font-weight: 700;
+}
+@media (max-width: 480px) {
+  .aria-chat {
+    inset-inline-start: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .aria-chat__panel {
+    width: calc(100vw - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aria-chat * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import "./globals.css";
 import "./commerce.css";
 import "./legal.css";
+import "./aria-chat.css";
 // Page-specific stylesheets are imported by their own route files
 // (home.css, about.css, treatments.css, academy.css, contact.css, checkout.css,
 // service-pages.css)
@@ -14,6 +15,7 @@ import { SiteProvider } from "@/lib/site";
 import { Shell } from "@/components/shell";
 import { loadShop } from "@/lib/storely";
 import { ShabbatGate } from "@/components/shabbat-gate";
+import { AriaChat } from "@/components/aria-chat";
 import { shabbatSchedule } from "@/lib/shabbat";
 import { shabbatForceClosed } from "@/lib/shabbat-guard";
 import { SITE_DESCRIPTION, SITE_EMAIL, SITE_NAME, SITE_URL, PHONE } from "@/lib/data";
@@ -130,6 +132,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             allowPreview={process.env.VERCEL_ENV !== "production"}
           >
             <Shell>{children}</Shell>
+            <AriaChat />
           </ShabbatGate>
         </SiteProvider>
         <AccessibilityTools />
