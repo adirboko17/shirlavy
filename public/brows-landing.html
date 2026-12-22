@@ -393,7 +393,7 @@ try{
   .sim-stage{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);touch-action:none;user-select:none}
   .sim-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
   .sim-after{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
-  .sim-after svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .sim-after canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .sim-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:28px;color:var(--muted)}
   .sim-empty .face{width:150px;height:190px;border:2px dashed var(--gold-2);border-radius:50% 50% 46% 46%;margin:0 auto 16px;position:relative}
   .sim-empty .face::before,.sim-empty .face::after{content:"";position:absolute;top:62px;width:34px;height:9px;border-top:4px solid var(--gold);border-radius:50%}
@@ -547,7 +547,7 @@ try{
     <div class="wrap">
       <p class="kicker">הדמיה אישית, כאן ועכשיו</p>
       <h2>רוצה לראות את הגבות<br>על הפנים שלך?</h2>
-      <p class="lead">צלמי את הפנים בלי איפור, באור יום ומול המצלמה — וראי הדמיית גבות עלייך, עם סליידר לפני/אחרי. התמונה נשארת במכשיר שלך בלבד ולא נשלחת לשום מקום.</p>
+      <p class="lead">צלמי את הפנים בלי איפור, באור יום ומול המצלמה. המערכת מזהה אוטומטית את הגבות האמיתיות שלך ומניחה עליהן מרקם מגבות אמיתיות אחרי טיפול אצל שיר, עם סליידר לפני/אחרי. התמונה נשארת במכשיר שלך בלבד ולא נשלחת לשום מקום.</p>
       <div class="sim-grid">
         <div>
           <div class="sim-stage" id="simStage" aria-label="הדמיית גבות אישית — גררי להשוואת לפני ואחרי">
@@ -560,7 +560,7 @@ try{
             <img id="simBefore" alt="התמונה שלך לפני ההדמיה" hidden>
             <div class="sim-after" id="simAfter" hidden>
               <img id="simAfterImg" alt="" aria-hidden="true">
-              <svg id="simSvg" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <canvas id="simCanvas" width="800" height="1000" aria-hidden="true"></canvas>
             </div>
             <span class="sim-tag before">לפני</span>
             <span class="sim-tag after">הדמיה</span>
@@ -574,7 +574,7 @@ try{
         </div>
         <div class="sim-panel">
           <h3>ככה זה עובד</h3>
-          <p class="hint">1. צלמי או העלי תמונת פנים בלי איפור. 2. כווני את הגבות למקום שלהן עם המחוונים או בגרירה על התמונה. 3. בחרי שיטה וגוון, גררי את הסליידר — ושלחי לי את ההדמיה בוואטסאפ לבדיקת התאמה חינם.</p>
+          <p class="hint">1. צלמי או העלי תמונת פנים בלי איפור. 2. הגבות שלך יזוהו אוטומטית וההדמיה תונח בדיוק עליהן. 3. בחרי שיטה וגוון, כווני בעדינות אם צריך, גררי את הסליידר — ושלחי לי את ההדמיה בוואטסאפ לבדיקת התאמה חינם.</p>
           <div class="sim-actions">
             <label class="btn btn-wa" for="simCamera">לצלם עכשיו</label>
             <input type="file" id="simCamera" accept="image/*" capture="user" hidden>
@@ -589,17 +589,17 @@ try{
           </div>
           <p class="hint"><b>גוון</b></p>
           <div class="sim-swatches" id="simColor" role="group" aria-label="גוון גבות">
+            <button type="button" data-color="auto" style="background:linear-gradient(135deg,#8a6844 0 45%,#2b2320 55% 100%)" aria-label="גוון טבעי אוטומטי מהגבות שלך" aria-pressed="true" title="גוון טבעי אוטומטי"></button>
             <button type="button" data-color="#8a6844" style="background:#8a6844" aria-label="חום בהיר" aria-pressed="false"></button>
-            <button type="button" data-color="#5d4030" style="background:#5d4030" aria-label="חום" aria-pressed="true"></button>
+            <button type="button" data-color="#5d4030" style="background:#5d4030" aria-label="חום" aria-pressed="false"></button>
             <button type="button" data-color="#3e2a20" style="background:#3e2a20" aria-label="חום כהה" aria-pressed="false"></button>
             <button type="button" data-color="#2b2320" style="background:#2b2320" aria-label="שחור רך" aria-pressed="false"></button>
           </div>
-          <div class="sim-ctl"><label for="simY">גובה</label><input type="range" id="simY" min="90" max="240" value="168"></div>
-          <div class="sim-ctl"><label for="simSpread">מרחק</label><input type="range" id="simSpread" min="38" max="86" value="58"></div>
-          <div class="sim-ctl"><label for="simWidth">אורך</label><input type="range" id="simWidth" min="70" max="130" value="98"></div>
-          <div class="sim-ctl"><label for="simThick">עובי</label><input type="range" id="simThick" min="6" max="22" value="12"></div>
-          <div class="sim-ctl"><label for="simArch">קשת</label><input type="range" id="simArch" min="0" max="30" value="13"></div>
-          <div class="sim-ctl"><label for="simOpacity">עוצמה</label><input type="range" id="simOpacity" min="25" max="100" value="82"></div>
+          <div class="sim-ctl"><label for="simY">גובה</label><input type="range" id="simY" min="-20" max="20" value="0"></div>
+          <div class="sim-ctl"><label for="simLength">אורך</label><input type="range" id="simLength" min="90" max="115" value="97"></div>
+          <div class="sim-ctl"><label for="simThick">עובי</label><input type="range" id="simThick" min="70" max="140" value="100"></div>
+          <div class="sim-ctl"><label for="simArch">קשת</label><input type="range" id="simArch" min="-10" max="20" value="0"></div>
+          <div class="sim-ctl"><label for="simOpacity">עוצמה</label><input type="range" id="simOpacity" min="30" max="100" value="58"></div>
           <div class="sim-actions">
             <button class="btn btn-outline" type="button" id="simDownload" disabled>להוריד את ההדמיה</button>
             <a class="btn btn-wa" id="simWa" href="https://wa.me/972502444994?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%99%D7%A8%2C%20%D7%A2%D7%A9%D7%99%D7%AA%D7%99%20%D7%94%D7%93%D7%9E%D7%99%D7%99%D7%AA%20%D7%92%D7%91%D7%95%D7%AA%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%99%D7%A7%D7%AA%20%D7%94%D7%AA%D7%90%D7%9E%D7%94%20%D7%97%D7%99%D7%A0%D7%9D.%20%D7%9E%D7%A6%D7%A8%D7%A4%D7%AA%20%D7%90%D7%AA%20%D7%94%D7%94%D7%93%D7%9E%D7%99%D7%94%20%D7%A9%D7%94%D7%95%D7%A8%D7%93%D7%AA%D7%99.">לשלוח לשיר בוואטסאפ</a>
@@ -1338,71 +1338,323 @@ try{
   "use strict";
   var stage=document.getElementById('simStage'); if(!stage) return;
   var before=document.getElementById('simBefore'), after=document.getElementById('simAfter'),
-      afterImg=document.getElementById('simAfterImg'), svg=document.getElementById('simSvg'),
-      empty=document.getElementById('simEmpty'), line=document.getElementById('simLine'),
-      knob=document.getElementById('simKnob'), compare=document.getElementById('simCompare'),
-      status=document.getElementById('simStatus'), download=document.getElementById('simDownload');
-  var P={y:168,spread:58,width:98,thick:12,arch:13,opacity:.82,color:'#5d4030',style:'micro'};
-  var photoUrl=null, hasPhoto=false;
+      afterImg=document.getElementById('simAfterImg'), canvas=document.getElementById('simCanvas'),
+      ctx=canvas.getContext('2d'), empty=document.getElementById('simEmpty'),
+      line=document.getElementById('simLine'), knob=document.getElementById('simKnob'),
+      compare=document.getElementById('simCompare'), status=document.getElementById('simStatus'),
+      download=document.getElementById('simDownload');
+  var W=400,H=500,S=2; // stage units; canvas is 2x for crispness
+  var P={y:0,length:.97,thick:1,arch:0,opacity:.58,color:'auto',style:'micro'};
+  var photoUrl=null, photoBitmap=null, photoW=0, photoH=0, hasPhoto=false;
+  var brows=null; // [{center:[{x,y}...tail->head], thick:[...], side:-1|1}]
+  var detected=false, naturalColor='#4a3128';
+  var db=null, atlas=null, assetsPromise=null, landmarkerPromise=null;
+  var tintCache={};
+  var LEFT=[70,63,105,66,107,55,65,52,53,46];
+  var RIGHT=[300,293,334,296,336,285,295,282,283,276];
+
   function track(name){ try{ window.dataLayer=window.dataLayer||[]; window.dataLayer.push({event:name}); }catch(e){} }
-  // Brow outline in a 400x500 stage. side: -1 left of image, +1 right of image.
-  function browPoints(side){
-    var cx=200+side*P.spread, w=P.width, t=P.thick, a=P.arch, y=P.y, pts=[], i, u, x, top, bot;
-    for(i=0;i<=24;i++){ u=i/24; x=cx-side*w/2+side*w*u;
-      top=y-Math.sin(Math.PI*Math.pow(u,.8))*a-(1-u)*t*.18;
-      pts.push([x,top]); }
-    for(i=24;i>=0;i--){ u=i/24; x=cx-side*w/2+side*w*u;
-      var taper=Math.sin(Math.PI*Math.min(1,.12+u*.95));
-      bot=y-Math.sin(Math.PI*Math.pow(u,.8))*a+t*(.25+.75*taper);
-      pts.push([x,bot]); }
-    return pts;
+  function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+  function hexRgb(hex){ var n=parseInt(hex.slice(1),16); return [n>>16&255,n>>8&255,n&255]; }
+  function rgbHex(r,g,b){ return '#'+[r,g,b].map(function(v){return clamp(Math.round(v),0,255).toString(16).padStart(2,'0');}).join(''); }
+
+  /* ---------- real AFTER-photo texture database ---------- */
+  function loadAssets(){
+    if(assetsPromise) return assetsPromise;
+    assetsPromise=Promise.all([
+      fetch('/assets/brow-simulator/brow-database.json').then(function(r){ if(!r.ok) throw new Error('db'); return r.json(); }),
+      new Promise(function(resolve,reject){ var img=new Image(); img.onload=function(){resolve(img);}; img.onerror=reject; img.src='/assets/brow-simulator/brow-texture-atlas.webp'; })
+    ]).then(function(res){ db=res[0]; atlas=res[1]; return true; })
+      .catch(function(){ db=null; atlas=null; return false; });
+    return assetsPromise;
   }
-  function pathFrom(pts){ return 'M'+pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1);}).join(' L')+' Z'; }
-  function hairs(side){
-    var cx=200+side*P.spread,w=P.width,t=P.thick,a=P.arch,y=P.y,out='',i,u,x,y0,len,lean;
-    for(i=0;i<30;i++){ u=i/29; x=cx-side*w/2+side*w*u;
-      y0=y-Math.sin(Math.PI*Math.pow(u,.8))*a+t*.72;
-      len=t*(.75+.45*Math.sin(Math.PI*u));
-      lean=side*(2+7*u);
-      out+='<path d="M'+x.toFixed(1)+' '+y0.toFixed(1)+' q '+(lean*.4).toFixed(1)+' '+(-len*.6).toFixed(1)+' '+lean.toFixed(1)+' '+(-len).toFixed(1)+'" fill="none" stroke="'+P.color+'" stroke-width="1.7" stroke-linecap="round" opacity="'+(P.opacity*.9)+'"/>';
+  function profileAt(arr,u){
+    if(!arr||!arr.length) return .5;
+    var x=clamp(u,0,1)*(arr.length-1), i=Math.floor(x), f=x-i;
+    var a=arr[i], b=arr[Math.min(arr.length-1,i+1)];
+    if(!a) a=b||.5; if(!b) b=a;
+    return a+(b-a)*f;
+  }
+  function archOf(brow){
+    var c=brow.center, len=0,i;
+    for(i=1;i<c.length;i++) len+=Math.hypot(c[i].x-c[i-1].x,c[i].y-c[i-1].y);
+    var peak=Math.min.apply(null,c.map(function(p){return p.y;}));
+    return len?((c[0].y+c[c.length-1].y)/2-peak)/len:0;
+  }
+  function chooseTemplate(brow){
+    if(!db||!db.entries) return null;
+    var want=P.style==='micro'?'micro':'combo';
+    var target=hexRgb(P.color==='auto'?naturalColor:P.color), arch=archOf(brow), best=null,bestScore=-1e9;
+    db.entries.forEach(function(e){
+      if(e.style!==want) return;
+      var c=hexRgb(e.color), dist=Math.hypot(c[0]-target[0],c[1]-target[1],c[2]-target[2]);
+      var cp=e.centerProfile||[], eArch=((cp[1]||.5)+(cp[7]||.5))/2-Math.min(cp[3]||.5,cp[4]||.5,cp[5]||.5);
+      var score=(e.quality||.7)*3-dist/130-Math.abs(eArch-arch)*1.6;
+      if(P.style==='powder') score+=(e.id==='combo-7'||e.id==='combo-4'||e.id==='combo-8'||e.id==='combo-2')?.7:0;
+      if(score>bestScore){ bestScore=score; best=e; }
+    });
+    return best;
+  }
+  function tintedSprite(entry,mirror){
+    var color=P.color==='auto'?naturalColor:P.color;
+    var key=entry.id+'|'+color+'|'+(mirror?'m':'n')+'|'+P.style;
+    if(tintCache[key]) return tintCache[key];
+    var cellX=(entry.atlasCell%db.columns)*db.cellWidth, cellY=Math.floor(entry.atlasCell/db.columns)*db.cellHeight;
+    var c=document.createElement('canvas'); c.width=db.cellWidth; c.height=db.cellHeight;
+    var g=c.getContext('2d');
+    if(mirror){ g.translate(db.cellWidth,0); g.scale(-1,1); }
+    g.drawImage(atlas,cellX,cellY,db.cellWidth,db.cellHeight,0,0,db.cellWidth,db.cellHeight);
+    // Recolour by luminance: keep every real hair stroke, shift pigment to the chosen/natural tone.
+    try{
+      var img=g.getImageData(0,0,c.width,c.height), d=img.data, t=hexRgb(color);
+      var powder=P.style==='powder';
+      for(var i=0;i<d.length;i+=4){
+        if(d[i+3]<52){ d[i+3]=0; continue; }
+        d[i+3]=Math.pow((d[i+3]-52)/203,1.55)*255;
+        var lum=(.299*d[i]+.587*d[i+1]+.114*d[i+2])/255;
+        var k=powder?(.55+.75*lum):(.35+1.05*lum);
+        d[i]=clamp(t[0]*k,0,255); d[i+1]=clamp(t[1]*k,0,255); d[i+2]=clamp(t[2]*k,0,255);
+        if(powder) d[i+3]*=.82;
+      }
+      g.putImageData(img,0,0);
+    }catch(e){}
+    tintCache[key]=c; return c;
+  }
+
+  /* ---------- geometry ---------- */
+  function coverPoint(nx,ny){
+    var scale=Math.max(W/photoW,H/photoH), dw=photoW*scale, dh=photoH*scale;
+    return {x:(W-dw)/2+nx*dw, y:(H-dh)/2+ny*dh};
+  }
+  function browFromLandmarks(pts,idx,side){
+    var top=idx.slice(0,5).map(function(i){return coverPoint(pts[i].x,pts[i].y);});
+    var bot=idx.slice(5).map(function(i){return coverPoint(pts[i].x,pts[i].y);}); // head -> tail
+    var center=[],thick=[];
+    for(var i=0;i<5;i++){
+      var b=bot[4-i];
+      center.push({x:(top[i].x+b.x)/2,y:(top[i].y+b.y)/2});
+      thick.push(Math.max(4,Math.hypot(top[i].x-b.x,top[i].y-b.y)));
     }
-    return out;
+    return {center:center,thick:thick,side:side};
   }
-  function render(){
-    var html='<defs><filter id="simSoft" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="2.6"/></filter></defs>';
-    [-1,1].forEach(function(side){
-      var d=pathFrom(browPoints(side));
-      if(P.style==='powder'||P.style==='combo')
-        html+='<path d="'+d+'" fill="'+P.color+'" opacity="'+(P.style==='combo'?P.opacity*.42:P.opacity*.78)+'" filter="url(#simSoft)"/>';
-      if(P.style==='micro'||P.style==='combo'){
-        if(P.style==='micro') html+='<path d="'+d+'" fill="'+P.color+'" opacity="'+(P.opacity*.16)+'"/>';
-        html+=hairs(side);
+  function fallbackBrows(){
+    function make(side){
+      var cx=200+side*58, center=[],thick=[7,11,13,12,9];
+      for(var i=0;i<5;i++){ var u=i/4; center.push({x:cx-side*49+side*98*u,y:178-Math.sin(Math.PI*u)*13+(u-.5)*4}); }
+      return {center:center,thick:thick,side:side};
+    }
+    return [make(-1),make(1)];
+  }
+  function sampleCenter(brow,u){
+    // Catmull-Rom through the five landmark centres, tail -> head.
+    var pts=brow.center, x=clamp(u,0,1)*4, i=Math.min(3,Math.floor(x)), t=x-i;
+    var p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(4,i+2)];
+    function cr(a,b,c,d){ return .5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t); }
+    return {x:cr(p0.x,p1.x,p2.x,p3.x),y:cr(p0.y,p1.y,p2.y,p3.y)};
+  }
+  function adjustedBrow(brow){
+    var c=brow.center, mid={x:(c[0].x+c[4].x)/2,y:(c[0].y+c[4].y)/2};
+    var center=c.map(function(p,i){
+      var u=i/4, archLift=Math.sin(Math.PI*clamp((u-.08)/.84,0,1))*(4+P.arch);
+      return {x:mid.x+(p.x-mid.x)*P.length, y:p.y+P.y-archLift*.45};
+    });
+    var thick=brow.thick.map(function(t){ return t*P.thick; });
+    return {center:center,thick:thick,side:brow.side};
+  }
+
+  /* ---------- realistic rendering: real texture warped onto the real brow ---------- */
+  function drawBrow(rawBrow){
+    var brow=adjustedBrow(rawBrow);
+    var styleBoost=P.style==='powder'?1.04:(P.style==='combo'?1.0:.94);
+    var N=72, samples=[];
+    for(var i=0;i<=N;i++){
+      var u=i/N, c=sampleCenter(brow,u);
+      var thick=profileAt(brow.thick.map(function(t){return t;}),u)*styleBoost;
+      // Natural taper: fuller body/head, fine tail.
+      thick*= .5+.62*Math.sin(Math.PI*Math.min(1,.16+u*.92));
+      samples.push({u:u,c:c,thick:Math.max(2.2,thick)});
+    }
+    // Soft pigment wash inside the brow shape first, so gaps fill like healed pigment, not marker.
+    ctx.save();
+    ctx.beginPath();
+    samples.forEach(function(s,i){
+      var n=normalAt(samples,i), x=(s.c.x+n.x*s.thick*.52)*S, y=(s.c.y+n.y*s.thick*.52)*S;
+      i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+    });
+    for(var j=N;j>=0;j--){
+      var s2=samples[j], n2=normalAt(samples,j);
+      ctx.lineTo((s2.c.x-n2.x*s2.thick*.52)*S,(s2.c.y-n2.y*s2.thick*.52)*S);
+    }
+    ctx.closePath();
+    ctx.globalAlpha=P.opacity*(P.style==='powder'?.22:(P.style==='combo'?.14:.08));
+    ctx.fillStyle=P.color==='auto'?naturalColor:P.color;
+    ctx.filter='blur('+(P.style==='powder'?5:3)+'px)';
+    ctx.fill(); ctx.restore();
+
+    var entry=chooseTemplate(brow);
+    if(!entry||!atlas){ drawHairFallback(samples); return; }
+    var mirror=brow.side>0; // image-right brow: tail is on the right
+    var sprite=tintedSprite(entry,mirror), box=entry.spriteBox||[10,10,492,140];
+    ctx.save();
+    var baseAlpha=P.opacity*(P.style==='powder'?.72:.88);
+    if(P.style==='powder') ctx.filter='blur(1.6px)';
+    for(var k=0;k<N;k++){
+      var a=samples[k], b=samples[k+1], uMid=(a.u+b.u)/2;
+      var cx=(a.c.x+b.c.x)/2, cy=(a.c.y+b.c.y)/2;
+      var tx=b.c.x-a.c.x, ty=b.c.y-a.c.y, segLen=Math.max(1.2,Math.hypot(tx,ty));
+      tx/=segLen; ty/=segLen;
+      var nx=-ty, ny=tx; if(ny<0){ nx=-nx; ny=-ny; } // normal pointing down the face
+      var srcThick=Math.max(8,profileAt(entry.thicknessProfile,uMid)*box[3]);
+      var destThick=(a.thick+b.thick)/2;
+      var scaleY=(destThick*S)/srcThick;
+      var srcCenterY=box[1]+clamp(profileAt(entry.centerProfile,uMid),.32,.68)*box[3];
+      var srcSliceW=box[2]/N;
+      var srcX=mirror ? (db.cellWidth-(box[0]+uMid*box[2])-srcSliceW/2)
+                      : (box[0]+uMid*box[2]-srcSliceW/2);
+      var destW=segLen*S*1.08; // slight overlap only: more would accumulate alpha into a solid block
+      var endFade=uMid<.14?(.05+.95*uMid/.14):(uMid>.94?1-.45*(uMid-.94)/.06:1);
+      ctx.globalAlpha=baseAlpha*endFade;
+      ctx.setTransform(tx*S,ty*S,nx*scaleY,ny*scaleY,cx*S,cy*S);
+      ctx.drawImage(sprite,srcX,0,srcSliceW,db.cellHeight,
+        -destW/(2*S),-srcCenterY,destW/S,db.cellHeight);
+    }
+    ctx.restore(); ctx.setTransform(1,0,0,1,0,0); ctx.filter='none';
+  }
+  function normalAt(samples,i){
+    var a=samples[Math.max(0,i-1)].c, b=samples[Math.min(samples.length-1,i+1)].c;
+    var tx=b.x-a.x, ty=b.y-a.y, len=Math.hypot(tx,ty)||1;
+    var nx=-ty/len, ny=tx/len; if(ny<0){nx=-nx;ny=-ny;}
+    return {x:nx,y:ny};
+  }
+  function drawHairFallback(samples){
+    // Only if the texture database cannot load: fine directional strokes, never a solid marker shape.
+    ctx.save(); ctx.strokeStyle=P.color==='auto'?naturalColor:P.color; ctx.lineCap='round';
+    samples.forEach(function(s,i){
+      if(i%2) return;
+      var n=normalAt(samples,i), t={x:-n.y,y:n.x};
+      for(var r=-1;r<=1;r++){
+        ctx.globalAlpha=P.opacity*(.28+.2*Math.abs(r));
+        ctx.lineWidth=1.1;
+        ctx.beginPath();
+        ctx.moveTo((s.c.x+n.x*s.thick*.42+t.x*r*1.4)*S,(s.c.y+n.y*s.thick*.42+t.y*r*1.4)*S);
+        ctx.quadraticCurveTo((s.c.x+t.x*(r*1.4-2))*S,(s.c.y+t.y*(r*1.4-2))*S,
+          (s.c.x-n.x*s.thick*.48+t.x*(r*1.4-4.5))*S,(s.c.y-n.y*s.thick*.48+t.y*(r*1.4-4.5))*S);
+        ctx.stroke();
       }
     });
-    svg.innerHTML=html;
+    ctx.restore();
+  }
+  function render(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    if(!hasPhoto||!brows) return;
+    brows.forEach(drawBrow);
   }
   function setCompare(v){
-    v=Math.max(0,Math.min(100,v)); compare.value=v;
-    after.style.clipPath='inset(0 0 0 '+v+'%)';
+    v=clamp(v,0,100); compare.value=v;
+    after.style.clipPath='inset(0 '+(100-v)+'% 0 0)'; // simulation left of the line, before right (matches labels)
     line.style.left=v+'%'; knob.style.left=v+'%';
   }
+
+  /* ---------- on-device face landmark detection (photo never leaves the device) ---------- */
+  function loadLandmarker(){
+    if(landmarkerPromise) return landmarkerPromise;
+    landmarkerPromise=import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs')
+      .then(function(vision){
+        return vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm')
+          .then(function(fileset){
+            // CPU delegate: one still photo, and it avoids WebGL failures on some phones.
+            return vision.FaceLandmarker.createFromOptions(fileset,{
+              baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',delegate:'CPU'},
+              runningMode:'IMAGE',numFaces:1
+            });
+          });
+      });
+    return landmarkerPromise;
+  }
+  function sampleNaturalColor(){
+    try{
+      var c=document.createElement('canvas'); c.width=400; c.height=500;
+      var g=c.getContext('2d',{willReadFrequently:true});
+      var scale=Math.max(400/photoW,500/photoH), dw=photoW*scale, dh=photoH*scale;
+      g.drawImage(photoBitmap,(400-dw)/2,(500-dh)/2,dw,dh);
+      var data=g.getImageData(0,0,400,500).data, vals=[];
+      brows.forEach(function(brow){
+        for(var i=0;i<=20;i++){
+          var p=sampleCenter(brow,i/20);
+          for(var dy=-3;dy<=3;dy+=3) for(var dx=-3;dx<=3;dx+=3){
+            var x=Math.round(p.x+dx), y=Math.round(p.y+dy);
+            if(x<0||y<0||x>=400||y>=500) continue;
+            var o=(y*400+x)*4, r=data[o],gg=data[o+1],b=data[o+2];
+            vals.push({lum:.299*r+.587*gg+.114*b,r:r,g:gg,b:b});
+          }
+        }
+      });
+      vals.sort(function(a,b){return a.lum-b.lum;});
+      var dark=vals.slice(0,Math.max(8,Math.floor(vals.length*.32)));
+      function med(k){ var a=dark.map(function(v){return v[k];}).sort(function(x,y){return x-y;}); return a[Math.floor(a.length/2)]; }
+      // Slightly deepen the sampled tone: healed pigment reads a touch deeper than sparse natural hair.
+      naturalColor=rgbHex(med('r')*.82,med('g')*.82,med('b')*.82);
+    }catch(e){}
+  }
+  function detectBrows(){
+    status.textContent='מזהה את הגבות שלך בתמונה…';
+    return Promise.all([loadAssets(),loadLandmarker()])
+      .then(function(res){
+        var landmarker=res[1], result=landmarker.detect(photoBitmap);
+        if(result&&result.faceLandmarks&&result.faceLandmarks.length){
+          var pts=result.faceLandmarks[0];
+          brows=[browFromLandmarks(pts,LEFT,-1),browFromLandmarks(pts,RIGHT,1)];
+          detected=true; sampleNaturalColor(); render();
+          status.textContent='הגבות זוהו אוטומטית וההדמיה יושבת עליהן. גררי את הסליידר להשוואה.';
+          track('brow_simulator_detected');
+        }else{
+          brows=fallbackBrows(); detected=false; render();
+          status.textContent='לא זוהו פנים בבירור. נסי תמונה חזיתית באור יום, או גררי את הגבות למקום.';
+          track('brow_simulator_no_face');
+        }
+      })
+      .catch(function(err){
+        try{ console.warn('brow detection failed',err&&err.message); }catch(e){}
+        brows=fallbackBrows(); detected=false; render();
+        status.textContent='הזיהוי האוטומטי לא נטען. גררי את הגבות למקום, או נסי שוב בחיבור יציב.';
+        track('brow_simulator_detect_failed');
+      });
+  }
+
   function loadFile(file){
     if(!file) return;
-    if(file.type && file.type.indexOf('image/')!==0){ status.textContent='בחרי קובץ תמונה.'; return; }
+    if(file.type&&file.type.indexOf('image/')!==0){ status.textContent='בחרי קובץ תמונה.'; return; }
     if(photoUrl) URL.revokeObjectURL(photoUrl);
     photoUrl=URL.createObjectURL(file);
-    before.src=photoUrl; afterImg.src=photoUrl;
-    before.hidden=false; after.hidden=false; empty.hidden=true;
-    line.hidden=false; knob.hidden=false; compare.disabled=false; download.disabled=false;
-    hasPhoto=true; setCompare(50); render();
-    status.textContent='ההדמיה מוכנה. כווני את הגובה והמרחק עד שהגבות יושבות על הגבות שלך, ואז גררי את הסליידר.';
-    track('brow_simulator_photo');
+    var bitmapPromise=(window.createImageBitmap)
+      ? createImageBitmap(file,{imageOrientation:'from-image'}).catch(function(){return createImageBitmap(file);})
+      : Promise.reject(new Error('no bitmap'));
+    bitmapPromise.then(function(bitmap){
+      photoBitmap=bitmap; photoW=bitmap.width; photoH=bitmap.height;
+      before.src=photoUrl; afterImg.src=photoUrl;
+      before.hidden=false; after.hidden=false; empty.hidden=true;
+      line.hidden=false; knob.hidden=false; compare.disabled=false; download.disabled=false;
+      hasPhoto=true; brows=fallbackBrows(); setCompare(50); render();
+      track('brow_simulator_photo');
+      detectBrows();
+    }).catch(function(){
+      var img=new Image();
+      img.onload=function(){
+        photoBitmap=img; photoW=img.naturalWidth; photoH=img.naturalHeight;
+        before.src=photoUrl; afterImg.src=photoUrl;
+        before.hidden=false; after.hidden=false; empty.hidden=true;
+        line.hidden=false; knob.hidden=false; compare.disabled=false; download.disabled=false;
+        hasPhoto=true; brows=fallbackBrows(); setCompare(50); render();
+        track('brow_simulator_photo'); detectBrows();
+      };
+      img.src=photoUrl;
+    });
   }
   ['simCamera','simUpload'].forEach(function(id){
     document.getElementById(id).addEventListener('change',function(e){ loadFile(e.target.files&&e.target.files[0]); e.target.value=''; });
   });
   compare.addEventListener('input',function(){ setCompare(+compare.value); });
-  [['simY','y',1],['simSpread','spread',1],['simWidth','width',1],['simThick','thick',1],['simArch','arch',1],['simOpacity','opacity',.01]].forEach(function(cfg){
+  [['simY','y',1],['simLength','length',.01],['simThick','thick',.01],['simArch','arch',1],['simOpacity','opacity',.01]].forEach(function(cfg){
     document.getElementById(cfg[0]).addEventListener('input',function(e){ P[cfg[1]]=+e.target.value*cfg[2]; render(); });
   });
   document.getElementById('simStyle').addEventListener('click',function(e){
@@ -1417,51 +1669,49 @@ try{
     this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
     render();
   });
-  // Drag: near the brows moves them; elsewhere moves the comparison line.
+  // Drag on the brows fine-tunes height; elsewhere moves the comparison line.
   var drag=null;
   stage.addEventListener('pointerdown',function(e){
     if(!hasPhoto) return;
     var r=stage.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*400, y=(e.clientY-r.top)/r.height*500;
-    drag={mode:Math.abs(y-P.y)<46?'brows':'compare',dx:x,dy:y,y0:P.y,s0:P.spread};
+    var nearBrow=brows&&brows.some(function(brow){
+      return brow.center.some(function(p){return Math.hypot(p.x-x,p.y-(y-P.y))<34;});
+    });
+    drag={mode:nearBrow?'brows':'compare',dy:y,y0:P.y};
     stage.setPointerCapture(e.pointerId);
     if(drag.mode==='compare') setCompare((e.clientX-r.left)/r.width*100);
   });
   stage.addEventListener('pointermove',function(e){
     if(!drag) return;
-    var r=stage.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*400, y=(e.clientY-r.top)/r.height*500;
+    var r=stage.getBoundingClientRect(), y=(e.clientY-r.top)/r.height*500;
     if(drag.mode==='compare'){ setCompare((e.clientX-r.left)/r.width*100); return; }
-    P.y=Math.max(90,Math.min(240,drag.y0+(y-drag.dy)));
-    P.spread=Math.max(38,Math.min(86,drag.s0+Math.abs(x-200)-Math.abs(drag.dx-200)));
-    document.getElementById('simY').value=P.y; document.getElementById('simSpread').value=P.spread;
-    render();
+    P.y=clamp(drag.y0+(y-drag.dy),-20,20);
+    document.getElementById('simY').value=P.y; render();
   });
   ['pointerup','pointercancel'].forEach(function(ev){ stage.addEventListener(ev,function(){drag=null;}); });
   download.addEventListener('click',function(){
     if(!hasPhoto) return;
-    var W=880,H=1100,c=document.createElement('canvas'); c.width=W; c.height=H;
-    var ctx=c.getContext('2d'), img=new Image();
-    img.onload=function(){
-      var scale=Math.max(W/img.naturalWidth,H/img.naturalHeight),
-          dw=img.naturalWidth*scale, dh=img.naturalHeight*scale;
-      ctx.drawImage(img,(W-dw)/2,(H-dh)/2,dw,dh);
-      var svgUrl=URL.createObjectURL(new Blob(['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="'+W+'" height="'+H+'">'+svg.innerHTML+'</svg>'],{type:'image/svg+xml'}));
-      var overlay=new Image();
-      overlay.onload=function(){
-        ctx.drawImage(overlay,0,0,W,H); URL.revokeObjectURL(svgUrl);
-        c.toBlob(function(blob){
-          var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
-          a.download='shir-lavy-brow-simulation.jpg'; a.click();
-          setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-          status.textContent='ההדמיה הורדה. שלחי אותה לשיר בוואטסאפ לבדיקת התאמה חינם.';
-          track('brow_simulator_download');
-        },'image/jpeg',.92);
-      };
-      overlay.src=svgUrl;
-    };
-    img.src=photoUrl;
+    var DW=880,DH=1100,c=document.createElement('canvas'); c.width=DW; c.height=DH;
+    var g=c.getContext('2d');
+    var scale=Math.max(DW/photoW,DH/photoH), dw=photoW*scale, dh=photoH*scale;
+    g.drawImage(photoBitmap,(DW-dw)/2,(DH-dh)/2,dw,dh);
+    g.drawImage(canvas,0,0,DW,DH);
+    c.toBlob(function(blob){
+      var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+      a.download='shir-lavy-brow-simulation.jpg'; a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+      status.textContent='ההדמיה הורדה. שלחי אותה לשיר בוואטסאפ לבדיקת התאמה חינם.';
+      track('brow_simulator_download');
+    },'image/jpeg',.92);
   });
   document.getElementById('simWa').addEventListener('click',function(){ track('brow_simulator_whatsapp'); });
-  render();
+  // Warm the texture database when the simulator approaches; the face model loads only with a photo.
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      if(entries.some(function(en){return en.isIntersecting;})){ loadAssets(); io.disconnect(); }
+    },{rootMargin:'600px'});
+    io.observe(stage);
+  }
 })();
 </script>
 </body>
