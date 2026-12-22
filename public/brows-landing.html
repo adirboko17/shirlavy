@@ -386,38 +386,6 @@ try{
   .reveal.in{opacity:1; transform:none}
   @media (prefers-reduced-motion: reduce){ .reveal{opacity:1; transform:none} }
 
-  /* ---------- brow simulator ---------- */
-  .sim{background:linear-gradient(160deg,var(--sand),var(--bg))}
-  .sim-grid{display:grid;grid-template-columns:minmax(0,460px) 1fr;gap:36px;margin-top:36px;align-items:start}
-  @media(max-width:860px){.sim-grid{grid-template-columns:1fr}}
-  .sim-stage{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);touch-action:none;user-select:none}
-  .sim-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-  .sim-after{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
-  .sim-after canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .sim-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:28px;color:var(--muted)}
-  .sim-empty .face{width:150px;height:190px;border:2px dashed var(--gold-2);border-radius:50% 50% 46% 46%;margin:0 auto 16px;position:relative}
-  .sim-empty .face::before,.sim-empty .face::after{content:"";position:absolute;top:62px;width:34px;height:9px;border-top:4px solid var(--gold);border-radius:50%}
-  .sim-empty .face::before{inset-inline-start:24px;transform:rotate(6deg)}
-  .sim-empty .face::after{inset-inline-end:24px;transform:rotate(-6deg)}
-  .sim-tag{position:absolute;top:14px;z-index:3;background:rgba(69,51,34,.72);color:#fdf9f1;font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px;pointer-events:none}
-  .sim-tag.before{inset-inline-start:14px}.sim-tag.after{inset-inline-end:14px}
-  .sim-line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fdf9f1;box-shadow:0 0 0 1px rgba(69,51,34,.35);z-index:3;pointer-events:none}
-  .sim-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:4;width:44px;height:44px;border-radius:50%;background:#fdf9f1;color:#5d4630;display:grid;place-items:center;font-weight:900;box-shadow:var(--shadow);pointer-events:none}
-  .sim-panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow)}
-  .sim-panel h3{margin-bottom:8px}
-  .sim-panel .hint{color:var(--muted);font-size:15px}
-  .sim-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-  .sim-actions .btn{min-height:48px;padding:11px 20px;font-size:15.5px}
-  .sim-seg{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-  .sim-seg button{font-family:inherit;font-weight:800;font-size:15px;min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--ink);cursor:pointer}
-  .sim-seg button[aria-pressed="true"]{background:var(--wa);border-color:var(--wa);color:#fff}
-  .sim-swatches{display:flex;gap:10px;margin:8px 0 4px}
-  .sim-swatches button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
-  .sim-swatches button[aria-pressed="true"]{border-color:var(--gold);outline:2px solid var(--surface);outline-offset:-5px}
-  .sim-ctl{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:12px;margin-top:12px;font-weight:700;font-size:15px}
-  .sim-ctl input[type="range"]{width:100%;accent-color:var(--wa);min-height:36px}
-  .sim-note{margin-top:18px;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
-  .sim-status{font-size:15px;font-weight:700;color:var(--gold);min-height:24px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -455,7 +423,6 @@ try{
             בדיקת התאמה בוואטסאפ — שלחי תמונה
           </a>
           <a class="btn btn-ghost" href="#results">לראות תוצאות אמיתיות</a>
-          <a class="btn btn-ghost" href="#simulator">נסי הדמיית גבות עלייך</a>
         </div>
         <p class="hero-micro">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
@@ -538,75 +505,6 @@ try{
       <div class="honesty reveal">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
         <p><b>רוצה לראות איך זה נראה אחרי החלמה מלאה?</b> בקשי ממני בוואטסאפ — אשלח לך תמונות של תוצאות מוחלמות מלקוחות שאישרו לפרסם. ככה מחליטים על הפנים, לא מתמונה של יום הטיפול בלבד.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- BROW SIMULATOR -->
-  <section id="simulator" class="sim wm">
-    <div class="wrap">
-      <p class="kicker">הדמיה אישית, כאן ועכשיו</p>
-      <h2>רוצה לראות את הגבות<br>על הפנים שלך?</h2>
-      <p class="lead">צלמי את הפנים בלי איפור, באור יום ומול המצלמה. המערכת מזהה אוטומטית את הגבות האמיתיות שלך ומניחה עליהן מרקם מגבות אמיתיות אחרי טיפול אצל שיר, עם סליידר לפני/אחרי. התמונה נשארת במכשיר שלך בלבד ולא נשלחת לשום מקום.</p>
-      <div class="sim-grid">
-        <div>
-          <div class="sim-stage" id="simStage" aria-label="הדמיית גבות אישית — גררי להשוואת לפני ואחרי">
-            <div class="sim-empty" id="simEmpty">
-              <div>
-                <div class="face" aria-hidden="true"></div>
-                <p><b>הפנים שלך כאן</b><br>בלי איפור, שיער אסוף מהמצח,<br>מבט ישר למצלמה</p>
-              </div>
-            </div>
-            <img id="simBefore" alt="התמונה שלך לפני ההדמיה" hidden>
-            <div class="sim-after" id="simAfter" hidden>
-              <img id="simAfterImg" alt="" aria-hidden="true">
-              <canvas id="simCanvas" width="800" height="1000" aria-hidden="true"></canvas>
-            </div>
-            <span class="sim-tag before">לפני</span>
-            <span class="sim-tag after">הדמיה</span>
-            <div class="sim-line" id="simLine" hidden></div>
-            <div class="sim-knob" id="simKnob" hidden aria-hidden="true">‹›</div>
-          </div>
-          <div class="sim-ctl">
-            <label for="simCompare">לפני / אחרי</label>
-            <input type="range" id="simCompare" min="0" max="100" value="50" disabled>
-          </div>
-        </div>
-        <div class="sim-panel">
-          <h3>ככה זה עובד</h3>
-          <p class="hint">1. צלמי או העלי תמונת פנים בלי איפור. 2. הגבות שלך יזוהו אוטומטית וההדמיה תונח בדיוק עליהן. 3. בחרי שיטה וגוון, כווני בעדינות אם צריך, גררי את הסליידר — ושלחי לי את ההדמיה בוואטסאפ לבדיקת התאמה חינם.</p>
-          <div class="sim-actions">
-            <label class="btn btn-wa" for="simCamera">לצלם עכשיו</label>
-            <input type="file" id="simCamera" accept="image/*" capture="user" hidden>
-            <label class="btn btn-outline" for="simUpload">להעלות תמונה</label>
-            <input type="file" id="simUpload" accept="image/*" hidden>
-          </div>
-          <p class="hint"><b>שיטה</b></p>
-          <div class="sim-seg" id="simStyle" role="group" aria-label="שיטת הדמיה">
-            <button type="button" data-style="micro" aria-pressed="true">מיקרובליידינג</button>
-            <button type="button" data-style="powder" aria-pressed="false">הצללת פודרה</button>
-            <button type="button" data-style="combo" aria-pressed="false">משולבת</button>
-          </div>
-          <p class="hint"><b>גוון</b></p>
-          <div class="sim-swatches" id="simColor" role="group" aria-label="גוון גבות">
-            <button type="button" data-color="auto" style="background:linear-gradient(135deg,#8a6844 0 45%,#2b2320 55% 100%)" aria-label="גוון טבעי אוטומטי מהגבות שלך" aria-pressed="true" title="גוון טבעי אוטומטי"></button>
-            <button type="button" data-color="#8a6844" style="background:#8a6844" aria-label="חום בהיר" aria-pressed="false"></button>
-            <button type="button" data-color="#5d4030" style="background:#5d4030" aria-label="חום" aria-pressed="false"></button>
-            <button type="button" data-color="#3e2a20" style="background:#3e2a20" aria-label="חום כהה" aria-pressed="false"></button>
-            <button type="button" data-color="#2b2320" style="background:#2b2320" aria-label="שחור רך" aria-pressed="false"></button>
-          </div>
-          <div class="sim-ctl"><label for="simY">גובה</label><input type="range" id="simY" min="-20" max="20" value="0"></div>
-          <div class="sim-ctl"><label for="simLength">אורך</label><input type="range" id="simLength" min="90" max="115" value="97"></div>
-          <div class="sim-ctl"><label for="simThick">עובי</label><input type="range" id="simThick" min="70" max="140" value="100"></div>
-          <div class="sim-ctl"><label for="simArch">קשת</label><input type="range" id="simArch" min="-10" max="20" value="0"></div>
-          <div class="sim-ctl"><label for="simOpacity">עוצמה</label><input type="range" id="simOpacity" min="30" max="100" value="58"></div>
-          <div class="sim-actions">
-            <button class="btn btn-outline" type="button" id="simDownload" disabled>להוריד את ההדמיה</button>
-            <a class="btn btn-wa" id="simWa" href="https://wa.me/972502444994?text=%D7%94%D7%99%D7%99%20%D7%A9%D7%99%D7%A8%2C%20%D7%A2%D7%A9%D7%99%D7%AA%D7%99%20%D7%94%D7%93%D7%9E%D7%99%D7%99%D7%AA%20%D7%92%D7%91%D7%95%D7%AA%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%99%D7%A7%D7%AA%20%D7%94%D7%AA%D7%90%D7%9E%D7%94%20%D7%97%D7%99%D7%A0%D7%9D.%20%D7%9E%D7%A6%D7%A8%D7%A4%D7%AA%20%D7%90%D7%AA%20%D7%94%D7%94%D7%93%D7%9E%D7%99%D7%94%20%D7%A9%D7%94%D7%95%D7%A8%D7%93%D7%AA%D7%99.">לשלוח לשיר בוואטסאפ</a>
-          </div>
-          <p class="sim-status" id="simStatus" aria-live="polite"></p>
-          <p class="sim-note">ההדמיה היא להמחשה בלבד ואינה תוצאה מובטחת. הצורה והגוון הסופיים נקבעים במיפוי אישי בקליניקה, לפי מבנה הפנים, העור והגבה הטבעית — ואת מאשרת אותם לפני שנוגעים בעור. התמונה מעובדת במכשיר שלך בלבד; היא לא מועלית לשרת ולא נשמרת אצלנו.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -998,7 +896,20 @@ try{
 (function(){
   "use strict";
   var WA = "972502444994";
+  var IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   function waLink(text){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
+  /* Direct app scheme: opens WhatsApp itself, with no wa.me browser
+     interstitial asking for approval (the flow Noam rejected 2026-12-22). */
+  function waAppLink(text){ return "whatsapp://send?phone=" + WA + "&text=" + encodeURIComponent(text); }
+  function waOpenLink(text){ return IS_MOBILE ? waAppLink(text) : waLink(text); }
+  /* Every WhatsApp button on the page opens the app directly on a phone. */
+  if(IS_MOBILE){
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){
+      var u = new URL(a.href);
+      var text = u.searchParams.get("text") || "";
+      a.href = waAppLink(text);
+    });
+  }
 
   /* ---- before/after slider ---- */
   var stage = document.getElementById("baStage");
@@ -1097,7 +1008,7 @@ try{
           var msg = "היי שיר, מילאתי את בודק ההתאמה באתר: " +
             labels.skin[answers.skin] + ", " + labels.look[answers.look] + ", " + labels.prev[answers.prev] +
             ". יצא לי: " + rec.title + ". אשמח לבדיקת התאמה אישית, שולחת תמונה:";
-          document.getElementById("quizCta").href = waLink(msg);
+          document.getElementById("quizCta").href = waOpenLink(msg);
           var box = document.getElementById("quizResult");
           box.classList.add("show");
           box.scrollIntoView({behavior:"smooth", block:"nearest"});
@@ -1118,7 +1029,7 @@ try{
     var a = e.target && e.target.closest ? e.target.closest("a") : null;
     if(!a) return;
     var href = a.getAttribute("href") || "";
-    if(href.indexOf("wa.me/") > -1){ dl("lead_whatsapp_click"); }
+    if(href.indexOf("wa.me/") > -1 || href.indexOf("whatsapp://") === 0){ dl("lead_whatsapp_click"); }
     else if(href.indexOf("tel:") === 0){ dl("contact_click", {type: "phone"}); }
     else if(href.indexOf("mailto:") === 0){ dl("contact_click", {type: "email"}); }
   }, true);
@@ -1174,12 +1085,13 @@ try{
       keepalive: true
     }).then(function(){ return "sent"; });
   }
-  /* After a lead: WhatsApp MUST open, and she must also land on the main
-     site so the visit counts in analytics. On desktop both happen at once
-     (WhatsApp in a new tab, this tab to the site). On a phone only one app
-     can be in front, and window.open(wa.me, "_blank") leaves a blank white
-     tab in in-app browsers (verified live 2026-12-22), so WhatsApp opens
-     in this same tab and the return to this page sends her to the site. */
+  /* After a lead: WhatsApp opens DIRECTLY in the app (whatsapp:// scheme,
+     no wa.me browser page asking for approval), and this page then moves
+     to the main site so the visit counts in analytics. On desktop WhatsApp
+     opens in a new tab and this tab goes to the site. On a phone the app
+     opens in front; the site redirect is armed at the same moment and
+     fires while she is in WhatsApp or the instant she returns, so she
+     never lands back on this page. */
   var SITE_THANKS = "https://www.shirlavy.co.il/?from=brows-landing-thanks";
   var WA_RETURN_KEY = "sl_brows_lead_wa_return";
   var waArmedAt = 0, waHiddenAt = 0;
@@ -1204,17 +1116,16 @@ try{
   document.addEventListener("visibilitychange", function(){
     if(document.hidden){
       if(waFlagAge() >= 0){ waHiddenAt = Date.now(); }
-    } else if(waHiddenAt && Date.now() - waHiddenAt > 1200 && waFlagAge() >= 0){
-      /* Back from WhatsApp: continue to the main site. A very short hide
-         (cancelled app prompt) does not count, she stays with the buttons. */
+    } else if(waHiddenAt && Date.now() - waHiddenAt > 600 && waFlagAge() >= 0){
+      /* Back from WhatsApp before the armed redirect fired: go to the site. */
       goToSite();
     }
   });
   window.addEventListener("pageshow", function(e){
     var age = waFlagAge();
     if(age > 30 * 60 * 1000){ waFlagClear(); return; }
-    if(e.persisted && age > 1200){ goToSite(); }
-    else if(!e.persisted && age > 3000){
+    if(e.persisted && age > 600){ goToSite(); }
+    else if(!e.persisted && age > 1500){
       /* Full reload on the way back from WhatsApp. */
       goToSite();
     }
@@ -1253,17 +1164,35 @@ try{
     payload.referrer = document.referrer || "";
     payload.website_hp = document.getElementById("fHp").value;
     /* Save to CRM first (keepalive, so it survives the WhatsApp jump), then
-       WhatsApp opens automatically. She never has to tap again, and she is
-       never sent to the site instead of WhatsApp. */
+       WhatsApp opens automatically and directly. She never has to tap
+       again, and she is never sent to the site instead of WhatsApp. */
     var leadPromise = sendLead(payload);
-    var isDesktop = window.matchMedia && window.matchMedia("(pointer:fine)").matches &&
-      !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    var waOpenedInTab = false;
+    var isDesktop = !IS_MOBILE && window.matchMedia &&
+      window.matchMedia("(pointer:fine)").matches;
+    var waOpenedInTab = false, waOpenedDirect = false;
     if(isDesktop){
       /* Inside the submit gesture, so the popup is allowed: WhatsApp in a
          new tab now, this tab to the main site once the lead settles. */
       var waWin = window.open(waLink(msg), "_blank");
       if(waWin){ waOpenedInTab = true; dl("lead_whatsapp_open"); }
+    } else if(IS_MOBILE){
+      /* Inside the submit gesture: open the WhatsApp app directly (no
+         wa.me approval page), and arm this page's move to the main site.
+         The timer fires in the background or on return; either way she
+         ends up on the site, not back here. If the app never opened
+         (no WhatsApp installed), stay here and the button below becomes
+         the wa.me web fallback. */
+      waOpenedDirect = true;
+      waFlagSet();
+      dl("lead_whatsapp_open");
+      window.location.href = waAppLink(msg);
+      setTimeout(function(){
+        if(waHiddenAt || document.hidden){ goToSite(); }
+        else {
+          var b = document.querySelector(".fs-wa");
+          if(b){ b.href = waLink(msg); }
+        }
+      }, 1800);
     }
     var settled = false;
     function finish(result){
@@ -1277,12 +1206,12 @@ try{
         : "הפרטים נקלטו אצלנו, תודה" + (name ? " " + name : "") + ".") +
         (waOpenedInTab
           ? " פתחתי לך וואטסאפ בלשונית חדשה, ועכשיו עוברים לאתר שלנו."
-          : " פותחת לך וואטסאפ לשליחת תמונה. כשחוזרים משם, עוברים לאתר שלנו.");
+          : " פתחתי לך וואטסאפ לשליחת תמונה, והדף עובר לאתר שלנו.");
       status.appendChild(line);
       status.appendChild(document.createElement("br"));
       var waBtn = document.createElement("a");
       waBtn.className = "fs-wa";
-      waBtn.href = waLink(msg);
+      waBtn.href = waOpenLink(msg);
       waBtn.textContent = "לשליחת תמונה בוואטסאפ";
       status.appendChild(waBtn);
       var siteBtn = document.createElement("a");
@@ -1292,27 +1221,25 @@ try{
       status.appendChild(siteBtn);
       status.classList.add("show");
       status.scrollIntoView({behavior:"smooth", block:"nearest"});
-      waBtn.addEventListener("click", function(){ waFlagSet(); });
+      waBtn.addEventListener("click", function(){
+        waFlagSet();
+        setTimeout(function(){
+          if(waHiddenAt || document.hidden){ goToSite(); }
+        }, 1800);
+      });
       if(waOpenedInTab){
         setTimeout(goToSite, 800);
         return;
       }
-      /* Phone / popup blocked: open WhatsApp in this same tab. The return
-         handlers above send her to the main site when she comes back, so
-         both happen: WhatsApp first, site visit counted after. */
-      setTimeout(function(){
-        waFlagSet();
-        dl("lead_whatsapp_open");
-        window.location.href = waLink(msg);
-        /* If WhatsApp did not open at all (page still visible, never
-           hidden), stay here with the buttons instead of silently
-           redirecting to the site without WhatsApp. */
-        setTimeout(function(){
-          if(!waHiddenAt && !document.hidden){
-            line.textContent = "הפרטים נקלטו אצלנו. לחצי על הכפתור הירוק כדי לפתוח וואטסאפ ולשלוח תמונה.";
-          }
-        }, 4000);
-      }, 900);
+      if(waOpenedDirect){
+        /* WhatsApp already opened directly at submit and the move to the
+           site is armed; these buttons are only a fallback if she is
+           still looking at this page. */
+        return;
+      }
+      /* Desktop popup blocked: stay here with the buttons instead of
+         silently redirecting to the site without WhatsApp. */
+      line.textContent = "הפרטים נקלטו אצלנו. לחצי על הכפתור הירוק כדי לפתוח וואטסאפ ולשלוח תמונה.";
     }
     leadPromise.then(finish, function(){ finish("failed"); });
     setTimeout(function(){ finish("sent"); }, 1500);
@@ -1333,386 +1260,5 @@ try{
 })();
 </script>
 
-<script>
-(function(){
-  "use strict";
-  var stage=document.getElementById('simStage'); if(!stage) return;
-  var before=document.getElementById('simBefore'), after=document.getElementById('simAfter'),
-      afterImg=document.getElementById('simAfterImg'), canvas=document.getElementById('simCanvas'),
-      ctx=canvas.getContext('2d'), empty=document.getElementById('simEmpty'),
-      line=document.getElementById('simLine'), knob=document.getElementById('simKnob'),
-      compare=document.getElementById('simCompare'), status=document.getElementById('simStatus'),
-      download=document.getElementById('simDownload');
-  var W=400,H=500,S=2; // stage units; canvas is 2x for crispness
-  var P={y:0,length:.97,thick:1,arch:0,opacity:.58,color:'auto',style:'micro'};
-  var photoUrl=null, photoBitmap=null, photoW=0, photoH=0, hasPhoto=false;
-  var brows=null; // [{center:[{x,y}...tail->head], thick:[...], side:-1|1}]
-  var detected=false, naturalColor='#4a3128';
-  var db=null, atlas=null, assetsPromise=null, landmarkerPromise=null;
-  var tintCache={};
-  var LEFT=[70,63,105,66,107,55,65,52,53,46];
-  var RIGHT=[300,293,334,296,336,285,295,282,283,276];
-
-  function track(name){ try{ window.dataLayer=window.dataLayer||[]; window.dataLayer.push({event:name}); }catch(e){} }
-  function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
-  function hexRgb(hex){ var n=parseInt(hex.slice(1),16); return [n>>16&255,n>>8&255,n&255]; }
-  function rgbHex(r,g,b){ return '#'+[r,g,b].map(function(v){return clamp(Math.round(v),0,255).toString(16).padStart(2,'0');}).join(''); }
-
-  /* ---------- real AFTER-photo texture database ---------- */
-  function loadAssets(){
-    if(assetsPromise) return assetsPromise;
-    assetsPromise=Promise.all([
-      fetch('/assets/brow-simulator/brow-database.json').then(function(r){ if(!r.ok) throw new Error('db'); return r.json(); }),
-      new Promise(function(resolve,reject){ var img=new Image(); img.onload=function(){resolve(img);}; img.onerror=reject; img.src='/assets/brow-simulator/brow-texture-atlas.webp'; })
-    ]).then(function(res){ db=res[0]; atlas=res[1]; return true; })
-      .catch(function(){ db=null; atlas=null; return false; });
-    return assetsPromise;
-  }
-  function profileAt(arr,u){
-    if(!arr||!arr.length) return .5;
-    var x=clamp(u,0,1)*(arr.length-1), i=Math.floor(x), f=x-i;
-    var a=arr[i], b=arr[Math.min(arr.length-1,i+1)];
-    if(!a) a=b||.5; if(!b) b=a;
-    return a+(b-a)*f;
-  }
-  function archOf(brow){
-    var c=brow.center, len=0,i;
-    for(i=1;i<c.length;i++) len+=Math.hypot(c[i].x-c[i-1].x,c[i].y-c[i-1].y);
-    var peak=Math.min.apply(null,c.map(function(p){return p.y;}));
-    return len?((c[0].y+c[c.length-1].y)/2-peak)/len:0;
-  }
-  function chooseTemplate(brow){
-    if(!db||!db.entries) return null;
-    var want=P.style==='micro'?'micro':'combo';
-    var target=hexRgb(P.color==='auto'?naturalColor:P.color), arch=archOf(brow), best=null,bestScore=-1e9;
-    db.entries.forEach(function(e){
-      if(e.style!==want) return;
-      var c=hexRgb(e.color), dist=Math.hypot(c[0]-target[0],c[1]-target[1],c[2]-target[2]);
-      var cp=e.centerProfile||[], eArch=((cp[1]||.5)+(cp[7]||.5))/2-Math.min(cp[3]||.5,cp[4]||.5,cp[5]||.5);
-      var score=(e.quality||.7)*3-dist/130-Math.abs(eArch-arch)*1.6;
-      if(P.style==='powder') score+=(e.id==='combo-7'||e.id==='combo-4'||e.id==='combo-8'||e.id==='combo-2')?.7:0;
-      if(score>bestScore){ bestScore=score; best=e; }
-    });
-    return best;
-  }
-  function tintedSprite(entry,mirror){
-    var color=P.color==='auto'?naturalColor:P.color;
-    var key=entry.id+'|'+color+'|'+(mirror?'m':'n')+'|'+P.style;
-    if(tintCache[key]) return tintCache[key];
-    var cellX=(entry.atlasCell%db.columns)*db.cellWidth, cellY=Math.floor(entry.atlasCell/db.columns)*db.cellHeight;
-    var c=document.createElement('canvas'); c.width=db.cellWidth; c.height=db.cellHeight;
-    var g=c.getContext('2d');
-    if(mirror){ g.translate(db.cellWidth,0); g.scale(-1,1); }
-    g.drawImage(atlas,cellX,cellY,db.cellWidth,db.cellHeight,0,0,db.cellWidth,db.cellHeight);
-    // Recolour by luminance: keep every real hair stroke, shift pigment to the chosen/natural tone.
-    try{
-      var img=g.getImageData(0,0,c.width,c.height), d=img.data, t=hexRgb(color);
-      var powder=P.style==='powder';
-      for(var i=0;i<d.length;i+=4){
-        if(d[i+3]<52){ d[i+3]=0; continue; }
-        d[i+3]=Math.pow((d[i+3]-52)/203,1.55)*255;
-        var lum=(.299*d[i]+.587*d[i+1]+.114*d[i+2])/255;
-        var k=powder?(.55+.75*lum):(.35+1.05*lum);
-        d[i]=clamp(t[0]*k,0,255); d[i+1]=clamp(t[1]*k,0,255); d[i+2]=clamp(t[2]*k,0,255);
-        if(powder) d[i+3]*=.82;
-      }
-      g.putImageData(img,0,0);
-    }catch(e){}
-    tintCache[key]=c; return c;
-  }
-
-  /* ---------- geometry ---------- */
-  function coverPoint(nx,ny){
-    var scale=Math.max(W/photoW,H/photoH), dw=photoW*scale, dh=photoH*scale;
-    return {x:(W-dw)/2+nx*dw, y:(H-dh)/2+ny*dh};
-  }
-  function browFromLandmarks(pts,idx,side){
-    var top=idx.slice(0,5).map(function(i){return coverPoint(pts[i].x,pts[i].y);});
-    var bot=idx.slice(5).map(function(i){return coverPoint(pts[i].x,pts[i].y);}); // head -> tail
-    var center=[],thick=[];
-    for(var i=0;i<5;i++){
-      var b=bot[4-i];
-      center.push({x:(top[i].x+b.x)/2,y:(top[i].y+b.y)/2});
-      thick.push(Math.max(4,Math.hypot(top[i].x-b.x,top[i].y-b.y)));
-    }
-    return {center:center,thick:thick,side:side};
-  }
-  function fallbackBrows(){
-    function make(side){
-      var cx=200+side*58, center=[],thick=[7,11,13,12,9];
-      for(var i=0;i<5;i++){ var u=i/4; center.push({x:cx-side*49+side*98*u,y:178-Math.sin(Math.PI*u)*13+(u-.5)*4}); }
-      return {center:center,thick:thick,side:side};
-    }
-    return [make(-1),make(1)];
-  }
-  function sampleCenter(brow,u){
-    // Catmull-Rom through the five landmark centres, tail -> head.
-    var pts=brow.center, x=clamp(u,0,1)*4, i=Math.min(3,Math.floor(x)), t=x-i;
-    var p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(4,i+2)];
-    function cr(a,b,c,d){ return .5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t); }
-    return {x:cr(p0.x,p1.x,p2.x,p3.x),y:cr(p0.y,p1.y,p2.y,p3.y)};
-  }
-  function adjustedBrow(brow){
-    var c=brow.center, mid={x:(c[0].x+c[4].x)/2,y:(c[0].y+c[4].y)/2};
-    var center=c.map(function(p,i){
-      var u=i/4, archLift=Math.sin(Math.PI*clamp((u-.08)/.84,0,1))*(4+P.arch);
-      return {x:mid.x+(p.x-mid.x)*P.length, y:p.y+P.y-archLift*.45};
-    });
-    var thick=brow.thick.map(function(t){ return t*P.thick; });
-    return {center:center,thick:thick,side:brow.side};
-  }
-
-  /* ---------- realistic rendering: real texture warped onto the real brow ---------- */
-  function drawBrow(rawBrow){
-    var brow=adjustedBrow(rawBrow);
-    var styleBoost=P.style==='powder'?1.04:(P.style==='combo'?1.0:.94);
-    var N=72, samples=[];
-    for(var i=0;i<=N;i++){
-      var u=i/N, c=sampleCenter(brow,u);
-      var thick=profileAt(brow.thick.map(function(t){return t;}),u)*styleBoost;
-      // Natural taper: fuller body/head, fine tail.
-      thick*= .5+.62*Math.sin(Math.PI*Math.min(1,.16+u*.92));
-      samples.push({u:u,c:c,thick:Math.max(2.2,thick)});
-    }
-    // Soft pigment wash inside the brow shape first, so gaps fill like healed pigment, not marker.
-    ctx.save();
-    ctx.beginPath();
-    samples.forEach(function(s,i){
-      var n=normalAt(samples,i), x=(s.c.x+n.x*s.thick*.52)*S, y=(s.c.y+n.y*s.thick*.52)*S;
-      i?ctx.lineTo(x,y):ctx.moveTo(x,y);
-    });
-    for(var j=N;j>=0;j--){
-      var s2=samples[j], n2=normalAt(samples,j);
-      ctx.lineTo((s2.c.x-n2.x*s2.thick*.52)*S,(s2.c.y-n2.y*s2.thick*.52)*S);
-    }
-    ctx.closePath();
-    ctx.globalAlpha=P.opacity*(P.style==='powder'?.22:(P.style==='combo'?.14:.08));
-    ctx.fillStyle=P.color==='auto'?naturalColor:P.color;
-    ctx.filter='blur('+(P.style==='powder'?5:3)+'px)';
-    ctx.fill(); ctx.restore();
-
-    var entry=chooseTemplate(brow);
-    if(!entry||!atlas){ drawHairFallback(samples); return; }
-    var mirror=brow.side>0; // image-right brow: tail is on the right
-    var sprite=tintedSprite(entry,mirror), box=entry.spriteBox||[10,10,492,140];
-    ctx.save();
-    var baseAlpha=P.opacity*(P.style==='powder'?.72:.88);
-    if(P.style==='powder') ctx.filter='blur(1.6px)';
-    for(var k=0;k<N;k++){
-      var a=samples[k], b=samples[k+1], uMid=(a.u+b.u)/2;
-      var cx=(a.c.x+b.c.x)/2, cy=(a.c.y+b.c.y)/2;
-      var tx=b.c.x-a.c.x, ty=b.c.y-a.c.y, segLen=Math.max(1.2,Math.hypot(tx,ty));
-      tx/=segLen; ty/=segLen;
-      var nx=-ty, ny=tx; if(ny<0){ nx=-nx; ny=-ny; } // normal pointing down the face
-      var srcThick=Math.max(8,profileAt(entry.thicknessProfile,uMid)*box[3]);
-      var destThick=(a.thick+b.thick)/2;
-      var scaleY=(destThick*S)/srcThick;
-      var srcCenterY=box[1]+clamp(profileAt(entry.centerProfile,uMid),.32,.68)*box[3];
-      var srcSliceW=box[2]/N;
-      var srcX=mirror ? (db.cellWidth-(box[0]+uMid*box[2])-srcSliceW/2)
-                      : (box[0]+uMid*box[2]-srcSliceW/2);
-      var destW=segLen*S*1.08; // slight overlap only: more would accumulate alpha into a solid block
-      var endFade=uMid<.14?(.05+.95*uMid/.14):(uMid>.94?1-.45*(uMid-.94)/.06:1);
-      ctx.globalAlpha=baseAlpha*endFade;
-      ctx.setTransform(tx*S,ty*S,nx*scaleY,ny*scaleY,cx*S,cy*S);
-      ctx.drawImage(sprite,srcX,0,srcSliceW,db.cellHeight,
-        -destW/(2*S),-srcCenterY,destW/S,db.cellHeight);
-    }
-    ctx.restore(); ctx.setTransform(1,0,0,1,0,0); ctx.filter='none';
-  }
-  function normalAt(samples,i){
-    var a=samples[Math.max(0,i-1)].c, b=samples[Math.min(samples.length-1,i+1)].c;
-    var tx=b.x-a.x, ty=b.y-a.y, len=Math.hypot(tx,ty)||1;
-    var nx=-ty/len, ny=tx/len; if(ny<0){nx=-nx;ny=-ny;}
-    return {x:nx,y:ny};
-  }
-  function drawHairFallback(samples){
-    // Only if the texture database cannot load: fine directional strokes, never a solid marker shape.
-    ctx.save(); ctx.strokeStyle=P.color==='auto'?naturalColor:P.color; ctx.lineCap='round';
-    samples.forEach(function(s,i){
-      if(i%2) return;
-      var n=normalAt(samples,i), t={x:-n.y,y:n.x};
-      for(var r=-1;r<=1;r++){
-        ctx.globalAlpha=P.opacity*(.28+.2*Math.abs(r));
-        ctx.lineWidth=1.1;
-        ctx.beginPath();
-        ctx.moveTo((s.c.x+n.x*s.thick*.42+t.x*r*1.4)*S,(s.c.y+n.y*s.thick*.42+t.y*r*1.4)*S);
-        ctx.quadraticCurveTo((s.c.x+t.x*(r*1.4-2))*S,(s.c.y+t.y*(r*1.4-2))*S,
-          (s.c.x-n.x*s.thick*.48+t.x*(r*1.4-4.5))*S,(s.c.y-n.y*s.thick*.48+t.y*(r*1.4-4.5))*S);
-        ctx.stroke();
-      }
-    });
-    ctx.restore();
-  }
-  function render(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    if(!hasPhoto||!brows) return;
-    brows.forEach(drawBrow);
-  }
-  function setCompare(v){
-    v=clamp(v,0,100); compare.value=v;
-    after.style.clipPath='inset(0 '+(100-v)+'% 0 0)'; // simulation left of the line, before right (matches labels)
-    line.style.left=v+'%'; knob.style.left=v+'%';
-  }
-
-  /* ---------- on-device face landmark detection (photo never leaves the device) ---------- */
-  function loadLandmarker(){
-    if(landmarkerPromise) return landmarkerPromise;
-    landmarkerPromise=import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs')
-      .then(function(vision){
-        return vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm')
-          .then(function(fileset){
-            // CPU delegate: one still photo, and it avoids WebGL failures on some phones.
-            return vision.FaceLandmarker.createFromOptions(fileset,{
-              baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',delegate:'CPU'},
-              runningMode:'IMAGE',numFaces:1
-            });
-          });
-      });
-    return landmarkerPromise;
-  }
-  function sampleNaturalColor(){
-    try{
-      var c=document.createElement('canvas'); c.width=400; c.height=500;
-      var g=c.getContext('2d',{willReadFrequently:true});
-      var scale=Math.max(400/photoW,500/photoH), dw=photoW*scale, dh=photoH*scale;
-      g.drawImage(photoBitmap,(400-dw)/2,(500-dh)/2,dw,dh);
-      var data=g.getImageData(0,0,400,500).data, vals=[];
-      brows.forEach(function(brow){
-        for(var i=0;i<=20;i++){
-          var p=sampleCenter(brow,i/20);
-          for(var dy=-3;dy<=3;dy+=3) for(var dx=-3;dx<=3;dx+=3){
-            var x=Math.round(p.x+dx), y=Math.round(p.y+dy);
-            if(x<0||y<0||x>=400||y>=500) continue;
-            var o=(y*400+x)*4, r=data[o],gg=data[o+1],b=data[o+2];
-            vals.push({lum:.299*r+.587*gg+.114*b,r:r,g:gg,b:b});
-          }
-        }
-      });
-      vals.sort(function(a,b){return a.lum-b.lum;});
-      var dark=vals.slice(0,Math.max(8,Math.floor(vals.length*.32)));
-      function med(k){ var a=dark.map(function(v){return v[k];}).sort(function(x,y){return x-y;}); return a[Math.floor(a.length/2)]; }
-      // Slightly deepen the sampled tone: healed pigment reads a touch deeper than sparse natural hair.
-      naturalColor=rgbHex(med('r')*.82,med('g')*.82,med('b')*.82);
-    }catch(e){}
-  }
-  function detectBrows(){
-    status.textContent='מזהה את הגבות שלך בתמונה…';
-    return Promise.all([loadAssets(),loadLandmarker()])
-      .then(function(res){
-        var landmarker=res[1], result=landmarker.detect(photoBitmap);
-        if(result&&result.faceLandmarks&&result.faceLandmarks.length){
-          var pts=result.faceLandmarks[0];
-          brows=[browFromLandmarks(pts,LEFT,-1),browFromLandmarks(pts,RIGHT,1)];
-          detected=true; sampleNaturalColor(); render();
-          status.textContent='הגבות זוהו אוטומטית וההדמיה יושבת עליהן. גררי את הסליידר להשוואה.';
-          track('brow_simulator_detected');
-        }else{
-          brows=fallbackBrows(); detected=false; render();
-          status.textContent='לא זוהו פנים בבירור. נסי תמונה חזיתית באור יום, או גררי את הגבות למקום.';
-          track('brow_simulator_no_face');
-        }
-      })
-      .catch(function(err){
-        try{ console.warn('brow detection failed',err&&err.message); }catch(e){}
-        brows=fallbackBrows(); detected=false; render();
-        status.textContent='הזיהוי האוטומטי לא נטען. גררי את הגבות למקום, או נסי שוב בחיבור יציב.';
-        track('brow_simulator_detect_failed');
-      });
-  }
-
-  function loadFile(file){
-    if(!file) return;
-    if(file.type&&file.type.indexOf('image/')!==0){ status.textContent='בחרי קובץ תמונה.'; return; }
-    if(photoUrl) URL.revokeObjectURL(photoUrl);
-    photoUrl=URL.createObjectURL(file);
-    var bitmapPromise=(window.createImageBitmap)
-      ? createImageBitmap(file,{imageOrientation:'from-image'}).catch(function(){return createImageBitmap(file);})
-      : Promise.reject(new Error('no bitmap'));
-    bitmapPromise.then(function(bitmap){
-      photoBitmap=bitmap; photoW=bitmap.width; photoH=bitmap.height;
-      before.src=photoUrl; afterImg.src=photoUrl;
-      before.hidden=false; after.hidden=false; empty.hidden=true;
-      line.hidden=false; knob.hidden=false; compare.disabled=false; download.disabled=false;
-      hasPhoto=true; brows=fallbackBrows(); setCompare(50); render();
-      track('brow_simulator_photo');
-      detectBrows();
-    }).catch(function(){
-      var img=new Image();
-      img.onload=function(){
-        photoBitmap=img; photoW=img.naturalWidth; photoH=img.naturalHeight;
-        before.src=photoUrl; afterImg.src=photoUrl;
-        before.hidden=false; after.hidden=false; empty.hidden=true;
-        line.hidden=false; knob.hidden=false; compare.disabled=false; download.disabled=false;
-        hasPhoto=true; brows=fallbackBrows(); setCompare(50); render();
-        track('brow_simulator_photo'); detectBrows();
-      };
-      img.src=photoUrl;
-    });
-  }
-  ['simCamera','simUpload'].forEach(function(id){
-    document.getElementById(id).addEventListener('change',function(e){ loadFile(e.target.files&&e.target.files[0]); e.target.value=''; });
-  });
-  compare.addEventListener('input',function(){ setCompare(+compare.value); });
-  [['simY','y',1],['simLength','length',.01],['simThick','thick',.01],['simArch','arch',1],['simOpacity','opacity',.01]].forEach(function(cfg){
-    document.getElementById(cfg[0]).addEventListener('input',function(e){ P[cfg[1]]=+e.target.value*cfg[2]; render(); });
-  });
-  document.getElementById('simStyle').addEventListener('click',function(e){
-    var b=e.target.closest('button'); if(!b) return;
-    P.style=b.dataset.style;
-    this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-    render(); track('brow_simulator_style');
-  });
-  document.getElementById('simColor').addEventListener('click',function(e){
-    var b=e.target.closest('button'); if(!b) return;
-    P.color=b.dataset.color;
-    this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-    render();
-  });
-  // Drag on the brows fine-tunes height; elsewhere moves the comparison line.
-  var drag=null;
-  stage.addEventListener('pointerdown',function(e){
-    if(!hasPhoto) return;
-    var r=stage.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*400, y=(e.clientY-r.top)/r.height*500;
-    var nearBrow=brows&&brows.some(function(brow){
-      return brow.center.some(function(p){return Math.hypot(p.x-x,p.y-(y-P.y))<34;});
-    });
-    drag={mode:nearBrow?'brows':'compare',dy:y,y0:P.y};
-    stage.setPointerCapture(e.pointerId);
-    if(drag.mode==='compare') setCompare((e.clientX-r.left)/r.width*100);
-  });
-  stage.addEventListener('pointermove',function(e){
-    if(!drag) return;
-    var r=stage.getBoundingClientRect(), y=(e.clientY-r.top)/r.height*500;
-    if(drag.mode==='compare'){ setCompare((e.clientX-r.left)/r.width*100); return; }
-    P.y=clamp(drag.y0+(y-drag.dy),-20,20);
-    document.getElementById('simY').value=P.y; render();
-  });
-  ['pointerup','pointercancel'].forEach(function(ev){ stage.addEventListener(ev,function(){drag=null;}); });
-  download.addEventListener('click',function(){
-    if(!hasPhoto) return;
-    var DW=880,DH=1100,c=document.createElement('canvas'); c.width=DW; c.height=DH;
-    var g=c.getContext('2d');
-    var scale=Math.max(DW/photoW,DH/photoH), dw=photoW*scale, dh=photoH*scale;
-    g.drawImage(photoBitmap,(DW-dw)/2,(DH-dh)/2,dw,dh);
-    g.drawImage(canvas,0,0,DW,DH);
-    c.toBlob(function(blob){
-      var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
-      a.download='shir-lavy-brow-simulation.jpg'; a.click();
-      setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-      status.textContent='ההדמיה הורדה. שלחי אותה לשיר בוואטסאפ לבדיקת התאמה חינם.';
-      track('brow_simulator_download');
-    },'image/jpeg',.92);
-  });
-  document.getElementById('simWa').addEventListener('click',function(){ track('brow_simulator_whatsapp'); });
-  // Warm the texture database when the simulator approaches; the face model loads only with a photo.
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(entries){
-      if(entries.some(function(en){return en.isIntersecting;})){ loadAssets(); io.disconnect(); }
-    },{rootMargin:'600px'});
-    io.observe(stage);
-  }
-})();
-</script>
 </body>
 </html>
