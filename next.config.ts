@@ -59,6 +59,9 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "htxxawoyysmxzlxdwgng.supabase.co", pathname: "/**" },
     ],
   },
+  async rewrites() {
+    return [{ source: "/brows-landing", destination: "/brows-landing.html" }];
+  },
   async headers() {
     return [
       {
