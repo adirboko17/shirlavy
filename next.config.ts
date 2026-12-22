@@ -7,11 +7,13 @@ import type { NextConfig } from "next";
 // - Product images: htxxawoyysmxzlxdwgng.supabase.co (verified on live /shop)
 // - HYP payment is a full-page redirect to pay.hyp.co.il (navigation is not CSP-controlled; form-action kept defensively)
 // - Fonts are self-hosted via next/font; Storely API is server-side only (/api/storely/* same-origin)
+// - Brow simulator: MediaPipe Face Landmarker JS/WASM from jsDelivr + model from Google storage.
+//   Detection runs on-device; the client's photo is never uploaded. WASM needs 'wasm-unsafe-eval'.
 // COEP is intentionally NOT set: require-corp would break cross-origin images (cdninstagram/behold send no CORP).
 const cspReportOnly = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net",
-  "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://connect.facebook.net https://www.facebook.com",
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://connect.facebook.net https://cdn.jsdelivr.net",
+  "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://connect.facebook.net https://www.facebook.com https://cdn.jsdelivr.net https://storage.googleapis.com",
   "img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://www.facebook.com https://behold.pictures https://cdn2.behold.pictures https://*.cdninstagram.com https://htxxawoyysmxzlxdwgng.supabase.co",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
