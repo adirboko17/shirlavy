@@ -1085,9 +1085,6 @@ try{
     var msg = "היי שיר" + (name ? ", אני " + name : "") +
       ". מעניין אותי: " + interest + ". " + prev +
       ". אשמח לבדיקת התאמה וייעוץ. שולחת תמונה של הגבות:";
-    /* Open the WhatsApp tab synchronously so popup blockers allow it,
-       then navigate it once the CRM save settles. */
-    var waTab = window.open("", "_blank");
     btn.disabled = true;
     status.textContent = "שולחת את הפרטים…";
     status.classList.add("show");
@@ -1104,22 +1101,39 @@ try{
     payload.landing_page = "/brows-landing";
     payload.referrer = document.referrer || "";
     payload.website_hp = document.getElementById("fHp").value;
+    /* Start the CRM save first (keepalive), then open WhatsApp directly.
+       Never open a blank tab first: on mobile it stays behind as a white page. */
+    var leadPromise = sendLead(payload);
+    var waTab = window.open(waLink(msg), "_blank");
     var settled = false;
     function finish(result){
       if(settled) return;
       settled = true;
       btn.disabled = false;
-      if(result === "confirmed"){
-        status.textContent = "הפרטים נקלטו אצלנו, תודה " + name + ". הוואטסאפ נפתח — צרפי תמונה ושלחי כשנוח לך.";
-      } else if(result === "sent"){
-        status.textContent = "הפרטים נשלחו, תודה " + name + ". הוואטסאפ נפתח — צרפי תמונה ושלחי כשנוח לך.";
+      /* Send this tab to the main site so the visit is counted in analytics
+         (GTM/GA4/Meta on shirlavy.co.il) and she keeps browsing there.
+         A plain ?from= marker, not UTM, so campaign attribution is preserved. */
+      dl("lead_thank_you_redirect");
+      if(waTab){
+        status.textContent = (result === "failed"
+          ? "הוואטסאפ נפתח, שלחי משם את ההודעה והתמונה. "
+          : "הפרטים נקלטו אצלנו, תודה " + name + ". הוואטסאפ נפתח, צרפי תמונה ושלחי כשנוח לך. ") +
+          "מעבירה אותך לאתר שלנו…";
+        setTimeout(function(){
+          window.location.href = "https://www.shirlavy.co.il/?from=brows-landing-thanks";
+        }, 900);
       } else {
-        status.textContent = "הוואטסאפ נפתח — שלחי משם את ההודעה והתמונה, ונטפל בפנייה שלך משם.";
+        /* Popup blocked: give her a tap target for WhatsApp, then still
+           move this tab to the main site. */
+        status.innerHTML = "הפרטים נקלטו אצלנו, תודה. " +
+          "<a href=\"" + waLink(msg) + "\" target=\"_blank\" rel=\"noopener\">לפתיחת הוואטסאפ ושליחת תמונה</a>" +
+          ". מיד מעבירה אותך לאתר שלנו…";
+        setTimeout(function(){
+          window.location.href = "https://www.shirlavy.co.il/?from=brows-landing-thanks";
+        }, 6000);
       }
-      if(waTab){ waTab.location.href = waLink(msg); }
-      else { window.open(waLink(msg), "_blank", "noopener"); }
     }
-    sendLead(payload).then(finish, function(){ finish("failed"); });
+    leadPromise.then(finish, function(){ finish("failed"); });
     setTimeout(function(){ finish("sent"); }, 3500);
   });
 
