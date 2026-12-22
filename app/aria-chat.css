@@ -215,3 +215,23 @@
     animation: none !important;
   }
 }
+
+/* ARIA alive: inviting animation, free-text composer, typing */
+.aria-chat__fabwrap{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.aria-chat__invite{max-width:240px;padding:10px 14px;border:1px solid #d9bd8f;border-radius:16px 16px 16px 4px;background:#fffaf2;color:#5c4326;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 10px 30px rgba(92,67,38,.18);animation:aria-invite-in .5s ease both,aria-bob 3s ease-in-out 1s infinite;text-align:start}
+.aria-chat__fab--alive{animation:aria-bob 3s ease-in-out infinite}
+.aria-chat__avatarwrap{position:relative;display:inline-flex}
+.aria-chat__avatarwrap::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(201,164,92,.65);animation:aria-ring 2.2s ease-out infinite}
+.aria-chat__online{position:absolute;bottom:2px;inset-inline-end:2px;width:13px;height:13px;border-radius:50%;background:#3fbf5a;border:2px solid #fffaf2;z-index:1}
+@keyframes aria-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes aria-ring{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.18);opacity:0}}
+@keyframes aria-invite-in{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.aria-chat__head img{animation:aria-bob 3.5s ease-in-out infinite}
+.aria-chat__composer{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #efe3cd;background:#fffdf8}
+.aria-chat__composer input{flex:1;min-width:0;padding:11px 14px;border:1px solid #d9bd8f;border-radius:999px;font-size:16px;background:#fff;color:#333}
+.aria-chat__composer button{padding:11px 18px;border:0;border-radius:999px;background:#8f6a4b;color:#fffaf2;font-size:15px;font-weight:700;cursor:pointer}
+.aria-chat__typing{display:inline-flex;gap:5px;align-items:center}
+.aria-chat__typing span{width:7px;height:7px;border-radius:50%;background:#b08d57;animation:aria-typing 1.1s ease-in-out infinite}
+.aria-chat__typing span:nth-child(2){animation-delay:.15s}
+.aria-chat__typing span:nth-child(3){animation-delay:.3s}
+@keyframes aria-typing{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-4px);opacity:1}}

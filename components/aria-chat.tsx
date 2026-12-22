@@ -25,6 +25,41 @@ const INTENTS = [
   { id: "order", label: "להזמין מוצר מהחנות" },
 ] as const;
 
+// תשובות חופשיות בסגנון שיר, מהשיחות: חם, ישיר, בלי פילטרים, בלי מחירי RF ובלי רחוב.
+function ariaBrain(raw: string): { text: string; service?: string } {
+  const t = raw.toLowerCase();
+  const has = (...w: string[]) => w.some((x) => t.includes(x));
+  if (has("rf", "מיצוק", "מתיחה", "צלוליט", "רפוי", "צלק", "אקנה", "בטן", "לידה"))
+    return { service: "טיפולי RF לגוף REVÉRA", text: "אהובה, זה בדיוק מה ששיר מטפלת בו עם REVÉRA. מחיר אני לא נותנת בהודעה, כי זה תלוי באזור ובמצב העור. בייעוץ חינם שיר תראה אותך ותגיד לך בכנות מה מתאים וכמה טיפולים, בלי לחץ לקנות. רוצה שאקבע לך?" };
+  if (has("הסרת איפור", "להסיר איפור", "איפור קבוע ישן", "תיקון גבות", "גבות כושלות", "פיגמנט"))
+    return { service: "הסרת איפור קבוע בלייזר", text: "אפשר לתקן, אל תדאגי. הסרת איפור קבוע בלייזר אצל שיר היא 400 שקלים לטיפול, ובדרך כלל בין טיפול אחד לארבעה לפי עומק הפיגמנט. שלחי תמונה ברורה של הגבות בוואטסאפ ושיר תגיד לך בכנות מה אפשרי." };
+  if (has("קורס", "ללמוד", "אקדמיה", "תלמידה", "הכשרה"))
+    return { service: "קורס מיקרובליידינג — האקדמיה", text: "איזה כיף שאת חושבת על זה. האקדמיה של שיר היא אישית וקבוצתית, גם למתחילות בלי ניסיון, ולומדים בה גם שיווק עצמי ואותנטיות, לא רק טכניקה. הייעוץ חינם. רוצה ששיר תחזור אלייך עם כל הפרטים?" };
+  if (has("לייזר", "שיער", "גילוח", "שעווה"))
+    return { service: "הסרת שיער בלייזר LUMÉRA", text: "הסרת שיער בלייזר LUMÉRA אצל שיר היא לפי טיפול בודד, בלי סדרה שמחייבת אותך. ידית קפואה, וגם שיער בהיר מאוד אפשר לטפל. שיער לבן או אפור אין לייזר שמסיר, את זה אני אומרת ביושר. רוצה בדיקת התאמה?" };
+  if (has("מיקרובליידינג", "גבות", "פודרה", "איפור קבוע"))
+    return { service: "מיקרובליידינג ואיפור קבוע לגבות", text: "היי אהובה, בשמחה. מיקרובליידינג אצל שיר זה טבעי, עדין ומותאם לפנים שלך, לא גבות מצוירות. 800 שקלים לטיפול, שני טיפולים בהפרש של חודש. אם תרצי, שלחי תמונה ברורה של הגבות בלי איפור ושיר תגיד לך בכנות אם זה מתאים לך, או שעדיף פודרה." };
+  if (has("יקר", "מחיר", "כמה עולה", "עלות"))
+    return { text: "מבינה אותך. גבות זה הפנים שלך, לא משהו שעושים בזול ואחר כך מתקנים ביוקר. איפור קבוע לגבות 800 שקלים לטיפול, הסרת איפור קבוע 400 לטיפול. מחיר RF רק בייעוץ חינם, לפי האזור והחבילה. רוצה ייעוץ בלי התחייבות?" };
+  if (has("כואב", "כאב", "מפחדת", "פחד"))
+    return { text: "זה בסדר לפחד, כמעט כולן שואלות את זה. שיר עובדת עדין ומסבירה הכול לפני שמתחילים, ואם משהו לא מתאים לך היא תגיד לך בכנות. רוצה לדבר איתה קודם בוואטסאפ?" };
+  if (has("איפה", "כתובת", "מגיעים", "חניה"))
+    return { text: "הקליניקה בבאר שבע. הכתובת המדויקת נשלחת עם קביעת התור, כדי שתגיעי בדיוק למקום הנכון." };
+  if (has("שעות", "פתוח", "מתי"))
+    return { text: "ראשון עד חמישי 08:30 עד 18:00, שישי 08:30 עד 12:30. שבת סגור. רוצה שאבדוק לך תור?" };
+  if (has("תור", "לקבוע", "פגישה", "ייעוץ"))
+    return { text: "יאללה, נקבע. תשאירי לי שם וטלפון כאן למטה, או בחרי שירות, ואני מעבירה אותך לשיר בוואטסאפ עם הכול מוכן." };
+  if (has("שיר", "לדבר איתה", "בעצמה"))
+    return { text: "ברור, מעבירה אותך לשיר בוואטסאפ. תלחצי על הקישור למטה, היא עונה בעצמה." };
+  if (has("היי", "שלום", "הלו"))
+    return { text: "היי אהובה, אני ARIA, העוזרת הדיגיטלית של שיר לביא. ספרי לי מה מעניין אותך, גבות, לייזר, מיצוק או קורס, ואני אכוון אותך בכנות." };
+  if (has("תודה"))
+    return { text: "בשמחה נשמה. אם תרצי, אני כאן, ואפשר גם לעבור ישר לשיר בוואטסאפ." };
+  return { text: "שמעתי אותך. כדי ששיר תחזור אלייך אישית עם תשובה מדויקת, בחרי שירות כאן או תשאירי שם וטלפון, ואני מעבירה אותך אליה בוואטסאפ עם ההודעה שלך." };
+}
+
+const INVITES = ["היי, אני ARIA. בואי נדבר?", "שאלה על גבות או לייזר? אני כאן", "מתלבטת? ספרי לי, בלי פילטרים"];
+
 const FAQ: { q: string; a: string }[] = [
   {
     q: "איפה אתן נמצאות?",
@@ -58,6 +93,10 @@ export function AriaChat() {
   const [phone, setPhone] = useState("");
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState("");
+  const [freeText, setFreeText] = useState("");
+  const [typing, setTyping] = useState(false);
+  const [inviteIdx, setInviteIdx] = useState(0);
+  const [showInvite, setShowInvite] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([
     { from: "aria", text: "היי, אני ARIA, העוזרת הדיגיטלית של שיר לביא. במה אפשר לעזור?" },
   ]);
@@ -75,6 +114,12 @@ export function AriaChat() {
   useEffect(() => {
     if (open) inputRef.current?.focus();
   }, [open, step]);
+
+  useEffect(() => {
+    const t1 = window.setTimeout(() => setShowInvite(true), 2500);
+    const iv = window.setInterval(() => setInviteIdx((i) => (i + 1) % INVITES.length), 6000);
+    return () => { window.clearTimeout(t1); window.clearInterval(iv); };
+  }, []);
 
   // Gentle exit-intent / dwell nudge, once per session, never after a lead.
   useEffect(() => {
@@ -113,6 +158,25 @@ export function AriaChat() {
     setOpen(true);
     setNudge(false);
     pushEvent("aria_chat_open", { source, page_path: window.location.pathname });
+  }
+
+  function submitFreeText() {
+    const text = freeText.trim();
+    if (!text) return;
+    setFreeText("");
+    say("user", text);
+    setTyping(true);
+    const reply = ariaBrain(text);
+    window.setTimeout(() => {
+      setTyping(false);
+      say("aria", reply.text);
+      if (reply.service && step === "service") {
+        setService(reply.service);
+        say("aria", "מה הכי מתאים לך עכשיו?");
+        setStep("intent");
+      }
+    }, 900);
+    pushEvent("aria_chat_freetext", { page_path: window.location.pathname });
   }
 
   function pickService(s: string) {
@@ -233,6 +297,8 @@ export function AriaChat() {
               </p>
             ))}
 
+            {typing ? <p className="aria-chat__msg aria-chat__msg--aria aria-chat__typing" aria-label="ARIA מקלידה"><span /><span /><span /></p> : null}
+
             {step === "service" ? (
               <div className="aria-chat__chips">
                 {LEAD_SERVICES.filter((s) => s !== "אחר").map((s) => (
@@ -334,6 +400,13 @@ export function AriaChat() {
             ) : null}
           </div>
 
+          {step !== "done" ? (
+            <form className="aria-chat__composer" onSubmit={(e) => { e.preventDefault(); submitFreeText(); }}>
+              <input value={freeText} onChange={(e) => setFreeText(e.target.value)} placeholder="כתבי לי חופשי, כמו בוואטסאפ…" aria-label="כתיבה חופשית ל-ARIA" />
+              <button type="submit" aria-label="שליחה">שלחי</button>
+            </form>
+          ) : null}
+
           <footer className="aria-chat__foot">
             מעדיפה לדבר ישירות?{" "}
             <a href={waLink("היי שיר, אשמח לפרטים ובדיקת התאמה.")} target="_blank" rel="noopener noreferrer">
@@ -342,16 +415,26 @@ export function AriaChat() {
           </footer>
         </section>
       ) : (
-        <button
-          type="button"
-          className="aria-chat__fab"
-          aria-label="פתיחת צ'אט עם ARIA, העוזרת הדיגיטלית של שיר לביא"
-          onClick={() => openChat("fab")}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/aria-avatar.jpg" alt="" width={56} height={56} />
-          <span>שאלי את ARIA</span>
-        </button>
+        <div className="aria-chat__fabwrap">
+          {showInvite ? (
+            <button type="button" className="aria-chat__invite" onClick={() => openChat("invite")}>
+              {INVITES[inviteIdx]}
+            </button>
+          ) : null}
+          <button
+            type="button"
+            className="aria-chat__fab aria-chat__fab--alive"
+            aria-label="פתיחת צ'אט עם ARIA, העוזרת הדיגיטלית של שיר לביא"
+            onClick={() => openChat("fab")}
+          >
+            <span className="aria-chat__avatarwrap">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/assets/aria-avatar.jpg" alt="" width={56} height={56} />
+              <span className="aria-chat__online" aria-hidden="true" />
+            </span>
+            <span>שאלי את ARIA</span>
+          </button>
+        </div>
       )}
     </div>
   );
