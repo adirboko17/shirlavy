@@ -9,6 +9,7 @@ const STATIC_PAGES: { path: string; lastModified: string; priority: number }[] =
   { path: "", lastModified: "2026-12-20", priority: 1 },
   { path: "/about", lastModified: "2026-12-20", priority: 0.8 },
   { path: "/brows", lastModified: "2026-12-20", priority: 0.9 },
+  { path: "/brows-landing", lastModified: "2026-12-22", priority: 0.9 },
   { path: "/removal", lastModified: "2026-12-20", priority: 0.9 },
   { path: "/aesthetics", lastModified: "2026-12-20", priority: 0.7 },
   { path: "/laser-hair-removal", lastModified: "2026-12-20", priority: 0.9 },
