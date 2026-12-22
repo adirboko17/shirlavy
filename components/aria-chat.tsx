@@ -1,0 +1,358 @@
+"use client";
+
+/**
+ * ARIA — העוזרת הדיגיטלית של שיר לביא, צ'אטבוט מכוון ליד לאתר.
+ * שיחה מודרכת בעברית RTL: שירות → כוונה (תור/פרטים/הזמנה) → שם → טלפון → הסכמה
+ * → מעבר לוואטסאפ העסקי עם הודעה מוכנה + שליחת ליד ל-CRM אם הוגדר endpoint.
+ * כללי תוכן קבועים: בלי מחירי RF (מחיר רק בייעוץ), בלי כתובת רחוב (רק באר שבע),
+ * בלי הבטחות רפואיות. מדידה בלי שם/טלפון.
+ */
+import { useCallback, useEffect, useRef, useState } from "react";
+import { waLink } from "@/lib/data";
+import { pushEvent } from "@/lib/analytics";
+import { LEAD_SERVICES } from "@/lib/service-pages";
+
+const LEAD_ENDPOINT = process.env.NEXT_PUBLIC_LEAD_ENDPOINT ?? "";
+const NUDGE_KEY = "aria_chat_nudged";
+const DONE_KEY = "aria_chat_done";
+
+type Step = "service" | "intent" | "name" | "phone" | "consent" | "done";
+type Msg = { from: "aria" | "user"; text: string };
+
+const INTENTS = [
+  { id: "book", label: "לקבוע תור / בדיקת התאמה" },
+  { id: "details", label: "לקבל פרטים ומחיר" },
+  { id: "order", label: "להזמין מוצר מהחנות" },
+] as const;
+
+const FAQ: { q: string; a: string }[] = [
+  {
+    q: "איפה אתן נמצאות?",
+    a: "הקליניקה בבאר שבע. הכתובת המדויקת נשלחת עם קביעת התור, כדי שתגיעי בדיוק למקום הנכון.",
+  },
+  {
+    q: "מה שעות הפעילות?",
+    a: "ראשון עד חמישי 08:30–18:00, שישי 08:30–12:30. שבת סגור.",
+  },
+  {
+    q: "כמה עולה RF?",
+    a: "מחיר RF נקבע בייעוץ, לפי האזור, מספר הטיפולים והחבילה שמתאימה לך. הייעוץ חינם ובלי התחייבות. רוצה שאקבע לך?",
+  },
+  {
+    q: "איפור קבוע נראה טבעי?",
+    a: "אצל שיר כן. טבעי, עדין ומותאם לפנים שלך, אחרי בדיקת התאמה. אפשר לשלוח תמונת גבות ברורה בוואטסאפ ולקבל חוות דעת ראשונית.",
+  },
+];
+
+function validPhone(raw: string) {
+  return /^0\d{8,9}$/.test(raw.replace(/[\s-]/g, ""));
+}
+
+export function AriaChat() {
+  const [open, setOpen] = useState(false);
+  const [nudge, setNudge] = useState(false);
+  const [step, setStep] = useState<Step>("service");
+  const [service, setService] = useState("");
+  const [intent, setIntent] = useState("");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [error, setError] = useState("");
+  const [msgs, setMsgs] = useState<Msg[]>([
+    { from: "aria", text: "היי, אני ARIA, העוזרת הדיגיטלית של שיר לביא. במה אפשר לעזור?" },
+  ]);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const say = useCallback((from: Msg["from"], text: string) => {
+    setMsgs((m) => [...m, { from, text }]);
+  }, []);
+
+  useEffect(() => {
+    bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight, behavior: "smooth" });
+  }, [msgs, step, open]);
+
+  useEffect(() => {
+    if (open) inputRef.current?.focus();
+  }, [open, step]);
+
+  // Gentle exit-intent / dwell nudge, once per session, never after a lead.
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(NUDGE_KEY) || sessionStorage.getItem(DONE_KEY)) return;
+    } catch {
+      return;
+    }
+    const show = () => {
+      try {
+        sessionStorage.setItem(NUDGE_KEY, "1");
+      } catch {}
+      setNudge(true);
+      pushEvent("aria_chat_nudge", { page_path: window.location.pathname });
+    };
+    const timer = window.setTimeout(show, 30000);
+    const onLeave = (e: MouseEvent) => {
+      if (e.clientY <= 8) show();
+    };
+    document.addEventListener("mouseleave", onLeave);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("mouseleave", onLeave);
+    };
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  function openChat(source: string) {
+    setOpen(true);
+    setNudge(false);
+    pushEvent("aria_chat_open", { source, page_path: window.location.pathname });
+  }
+
+  function pickService(s: string) {
+    setService(s);
+    say("user", s);
+    if (s.includes("RF")) {
+      say("aria", "בחירה מעולה. מחיר RF נקבע בייעוץ חינם לפי האזור והחבילה שמתאימה לך, בלי התחייבות.");
+    }
+    say("aria", "מה הכי מתאים לך עכשיו?");
+    setStep("intent");
+  }
+
+  function pickIntent(id: string, label: string) {
+    setIntent(label);
+    say("user", label);
+    if (id === "order") {
+      say("aria", "מעולה. תשאירי שם וטלפון, ואעביר אותך לוואטסאפ להשלמת ההזמנה, או שתזמיני ישירות מהחנות.");
+    } else if (id === "book") {
+      say("aria", "יאללה, נקבע. איך קוראים לך?");
+    } else {
+      say("aria", "בשמחה. איך קוראים לך, כדי ששיר תחזור אלייך אישית?");
+    }
+    setStep("name");
+  }
+
+  function submitName() {
+    if (name.trim().length < 2) return setError("נא למלא שם מלא");
+    setError("");
+    say("user", name.trim());
+    say("aria", `נעים מאוד, ${name.trim().split(" ")[0]}. מה מספר הטלפון שלך?`);
+    setStep("phone");
+  }
+
+  function submitPhone() {
+    if (!validPhone(phone)) return setError("נא למלא מספר טלפון תקין");
+    setError("");
+    say("user", phone.trim());
+    say("aria", "כמעט סיימנו. רק אישור קטן ליצירת קשר, ואני מעבירה אותך לשיר בוואטסאפ.");
+    setStep("consent");
+  }
+
+  function finish() {
+    if (!consent) return setError("נדרש אישור ליצירת קשר כדי להמשיך");
+    setError("");
+    const eventId =
+      typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `aria-${Date.now()}`;
+    // Measurement carries no name/phone — service and intent only.
+    pushEvent("lead_submit", {
+      event_id: eventId,
+      service,
+      intent,
+      source: "aria_chat",
+      page_path: window.location.pathname,
+    });
+    pushEvent("aria_chat_lead", { service, intent, page_path: window.location.pathname });
+    if (LEAD_ENDPOINT) {
+      try {
+        void fetch(LEAD_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          keepalive: true,
+          body: JSON.stringify({
+            name: name.trim(),
+            phone: phone.replace(/[\s-]/g, ""),
+            service,
+            message: `כוונה: ${intent} (צ'אטבוט ARIA באתר)`,
+            consent_contact: true,
+            consent_text_version: "v1-2026-12-20",
+            event_id: eventId,
+            page_path: window.location.pathname,
+            source: "aria_chat",
+          }),
+        }).catch(() => undefined);
+      } catch {
+        // WhatsApp flow continues regardless of CRM availability.
+      }
+    }
+    try {
+      sessionStorage.setItem(DONE_KEY, "1");
+    } catch {}
+    say("aria", "הפרטים אצלי. מעבירה אותך עכשיו לוואטסאפ של שיר עם הודעה מוכנה, רק ללחוץ שליחה.");
+    setStep("done");
+    const waText = [
+      `היי שיר, שמי ${name.trim()}.`,
+      `הגעתי דרך ARIA באתר. מעוניינת ב: ${service}.`,
+      `מטרה: ${intent}.`,
+      `טלפון: ${phone.trim()}`,
+    ].join("\n");
+    window.open(waLink(waText), "_blank", "noopener,noreferrer");
+  }
+
+  return (
+    <div className="aria-chat" dir="rtl">
+      {nudge && !open ? (
+        <button type="button" className="aria-chat__nudge" onClick={() => openChat("nudge")}>
+          רגע לפני שאת יוצאת, יש לי משהו בשבילך
+        </button>
+      ) : null}
+
+      {open ? (
+        <section className="aria-chat__panel" role="dialog" aria-label="צ'אט עם ARIA, העוזרת הדיגיטלית של שיר לביא">
+          <header className="aria-chat__head">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/aria-avatar.jpg" alt="ARIA, העוזרת הדיגיטלית של שיר לביא" width={48} height={48} />
+            <div>
+              <strong>ARIA</strong>
+              <span>העוזרת הדיגיטלית של שיר לביא · באר שבע</span>
+            </div>
+            <button type="button" aria-label="סגירת הצ'אט" onClick={() => setOpen(false)}>
+              ×
+            </button>
+          </header>
+
+          <div className="aria-chat__body" ref={bodyRef} aria-live="polite">
+            {msgs.map((m, i) => (
+              <p key={i} className={`aria-chat__msg aria-chat__msg--${m.from}`}>
+                {m.text}
+              </p>
+            ))}
+
+            {step === "service" ? (
+              <div className="aria-chat__chips">
+                {LEAD_SERVICES.filter((s) => s !== "אחר").map((s) => (
+                  <button key={s} type="button" onClick={() => pickService(s)}>
+                    {s}
+                  </button>
+                ))}
+                {FAQ.map((f) => (
+                  <button
+                    key={f.q}
+                    type="button"
+                    className="aria-chat__chip--faq"
+                    onClick={() => {
+                      say("user", f.q);
+                      say("aria", f.a);
+                    }}
+                  >
+                    {f.q}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+
+            {step === "intent" ? (
+              <div className="aria-chat__chips">
+                {INTENTS.map((it) => (
+                  <button key={it.id} type="button" onClick={() => pickIntent(it.id, it.label)}>
+                    {it.label}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+
+            {step === "name" ? (
+              <form
+                className="aria-chat__form"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  submitName();
+                }}
+              >
+                <label>
+                  שם מלא
+                  <input ref={inputRef} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
+                </label>
+                {error ? <span className="aria-chat__error">{error}</span> : null}
+                <button type="submit">המשך</button>
+              </form>
+            ) : null}
+
+            {step === "phone" ? (
+              <form
+                className="aria-chat__form"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  submitPhone();
+                }}
+              >
+                <label>
+                  טלפון
+                  <input
+                    ref={inputRef}
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    autoComplete="tel"
+                    inputMode="tel"
+                    dir="ltr"
+                  />
+                </label>
+                {error ? <span className="aria-chat__error">{error}</span> : null}
+                <button type="submit">המשך</button>
+              </form>
+            ) : null}
+
+            {step === "consent" ? (
+              <div className="aria-chat__form">
+                <label className="aria-chat__consent">
+                  <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+                  מאשרת ששיר לביא תחזור אליי בטלפון ובוואטסאפ בנוגע לפנייה שלי.
+                </label>
+                {error ? <span className="aria-chat__error">{error}</span> : null}
+                <button type="button" onClick={finish}>
+                  מעבר לוואטסאפ של שיר
+                </button>
+              </div>
+            ) : null}
+
+            {step === "done" ? (
+              <div className="aria-chat__chips">
+                <a href="/shop">לחנות המוצרים</a>
+                <a
+                  href={waLink("היי שיר, הגעתי דרך ARIA באתר ואשמח לפרטים.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  פתיחה חוזרת של וואטסאפ
+                </a>
+              </div>
+            ) : null}
+          </div>
+
+          <footer className="aria-chat__foot">
+            מעדיפה לדבר ישירות?{" "}
+            <a href={waLink("היי שיר, אשמח לפרטים ובדיקת התאמה.")} target="_blank" rel="noopener noreferrer">
+              וואטסאפ של שיר
+            </a>
+          </footer>
+        </section>
+      ) : (
+        <button
+          type="button"
+          className="aria-chat__fab"
+          aria-label="פתיחת צ'אט עם ARIA, העוזרת הדיגיטלית של שיר לביא"
+          onClick={() => openChat("fab")}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/assets/aria-avatar.jpg" alt="" width={56} height={56} />
+          <span>שאלי את ARIA</span>
+        </button>
+      )}
+    </div>
+  );
+}
