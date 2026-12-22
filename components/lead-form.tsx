@@ -8,7 +8,7 @@ import { LEAD_SERVICES } from "@/lib/service-pages";
 
 // CRM-ready: set NEXT_PUBLIC_LEAD_ENDPOINT to the CRM intake URL to also POST
 // leads server-side. Until then the form works through WhatsApp only.
-const LEAD_ENDPOINT = process.env.NEXT_PUBLIC_LEAD_ENDPOINT ?? "";
+const LEAD_ENDPOINT = process.env.NEXT_PUBLIC_LEAD_ENDPOINT ?? "https://crm.shirlavy.co.il/api/leads";
 const ATTR_COOKIE = "sl_attr";
 const ATTR_MAX_AGE = 90 * 24 * 60 * 60;
 

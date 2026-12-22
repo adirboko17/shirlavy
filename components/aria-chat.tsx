@@ -12,7 +12,7 @@ import { waLink } from "@/lib/data";
 import { pushEvent } from "@/lib/analytics";
 import { LEAD_SERVICES } from "@/lib/service-pages";
 
-const LEAD_ENDPOINT = process.env.NEXT_PUBLIC_LEAD_ENDPOINT ?? "";
+const LEAD_ENDPOINT = process.env.NEXT_PUBLIC_LEAD_ENDPOINT ?? "https://crm.shirlavy.co.il/api/leads";
 const NUDGE_KEY = "aria_chat_nudged";
 const DONE_KEY = "aria_chat_done";
 
