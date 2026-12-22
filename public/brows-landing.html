@@ -1174,6 +1174,51 @@ try{
       keepalive: true
     }).then(function(){ return "sent"; });
   }
+  /* After a lead: WhatsApp MUST open, and she must also land on the main
+     site so the visit counts in analytics. On desktop both happen at once
+     (WhatsApp in a new tab, this tab to the site). On a phone only one app
+     can be in front, and window.open(wa.me, "_blank") leaves a blank white
+     tab in in-app browsers (verified live 2026-12-22), so WhatsApp opens
+     in this same tab and the return to this page sends her to the site. */
+  var SITE_THANKS = "https://www.shirlavy.co.il/?from=brows-landing-thanks";
+  var WA_RETURN_KEY = "sl_brows_lead_wa_return";
+  var waArmedAt = 0, waHiddenAt = 0;
+  function waFlagSet(){
+    waArmedAt = Date.now(); waHiddenAt = 0;
+    try{ sessionStorage.setItem(WA_RETURN_KEY, String(waArmedAt)); }catch(err){}
+  }
+  function waFlagClear(){
+    waArmedAt = 0; waHiddenAt = 0;
+    try{ sessionStorage.removeItem(WA_RETURN_KEY); }catch(err){}
+  }
+  function waFlagAge(){
+    var t = waArmedAt;
+    if(!t){ try{ t = parseInt(sessionStorage.getItem(WA_RETURN_KEY) || "0", 10); }catch(err){ t = 0; } }
+    return t ? Date.now() - t : -1;
+  }
+  function goToSite(){
+    waFlagClear();
+    dl("lead_thank_you_redirect");
+    window.location.href = SITE_THANKS;
+  }
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden){
+      if(waFlagAge() >= 0){ waHiddenAt = Date.now(); }
+    } else if(waHiddenAt && Date.now() - waHiddenAt > 1200 && waFlagAge() >= 0){
+      /* Back from WhatsApp: continue to the main site. A very short hide
+         (cancelled app prompt) does not count, she stays with the buttons. */
+      goToSite();
+    }
+  });
+  window.addEventListener("pageshow", function(e){
+    var age = waFlagAge();
+    if(age > 30 * 60 * 1000){ waFlagClear(); return; }
+    if(e.persisted && age > 1200){ goToSite(); }
+    else if(!e.persisted && age > 3000){
+      /* Full reload on the way back from WhatsApp. */
+      goToSite();
+    }
+  });
   document.getElementById("waForm").addEventListener("submit", function(e){
     e.preventDefault();
     var name = document.getElementById("fName").value.trim();
@@ -1207,28 +1252,32 @@ try{
     payload.landing_page = "/brows-landing";
     payload.referrer = document.referrer || "";
     payload.website_hp = document.getElementById("fHp").value;
-    /* Save to CRM first. NEVER window.open() WhatsApp: on iPhone / in-app
-       browsers window.open(wa.me, "_blank") leaves a blank white tab that
-       never navigates (verified live 2026-12-22). WhatsApp is offered as a
-       same-tab link the visitor taps herself, which opens the app cleanly. */
+    /* Save to CRM first (keepalive, so it survives the WhatsApp jump), then
+       WhatsApp opens automatically. She never has to tap again, and she is
+       never sent to the site instead of WhatsApp. */
     var leadPromise = sendLead(payload);
+    var isDesktop = window.matchMedia && window.matchMedia("(pointer:fine)").matches &&
+      !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    var waOpenedInTab = false;
+    if(isDesktop){
+      /* Inside the submit gesture, so the popup is allowed: WhatsApp in a
+         new tab now, this tab to the main site once the lead settles. */
+      var waWin = window.open(waLink(msg), "_blank");
+      if(waWin){ waOpenedInTab = true; dl("lead_whatsapp_open"); }
+    }
     var settled = false;
     function finish(result){
       if(settled) return;
       settled = true;
       btn.disabled = false;
-      dl("lead_thank_you_redirect");
-      /* Success state in-page, then this same tab moves to the main site so
-         the visit is counted in analytics (GTM/GA4/Meta on shirlavy.co.il)
-         and she keeps browsing there. A plain ?from= marker, not UTM, so
-         campaign attribution is preserved. If she taps WhatsApp (page
-         hidden as the app opens), the redirect is cancelled. */
       status.textContent = "";
       var line = document.createElement("span");
       line.textContent = (result === "failed"
         ? "ההודעה מוכנה בוואטסאפ, שלחי משם את ההודעה והתמונה."
         : "הפרטים נקלטו אצלנו, תודה" + (name ? " " + name : "") + ".") +
-        " אפשר לשלוח תמונה בוואטסאפ, או להמשיך לאתר שלנו. מעבירה אותך לאתר בעוד כמה שניות…";
+        (waOpenedInTab
+          ? " פתחתי לך וואטסאפ בלשונית חדשה, ועכשיו עוברים לאתר שלנו."
+          : " פותחת לך וואטסאפ לשליחת תמונה. כשחוזרים משם, עוברים לאתר שלנו.");
       status.appendChild(line);
       status.appendChild(document.createElement("br"));
       var waBtn = document.createElement("a");
@@ -1238,21 +1287,35 @@ try{
       status.appendChild(waBtn);
       var siteBtn = document.createElement("a");
       siteBtn.className = "fs-site";
-      siteBtn.href = "https://www.shirlavy.co.il/?from=brows-landing-thanks";
+      siteBtn.href = SITE_THANKS;
       siteBtn.textContent = "להמשך לאתר";
       status.appendChild(siteBtn);
       status.classList.add("show");
       status.scrollIntoView({behavior:"smooth", block:"nearest"});
-      var redirectTimer = setTimeout(function(){
-        window.location.href = "https://www.shirlavy.co.il/?from=brows-landing-thanks";
-      }, 7000);
-      waBtn.addEventListener("click", function(){ clearTimeout(redirectTimer); });
-      document.addEventListener("visibilitychange", function(){
-        if(document.hidden){ clearTimeout(redirectTimer); }
-      });
+      waBtn.addEventListener("click", function(){ waFlagSet(); });
+      if(waOpenedInTab){
+        setTimeout(goToSite, 800);
+        return;
+      }
+      /* Phone / popup blocked: open WhatsApp in this same tab. The return
+         handlers above send her to the main site when she comes back, so
+         both happen: WhatsApp first, site visit counted after. */
+      setTimeout(function(){
+        waFlagSet();
+        dl("lead_whatsapp_open");
+        window.location.href = waLink(msg);
+        /* If WhatsApp did not open at all (page still visible, never
+           hidden), stay here with the buttons instead of silently
+           redirecting to the site without WhatsApp. */
+        setTimeout(function(){
+          if(!waHiddenAt && !document.hidden){
+            line.textContent = "הפרטים נקלטו אצלנו. לחצי על הכפתור הירוק כדי לפתוח וואטסאפ ולשלוח תמונה.";
+          }
+        }, 4000);
+      }, 900);
     }
     leadPromise.then(finish, function(){ finish("failed"); });
-    setTimeout(function(){ finish("sent"); }, 3500);
+    setTimeout(function(){ finish("sent"); }, 1500);
   });
 
   /* ---- reveal on scroll ---- */
