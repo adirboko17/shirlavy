@@ -235,3 +235,6 @@
 .aria-chat__typing span:nth-child(2){animation-delay:.15s}
 .aria-chat__typing span:nth-child(3){animation-delay:.3s}
 @keyframes aria-typing{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-4px);opacity:1}}
+.aria-chat__mic{flex:none;width:44px;height:44px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border-radius:50%!important;background:#f7ecd9!important;color:#8f6a4b!important;border:1px solid #d9bd8f!important}
+.aria-chat__mic--live{background:#b3261e!important;color:#fff!important;border-color:#b3261e!important;animation:aria-mic-pulse 1.1s ease-in-out infinite}
+@keyframes aria-mic-pulse{0%,100%{box-shadow:0 0 0 0 rgba(179,38,30,.45)}50%{box-shadow:0 0 0 9px rgba(179,38,30,0)}}

@@ -95,6 +95,8 @@ export function AriaChat() {
   const [error, setError] = useState("");
   const [freeText, setFreeText] = useState("");
   const [typing, setTyping] = useState(false);
+  const [listening, setListening] = useState(false);
+  const recognitionRef = useRef<{ stop: () => void } | null>(null);
   const [inviteIdx, setInviteIdx] = useState(0);
   const [showInvite, setShowInvite] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([
@@ -146,6 +148,8 @@ export function AriaChat() {
     };
   }, []);
 
+  useEffect(() => () => recognitionRef.current?.stop(), []);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
@@ -160,8 +164,8 @@ export function AriaChat() {
     pushEvent("aria_chat_open", { source, page_path: window.location.pathname });
   }
 
-  function submitFreeText() {
-    const text = freeText.trim();
+  function submitFreeText(override?: string) {
+    const text = (override ?? freeText).trim();
     if (!text) return;
     setFreeText("");
     say("user", text);
@@ -177,6 +181,73 @@ export function AriaChat() {
       }
     }, 900);
     pushEvent("aria_chat_freetext", { page_path: window.location.pathname });
+  }
+
+  // הקלטה קולית: תמלול עברית בדפדפן (Web Speech API) ונפילה חיננית לכתיבה.
+  function toggleVoice() {
+    if (listening) {
+      recognitionRef.current?.stop();
+      return;
+    }
+    const w = window as unknown as {
+      SpeechRecognition?: new () => Record<string, unknown>;
+      webkitSpeechRecognition?: new () => Record<string, unknown>;
+    };
+    const Ctor = w.SpeechRecognition ?? w.webkitSpeechRecognition;
+    if (!Ctor) {
+      say("aria", "הדפדפן שלך לא תומך בהקלטה קולית כאן, אבל אפשר לכתוב לי חופשי למטה, כמו בוואטסאפ, ואני עונה מיד.");
+      inputRef.current?.focus();
+      pushEvent("aria_chat_voice_unsupported", { page_path: window.location.pathname });
+      return;
+    }
+    const rec = new Ctor() as {
+      lang: string;
+      interimResults: boolean;
+      continuous: boolean;
+      onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void) | null;
+      onerror: ((e: { error?: string }) => void) | null;
+      onend: (() => void) | null;
+      start: () => void;
+      stop: () => void;
+    };
+    rec.lang = "he-IL";
+    rec.interimResults = true;
+    rec.continuous = false;
+    let finalText = "";
+    rec.onresult = (e) => {
+      let interim = "";
+      for (let i = 0; i < e.results.length; i++) {
+        const r = e.results[i];
+        if (r.isFinal) finalText += r[0].transcript;
+        else interim += r[0].transcript;
+      }
+      setFreeText((finalText + interim).trim());
+    };
+    rec.onerror = (e) => {
+      setListening(false);
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+        say("aria", "לא קיבלתי הרשאה למיקרופון, זה בסדר גמור. אפשר לכתוב לי למטה במקום.");
+      } else if (e.error !== "aborted" && e.error !== "no-speech") {
+        say("aria", "ההקלטה לא עבדה הפעם. נסי שוב, או כתבי לי למטה.");
+      }
+    };
+    rec.onend = () => {
+      setListening(false);
+      recognitionRef.current = null;
+      const text = finalText.trim();
+      if (text) {
+        pushEvent("aria_chat_voice", { page_path: window.location.pathname });
+        submitFreeText(text);
+      }
+    };
+    recognitionRef.current = rec;
+    try {
+      rec.start();
+      setListening(true);
+    } catch {
+      setListening(false);
+      say("aria", "ההקלטה לא נפתחה הפעם. אפשר לכתוב לי למטה במקום.");
+    }
   }
 
   function pickService(s: string) {
@@ -402,7 +473,20 @@ export function AriaChat() {
 
           {step !== "done" ? (
             <form className="aria-chat__composer" onSubmit={(e) => { e.preventDefault(); submitFreeText(); }}>
-              <input value={freeText} onChange={(e) => setFreeText(e.target.value)} placeholder="כתבי לי חופשי, כמו בוואטסאפ…" aria-label="כתיבה חופשית ל-ARIA" />
+              <button
+                type="button"
+                className={`aria-chat__mic${listening ? " aria-chat__mic--live" : ""}`}
+                onClick={toggleVoice}
+                aria-label={listening ? "עצירת הקלטה" : "הקלטה קולית ל-ARIA"}
+                aria-pressed={listening}
+                title={listening ? "מקליטה… לחצי לעצירה" : "הקליטי במקום לכתוב"}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" />
+                  <path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              </button>
+              <input value={freeText} onChange={(e) => setFreeText(e.target.value)} placeholder={listening ? "מקליטה… דברי חופשי" : "כתבי או הקליטי לי, כמו בוואטסאפ…"} aria-label="כתיבה חופשית ל-ARIA" />
               <button type="submit" aria-label="שליחה">שלחי</button>
             </form>
           ) : null}
