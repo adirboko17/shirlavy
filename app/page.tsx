@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import "./home.css";
 import { HomePage } from "@/components/home";
 import { SITE_URL } from "@/lib/data";
-import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema, faqSchema, pageMetadata } from "@/lib/seo";
+import { HOME_FAQ } from "@/lib/faq";
 import { JsonLd } from "@/components/json-ld";
 import { getInstagramWallData } from "@/lib/instagram";
 
@@ -15,5 +16,5 @@ export const metadata: Metadata = pageMetadata({
 
 export default async function Page() {
   const instagram = await getInstagramWallData();
-  return <><JsonLd data={breadcrumbSchema([["ראשי", "/"]])} /><HomePage instagram={instagram} /></>;
+  return <><JsonLd data={breadcrumbSchema([["ראשי", "/"]])} /><JsonLd data={faqSchema(HOME_FAQ)} /><HomePage instagram={instagram} /></>;
 }
