@@ -150,3 +150,12 @@
 .home-article-link p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.8; color: #765d49; }
 .home-article-link span { font-size: 12px; color: #69452f; }
 @media (max-width: 760px) { .home-articles__grid { grid-template-columns: 1fr; } }
+.home-faq { padding: clamp(44px,5vw,68px) clamp(16px,4vw,48px); background: #fffaf3; }
+.home-faq .home-section-heading { flex-direction: column; align-items: flex-start; gap: 12px; margin: 22px 0 30px; }
+.home-faq .home-section-heading h2 { font-size: clamp(30px,3.3vw,42px); }
+.home-faq__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.home-faq__item { padding: 22px; border: 1px solid #e7d7c5; border-radius: 18px; background: #fffdf8; }
+.home-faq__item h3 { margin: 0 0 10px; font-size: 17px; font-weight: 500; line-height: 1.45; color: var(--home-ink); }
+.home-faq__item p { margin: 0; font-size: 13.5px; line-height: 1.85; color: #765d49; }
+@media (max-width: 900px) { .home-faq__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .home-faq__grid { grid-template-columns: 1fr; } }

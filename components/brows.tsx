@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import { waLink } from "@/lib/data";
 import { BROW_TECHNIQUES, TREATMENT_DISCLAIMER } from "@/lib/content";
+import { BROWS_FAQ } from "@/lib/faq";
 import { useSite } from "@/lib/site";
 import { Slot } from "./ui";
 import { TreatmentHero, TreatmentLabel, TreatmentCta, TreatmentProcess, TreatmentFaq, TreatmentClosing } from "./treatment-ui";
@@ -99,13 +100,7 @@ export function BrowsPage() {
       ["התאמת גוון", "בחירת פיגמנט בהתאם לגוון העור, השיער והטעם האישי."],
       ["טיפול וביקורת", "הטיפול עצמו, ולאחריו מפגש ביקורת לדיוק ולהשלמה במידת הצורך."],
     ]} />
-    <TreatmentFaq items={[
-            { q: "כמה זמן נמשך הטיפול?", a: "בין שעה לשעה וחצי, תלוי בזמן התכנון ובטכניקה." },
-            { q: "האם הטיפול כואב?", a: "התחושה משתנה בין מטופלת למטופלת. במהלך הטיפול שיר מקפידה על נוחות מרבית ועוצרת בכל שלב לפי הצורך." },
-            { q: "כמה זמן התוצאה מחזיקה?", a: "בין חצי שנה לשנה וחצי, משתנה בין מטופלת למטופלת. איפור קבוע נוטה להתבהר עם הזמן, ולכן מומלץ לשקול רענון לאורך השנים." },
-            { q: "איך יודעים איזו טכניקה מתאימה לי?", a: "בשיחת הייעוץ שיר בוחנת את מבנה הפנים, הגבה הטבעית וסוג העור, ויחד תבחרו את הכיוון המתאים." },
-            { q: "יש לי איפור קבוע ישן. אפשר לתקן?", a: "לעיתים ניתן לתקן ולעיתים נדרשת הבהרה תחילה. ההחלטה מתקבלת רק לאחר בדיקה אישית." },
-          ]} />
+    <TreatmentFaq items={BROWS_FAQ} />
     <TreatmentClosing href={WA} />
   </div>;
 }

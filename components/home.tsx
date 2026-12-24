@@ -10,6 +10,7 @@ import dynamic from "next/dynamic";
 const StoreQuiz = dynamic(() => import("./store-quiz").then((m) => m.StoreQuiz));
 const InstagramWall = dynamic(() => import("./instagram-wall").then((m) => m.InstagramWall));
 import { GRADUATE_TESTIMONIALS } from "@/lib/content";
+import { HOME_FAQ } from "@/lib/faq";
 import type { InstagramWallData } from "@/lib/instagram";
 import { INSTAGRAM_HANDLE, INSTAGRAM_PROFILE_URL } from "@/lib/data";
 import { ResponsiveCarousel, ResultPhotoCard, Slot } from "./ui";
@@ -410,6 +411,22 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
               <footer><strong>{item.name}</strong><span>{item.meta}</span></footer>
             </blockquote>)}
           </ResponsiveCarousel>
+        </div>
+      </section>
+
+      <section className="home-faq" id="home-faq">
+        <div className="home-container">
+          <HomeSectionLabel>שאלות ותשובות</HomeSectionLabel>
+          <div className="home-section-heading">
+            <h2>שואלות אותנו הרבה</h2>
+            <p>תשובות קצרות וישרות, לפני שמתקשרות. נשאר משהו לא ברור? הייעוץ חינם.</p>
+          </div>
+          <div className="home-faq__grid">
+            {HOME_FAQ.map((item) => <article className="home-faq__item" key={item.q}>
+              <h3>{item.q}</h3>
+              <p>{item.a}</p>
+            </article>)}
+          </div>
         </div>
       </section>
 
