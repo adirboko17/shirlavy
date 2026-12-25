@@ -122,12 +122,12 @@ async function renderPayment(id: string): Promise<NextResponse> {
 
 const TEST_PAYMENTS: Array<{ id: string; label: string }> = [
   {
-    id: "986881d5-4856-4672-9450-73d540c8f177",
-    label: "בדיקה מקורית, עברית, 5 ש״ח",
+    id: "ca974c95-b873-46dc-9076-d7fdce508c6a",
+    label: "תשלום בדיקה בעברית, 5 ש״ח",
   },
   {
-    id: "0f1d9866-fab7-454d-a91e-b51d67504982",
-    label: "בדיקת ASCII, אנגלית בלבד, 5 ש״ח",
+    id: "533523bf-07c4-46af-ba76-4fa301696872",
+    label: "English test payment, ₪5",
   },
 ];
 
