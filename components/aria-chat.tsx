@@ -315,7 +315,7 @@ export function AriaChat() {
             service,
             message: `כוונה: ${intent} (צ'אטבוט ARIA באתר)`,
             consent_contact: true,
-            consent_text_version: "v1-2026-12-20",
+            consent_text_version: "v2-2026-12-26",
             event_id: eventId,
             page_path: window.location.pathname,
             source: "aria_chat",
@@ -450,6 +450,7 @@ export function AriaChat() {
                   <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
                   מאשרת ששיר לביא תחזור אליי בטלפון ובוואטסאפ בנוגע לפנייה שלי.
                 </label>
+                <p className="aria-chat__fineprint">הפרטים שתמסרי (שם וטלפון) נאספים על ידי שיר לביא, אסתטיקה מתקדמת, באר שבע (בעלת השליטה במאגר), וישמשו ליצירת קשר ולקביעת ייעוץ בלבד. אין חובה חוקית למסור אותם; בלי טלפון לא נוכל לחזור אלייך. הפרטים לא יועברו לצדדים שלישיים אלא לספקי המערכות שמפעילים עבורנו את האתר והלקוחות, לצורך זה בלבד. עומדות לך זכות עיון במידע וזכות לבקש את תיקונו; לפנייה: office@shirlavy.co.il, ‎+972 50-244-4994. הסכמה נפרדת למסרים שיווקיים תתבקש בנפרד ואינה תנאי לקבלת השירות.</p>
                 {error ? <span className="aria-chat__error">{error}</span> : null}
                 <button type="button" onClick={finish}>
                   מעבר לוואטסאפ של שיר
