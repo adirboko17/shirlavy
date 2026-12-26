@@ -100,7 +100,7 @@ export function LeadForm({ defaultService, heading = "השאירי פרטים, �
             service: form.service,
             message: form.message.trim(),
             consent_contact: true,
-            consent_text_version: "v1-2026-12-20",
+            consent_text_version: "v2-2026-12-26",
             event_id: eventId,
             page_path: window.location.pathname,
             attribution,
@@ -165,6 +165,7 @@ export function LeadForm({ defaultService, heading = "השאירי פרטים, �
             {tried && errs.consent ? <span className="service-lead__error" id="lead-consent-error">{errs.consent}</span> : null}
             <button type="submit" className="treatment-cta service-lead__submit">שליחה בוואטסאפ<span aria-hidden="true">←</span></button>
             <p className="service-lead__fineprint">השליחה מתבצעת בוואטסאפ, לאחר שתאשרי את ההודעה. הפרטים משמשים ליצירת קשר בנוגע לפנייה זו בלבד.</p>
+            <p className="service-lead__fineprint">הפרטים שתמסרי (שם וטלפון) נאספים על ידי שיר לביא, אסתטיקה מתקדמת, באר שבע (בעלת השליטה במאגר), וישמשו ליצירת קשר ולקביעת ייעוץ בלבד. אין חובה חוקית למסור אותם; בלי טלפון לא נוכל לחזור אלייך. הפרטים לא יועברו לצדדים שלישיים אלא לספקי המערכות שמפעילים עבורנו את האתר והלקוחות, לצורך זה בלבד. עומדות לך זכות עיון במידע וזכות לבקש את תיקונו; לפנייה: office@shirlavy.co.il, ‎+972 50-244-4994. הסכמה נפרדת למסרים שיווקיים תתבקש בנפרד ואינה תנאי לקבלת השירות.</p>
           </form>
         )}
       </div>

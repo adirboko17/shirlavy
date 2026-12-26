@@ -836,6 +836,7 @@ try{
         </button>
         <p class="form-status" id="formStatus" aria-live="polite"></p>
         <p class="small">הפרטים נשלחים אלינו כדי שנוכל לחזור אלייך. אחרי השליחה תוכלי גם לשלוח תמונה בוואטסאפ, כשנוח לך.</p>
+        <p class="small">הפרטים שתמסרי (שם וטלפון) נאספים על ידי שיר לביא, אסתטיקה מתקדמת, באר שבע (בעלת השליטה במאגר), וישמשו ליצירת קשר ולקביעת ייעוץ בלבד. אין חובה חוקית למסור אותם; בלי טלפון לא נוכל לחזור אלייך. הפרטים לא יועברו לצדדים שלישיים אלא לספקי המערכות שמפעילים עבורנו את האתר והלקוחות, לצורך זה בלבד. עומדות לך זכות עיון במידע וזכות לבקש את תיקונו; לפנייה: office@shirlavy.co.il, ‎+972 50-244-4994. הסכמה נפרדת למסרים שיווקיים תתבקש בנפרד ואינה תנאי לקבלת השירות.</p>
       </form>
     </div>
   </section>
@@ -1162,7 +1163,9 @@ try{
     btn.disabled = true;
     status.textContent = "שולחת את הפרטים…";
     status.classList.add("show");
-    dl("form_submit");
+    var eventId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+      : "lead-" + Date.now() + "-" + Math.floor(Math.random() * 1e9);
+    dl("form_submit", {event_id: eventId});
     var payload = attribution();
     payload.name = name;
     payload.phone = phone;
@@ -1171,7 +1174,8 @@ try{
     payload.source = "brows_landing";
     payload.consent_contact = true;
     payload.consent_marketing = false;
-    payload.consent_text_version = "brows_landing_v1";
+    payload.consent_text_version = "brows_landing_v2";
+    payload.event_id = eventId;
     payload.landing_page = "/brows-landing";
     payload.referrer = document.referrer || "";
     payload.website_hp = document.getElementById("fHp").value;
