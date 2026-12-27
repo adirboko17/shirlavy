@@ -48,6 +48,9 @@ export const metadata: Metadata = {
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
   },
+  other: {
+    "business-profile-verification": "fyUyYbf82MkgBlxyCeOc4cDcUZA1DsfJeSVfqaQzboQ",
+  },
 };
 
 export const viewport: Viewport = {
