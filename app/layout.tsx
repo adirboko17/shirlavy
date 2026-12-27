@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
   },
   other: {
-    "business-profile-verification": "fyUyYbf82MkgBlxyCeOc4cDcUZA1DsfJeSVfqaQzboQ",
+    "business-profile-verification": "4wP7gG3lgidnsPzXTPO0_1hZibfyNx86eP6-1n8ga4Q",
   },
 };
 
