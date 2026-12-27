@@ -62,7 +62,12 @@ const nextConfig: NextConfig = {
     ],
   },
   async rewrites() {
-    return [{ source: "/brows-landing", destination: "/brows-landing.html" }];
+    return [
+      { source: "/brows-landing", destination: "/brows-landing.html" },
+      { source: "/rf-landing", destination: "/rf-landing.html" },
+      { source: "/laser-landing", destination: "/laser-landing.html" },
+      { source: "/academy-landing", destination: "/academy-landing.html" },
+    ];
   },
   async headers() {
     return [
