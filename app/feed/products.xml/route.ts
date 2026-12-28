@@ -17,6 +17,12 @@ function plain(value: string): string {
   return value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 }
 
+// Catalog feeds require absolute image URLs; site-hosted product images
+// are stored as root-relative paths.
+function absImage(path: string): string {
+  return path.startsWith("/") ? `${SITE_URL}${path}` : path;
+}
+
 export async function GET() {
   const shop = await loadShop("www.shirlavy.co.il");
   const items = shop.products
@@ -31,8 +37,8 @@ export async function GET() {
         `      <g:title>${esc(product.name)}</g:title>`,
         `      <g:description>${esc(plain(product.description || product.short).slice(0, 5000))}</g:description>`,
         `      <g:link>${esc(`${SITE_URL}${productPath(product, shop.products)}`)}</g:link>`,
-        `      <g:image_link>${esc(product.images[0])}</g:image_link>`,
-        ...product.images.slice(1, 10).map((image) => `      <g:additional_image_link>${esc(image)}</g:additional_image_link>`),
+        `      <g:image_link>${esc(absImage(product.images[0]))}</g:image_link>`,
+        ...product.images.slice(1, 10).map((image) => `      <g:additional_image_link>${esc(absImage(image))}</g:additional_image_link>`),
         `      <g:availability>${inStock ? "in_stock" : "out_of_stock"}</g:availability>`,
         `      <g:price>${price.toFixed(2)} ILS</g:price>`,
         ...(salePrice != null ? [`      <g:sale_price>${salePrice.toFixed(2)} ILS</g:sale_price>`] : []),
