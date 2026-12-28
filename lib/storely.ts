@@ -244,6 +244,42 @@ function variantsOf(value: unknown, fallbackPrice: number, options: ShopOption[]
   return variants;
 }
 
+// Approved branded product images (Noam Lavy, 2026-12-28), hosted by the
+// site under /product-images/. They replace the Storely media set for these
+// products everywhere the shop data is consumed: product pages, cards and
+// the /feed/products.xml catalog feed (Meta, Google Merchant Center,
+// WhatsApp). The Storely media itself still holds the old photos because
+// the Storely API token returns 401 (INC-2026-007); once the media is
+// replaced inside Storely, delete this override and the files together.
+const PRODUCT_IMAGE_OVERRIDES: Record<string, string[]> = {
+  "f98de626-0c3c-43f1-98f8-87c3774ade2a": ["/product-images/f98de626-0c3c-43f1-98f8-87c3774ade2a.webp"],
+  "014e411e-8517-483f-bccd-282a13f1e974": ["/product-images/014e411e-8517-483f-bccd-282a13f1e974.webp"],
+  "5e54571c-1a51-4df4-bfdd-47ed509e7044": [
+    "/product-images/5e54571c-1a51-4df4-bfdd-47ed509e7044.webp",
+    "/product-images/5e54571c-1a51-4df4-bfdd-47ed509e7044-ctx.webp",
+  ],
+  "7b9e7315-d604-4c36-9954-cd08cb8a07c1": [
+    "/product-images/7b9e7315-d604-4c36-9954-cd08cb8a07c1.webp",
+    "/product-images/7b9e7315-d604-4c36-9954-cd08cb8a07c1-ctx.webp",
+  ],
+  "a8750947-07b2-4e2e-9f61-d1e3c02d833d": [
+    "/product-images/a8750947-07b2-4e2e-9f61-d1e3c02d833d.webp",
+    "/product-images/a8750947-07b2-4e2e-9f61-d1e3c02d833d-ctx.webp",
+  ],
+  "84d83b23-5c63-4b34-bf7b-93d5feac1297": ["/product-images/84d83b23-5c63-4b34-bf7b-93d5feac1297.webp"],
+  "c16ff077-a836-47aa-be8e-2ca8f3bb4ade": ["/product-images/c16ff077-a836-47aa-be8e-2ca8f3bb4ade.webp"],
+  "eeec8866-4a3c-46e3-8655-72d759b5143a": ["/product-images/eeec8866-4a3c-46e3-8655-72d759b5143a.webp"],
+  "826dfaf1-f3ed-4229-bb8a-67b0cc502293": [
+    "/product-images/826dfaf1-f3ed-4229-bb8a-67b0cc502293.webp",
+    "/product-images/826dfaf1-f3ed-4229-bb8a-67b0cc502293-ctx.webp",
+  ],
+  "13b47da2-68f7-4250-a76c-1e3319ea42e6": ["/product-images/13b47da2-68f7-4250-a76c-1e3319ea42e6.webp"],
+  "7adc90cb-85ba-4349-b9cd-37497fe364ee": ["/product-images/7adc90cb-85ba-4349-b9cd-37497fe364ee.webp"],
+  "9427e8e6-708e-4bed-bc15-e86e9ddbf4e3": ["/product-images/9427e8e6-708e-4bed-bc15-e86e9ddbf4e3.webp"],
+  "d797811c-5919-414b-aa6c-4e22b2ca64fc": ["/product-images/d797811c-5919-414b-aa6c-4e22b2ca64fc.webp"],
+  "ad5b2193-b01f-4379-b2ef-eed44868bafe": ["/product-images/ad5b2193-b01f-4379-b2ef-eed44868bafe.webp"],
+};
+
 function productsOf(value: unknown, collections: ShopCollection[]): ShopProduct[] {
   if (!Array.isArray(value)) return [];
   const products: ShopProduct[] = [];
@@ -262,12 +298,12 @@ function productsOf(value: unknown, collections: ShopCollection[]): ShopProduct[
     const tags = Array.isArray(row?.tags) ? row.tags.filter((tag): tag is string => typeof tag === "string") : [];
     const description = text(row?.description, 8000);
     const collection = collections.find((entry) => entry.productIds.includes(id));
-    const images = Array.isArray(row?.media)
+    const images = PRODUCT_IMAGE_OVERRIDES[id] ?? (Array.isArray(row?.media)
       ? row.media.flatMap((media) => {
           const path = httpsOrPath(recordOf(media)?.path ?? media);
           return path ? [path] : [];
         })
-      : [];
+      : []);
     const haystack = `${tags.join(" ")} ${badgeLabel}`;
     products.push({
       id,
