@@ -5,6 +5,18 @@ import Image from "next/image";
 import { useId, useState, type ReactNode } from "react";
 import slotMap from "@/lib/slot-map.json";
 
+const HERO_ALT: Record<string, string> = {
+  "brows-hero-portrait": "איפור קבוע לגבות אצל שיר לביא בבאר שבע",
+  "removal-hero-portrait": "הסרת איפור קבוע בלייזר אצל שיר לביא בבאר שבע",
+  "aesthetics-hero-portrait": "טיפולי אסתטיקה אצל שיר לביא בבאר שבע",
+  "rf-face-hero": "טיפול RF למיצוק עור הפנים אצל שיר לביא בבאר שבע",
+  "rf-body-hero": "שיר לביא, טיפולי RF למיצוק הגוף בבאר שבע",
+  "devices-duo": "מכשירי LUMÉRA ו־REVÉRA בקליניקה של שיר לביא",
+  "lumera-hero": "מכשיר LUMÉRA להסרת שיער בלייזר",
+  "revera-hero": "מכשיר REVÉRA לטיפולי RF ומיקרונידלינג",
+  "aes-clinic": "הקליניקה של שיר לביא בבאר שבע",
+};
+
 export function TreatmentLabel({ children }: { children: ReactNode }) {
   return <span className="treatment-label">{children}</span>;
 }
@@ -29,7 +41,7 @@ export function TreatmentHero({ label, title, text, image, caption, children, ba
             <div className="treatment-actions">{children}</div>
           </div>
           <figure className={`treatment-hero__figure${image === "brand" ? " treatment-hero__figure--brand" : ""}${cutout ? " treatment-hero__figure--cutout" : ""}`}>
-            <div className="treatment-hero__photo"><Image src={image === "brand" ? "/assets/monogram-gold.png" : slotMap[image]} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" priority /></div>
+            <div className="treatment-hero__photo"><Image src={image === "brand" ? "/assets/monogram-gold.png" : slotMap[image]} alt={image === "brand" ? "" : HERO_ALT[image] ?? caption} fill sizes="(max-width: 760px) 100vw, 50vw" priority /></div>
             {fullBleed ? null : <figcaption>{caption}</figcaption>}
           </figure>
         </div>

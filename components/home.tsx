@@ -217,7 +217,7 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
             {videoReady && videoSrc ? <source src={videoSrc} type="video/mp4" /> : null}
           </video>
           <div aria-hidden style={{ position: "absolute", inset: 0, zIndex: 1, background: shade }} />
-          {vOk !== true ? <div className="home-hero-fallback" aria-hidden><Slot id="home-hero-main" priority sizes="100vw" /></div> : null}
+          {vOk !== true ? <div className="home-hero-fallback" aria-hidden><Slot id="home-hero-main" priority sizes="100vw" alt="שיר לביא, איפור קבוע לגבות בבאר שבע" /></div> : null}
           <div className="home-hero__copy" style={{ position: "absolute", inset: "auto 0 0 0", zIndex: 2, padding: "0 clamp(20px,4.5vw,64px) clamp(32px,6vh,64px)", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 24 }}>
             <h1 style={{ margin: 0, fontWeight: 200, fontSize: "clamp(42px,6.4vw,100px)", lineHeight: 0.94, letterSpacing: "-.045em", textWrap: "balance", color: "#fff" }}>
               איפור קבוע לגבות בבאר שבע.
