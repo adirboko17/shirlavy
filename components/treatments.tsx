@@ -6,7 +6,7 @@ const WA = waLink("היי שיר, אשמח לבדיקת התאמה להסרת א
 
 export function RemovalPage() {
   return <div className="treatment-page treatment-removal">
-    <TreatmentHero label="הסרת איפור קבוע בלייזר" title={<>הסרת איפור קבוע בלייזר בבאר שבע<em>מקום להתחלה מדויקת יותר.</em></>} text="איפור קבוע שכבר לא מתאים לך? מתחילות בבדיקת העור והפיגמנט, מתאמות ציפיות ובונות יחד את הדרך להבהרה או להסרה." image="removal-hero-portrait" fullBleed caption="שיר לביא · ייעוץ והתאמה אישית">
+    <TreatmentHero label="הסרת איפור קבוע בלייזר" title={<>הסרת איפור קבוע בלייזר בבאר שבע<em>מקום להתחלה מדויקת יותר.</em></>} text="הסרת איפור קבוע בלייזר היא טיפול שמפרק פיגמנט ישן או כושל בגבות, כדי להבהיר אותו או להסירו ולהכין את הקרקע לתיקון מדויק. הוא מתאים למי שהגוון שלה השתנה, שהצורה כבר לא מחמיאה או שהתוצאה כהה ולא אחידה. לפני כל טיפול שיר בודקת את העור ואת עומק הפיגמנט, ורק אז נקבע אם מתחילים בלייזר, ברמובר או בהמתנה." image="removal-hero-portrait" fullBleed caption="שיר לביא · ייעוץ והתאמה אישית">
       <TreatmentCta href={WA}>לבדיקת התאמה ללא עלות</TreatmentCta>
       <a className="treatment-link" href="#removal-results">לפני ואחרי <span aria-hidden="true">↓</span></a>
     </TreatmentHero>
