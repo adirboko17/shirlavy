@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { legalPolicies } from "./legal";
+import { sendMetaPurchase } from "./meta-capi";
 import {
   currencyOf,
   EMPTY_SHOP,
@@ -649,6 +650,15 @@ export async function beginPayment(input: {
       path: "/checkout",
       amount: amount(record.total) ?? 0,
     });
+    // Payment completed without a HYP redirect (e.g. zero-total order): the
+    // server confirms it here, so Meta is told here too, not only via the
+    // buyer's browser. Same event_id as the checkout page push (dedupe).
+    void sendMetaPurchase({
+      analyticsAllowed: input.analyticsAllowed,
+      orderNumber: number,
+      value: amount(record.total) ?? 0,
+      currency: currencyOf(record.currency),
+    });
     return { ok: true as const, orderNumber: number, total: amount(record.total) ?? 0, currency: currencyOf(record.currency) };
   }
   return { ok: false as const, reason: text(record?.reason, 300) || "לא הצלחנו לפתוח את דף התשלום" };
@@ -711,17 +721,6 @@ export async function completePayment(input: { hostHeader: string | null; query:
   if (!record || record.ok !== true || !number) {
     return { ok: false as const, reason: text(record?.reason, 300) || "לא הצלחנו לאשר את התשלום" };
   }
-  const visitorKey = text(record.visitorKey, 80);
-  if (visitorKey) {
-    await recordEvent({
-      analyticsAllowed: input.analyticsAllowed,
-      hostHeader: input.hostHeader,
-      visitorKey,
-      event: "purchase",
-      path: "/checkout",
-      amount: amount(record.total) ?? 0,
-    });
-  }
   const receipt = recordOf(record.receipt);
   const lines = Array.isArray(receipt?.lines)
     ? receipt.lines.flatMap((item) => {
@@ -734,10 +733,33 @@ export async function completePayment(input: { hostHeader: string | null; query:
         return [{ title, quantity, unitPrice, ...(productId ? { productId } : {}) }];
       })
     : [];
+  const total = amount(receipt?.total) ?? amount(record.total) ?? 0;
+  const visitorKey = text(record.visitorKey, 80);
+  if (visitorKey) {
+    await recordEvent({
+      analyticsAllowed: input.analyticsAllowed,
+      hostHeader: input.hostHeader,
+      visitorKey,
+      event: "purchase",
+      path: "/checkout",
+      amount: amount(record.total) ?? 0,
+    });
+  }
+  // The payment is confirmed by the server at this point (Storely RPC ok +
+  // order number). Tell Meta from the server as well: the browser push on
+  // /checkout/return alone proved unreliable (zero Purchase events in the
+  // dataset's history). Same event_id as the browser push, so Meta dedupes.
+  void sendMetaPurchase({
+    analyticsAllowed: input.analyticsAllowed,
+    orderNumber: number,
+    value: total,
+    currency: currencyOf(record.currency),
+    contentIds: Array.from(new Set(lines.map((line) => line.productId || "").filter(Boolean))),
+  });
   return {
     ok: true as const,
     orderNumber: number,
-    total: amount(receipt?.total) ?? amount(record.total) ?? 0,
+    total,
     currency: currencyOf(record.currency),
     discount: amount(receipt?.discount) ?? 0,
     shipping: amount(receipt?.shipping) ?? 0,

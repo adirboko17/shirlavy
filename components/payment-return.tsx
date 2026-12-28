@@ -97,6 +97,7 @@ export function PaymentReturn() {
           sessionStorage.setItem(purchaseKey, "1");
           const contentIds = Array.from(new Set(lines.map((line: ReceiptLine) => line.productId || "").filter(Boolean)));
           pushEvent("purchase", {
+            event_id: `order_${number}`,
             transaction_id: number,
             value: moneyOf(body.total),
             currency: currencyOf(body.currency),
