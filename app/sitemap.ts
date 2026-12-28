@@ -10,6 +10,11 @@ const STATIC_PAGES: { path: string; lastModified: string; priority: number }[] =
   { path: "/about", lastModified: "2026-12-20", priority: 0.8 },
   { path: "/brows", lastModified: "2026-12-20", priority: 0.9 },
   { path: "/brows-landing", lastModified: "2026-12-22", priority: 0.9 },
+  // /laser-landing added 2026-12-28 (Noam's per-page decision): it is the only
+  // page carrying laser prices, a distinct price intent. /rf-landing and
+  // /academy-landing stay out on purpose: they carry noindex (see the landing
+  // pages' HTML) so organic intent consolidates on the service pages.
+  { path: "/laser-landing", lastModified: "2026-12-28", priority: 0.9 },
   { path: "/removal", lastModified: "2026-12-20", priority: 0.9 },
   { path: "/aesthetics", lastModified: "2026-12-20", priority: 0.7 },
   { path: "/laser-hair-removal", lastModified: "2026-12-20", priority: 0.9 },
