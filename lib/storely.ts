@@ -227,16 +227,20 @@ function variantsOf(value: unknown, fallbackPrice: number, options: ShopOption[]
       title,
       sku: text(row?.sku, 80),
       price,
-      // A numeric quantity from Storely is authoritative even when the
-      // variant is flagged untracked: a variant whose quantity is 0 is out
-      // of stock and must not be orderable. Before this, `tracked: false`
-      // discarded the quantity and every variant rendered as orderable
-      // (stock: null), including variants with quantity 0 in Storely.
-      // The quantity may arrive under stock / available / quantity /
-      // inventory_quantity, or as a boolean available flag (false = 0).
-      // Only a variant with no quantity information at all stays untracked
-      // (stock: null); a tracked variant with no quantity fails closed at 0.
-      stock: Number.isFinite(stockNumber) ? stockNumber : tracked ? 0 : null,
+      // Availability follows the Storely tracking flag, not the raw
+      // quantity field. A variant Storely does not inventory-track
+      // (`tracked: false`) is orderable (stock: null): the quantity field
+      // on such variants is a meaningless default (0) that does NOT
+      // reflect physical stock. Treating it as real stock (PR #68,
+      // 2026-12-28) wrongly marked in-stock products as sold out across
+      // the shop; Shir Lavy, the business owner and the authority on
+      // physical stock, confirmed the same day that everything is in
+      // stock except the one variant listed in
+      // MANUAL_OUT_OF_STOCK_VARIANTS below. A tracked variant is counted
+      // by its quantity (which may arrive under stock / available /
+      // quantity / inventory_quantity, or as a boolean available flag,
+      // false = 0); a tracked variant with no quantity fails closed at 0.
+      stock: !tracked ? null : Number.isFinite(stockNumber) ? stockNumber : 0,
       selected: selectedOf(row, title, options),
       ...(image.startsWith("https://") ? { image } : {}),
     });
@@ -280,6 +284,21 @@ const PRODUCT_IMAGE_OVERRIDES: Record<string, string[]> = {
   "ad5b2193-b01f-4379-b2ef-eed44868bafe": ["/product-images/ad5b2193-b01f-4379-b2ef-eed44868bafe.webp"],
 };
 
+// Manual variant-level out-of-stock overrides, set by Shir Lavy, the
+// business owner and the authority on physical stock (relayed via Noam
+// Lavy, 2026-12-28). The variants listed here are not inventory-tracked
+// in Storely, so their real availability cannot come from Storely data:
+// the owner confirmed everything in the shop is in stock EXCEPT the
+// variant below. Key: product id. Value: variant ids forced to stock 0
+// (blocked on the product page, in the catalog feed logic and by the
+// server-side stock gate). Remove an entry as soon as the variant is
+// physically back in stock.
+// - מחטים למכשור חשמלי (electric machine needles): variant 3RL
+//   (19a3d40d-6f88-41d0-9d01-02687caef635), "מחט מספר 3", is truly sold out.
+const MANUAL_OUT_OF_STOCK_VARIANTS: Record<string, string[]> = {
+  "f98de626-0c3c-43f1-98f8-87c3774ade2a": ["19a3d40d-6f88-41d0-9d01-02687caef635"],
+};
+
 function productsOf(value: unknown, collections: ShopCollection[]): ShopProduct[] {
   if (!Array.isArray(value)) return [];
   const products: ShopProduct[] = [];
@@ -292,7 +311,11 @@ function productsOf(value: unknown, collections: ShopCollection[]): ShopProduct[
     const compare = amount(row?.compareAt);
     const merch = recordOf(row?.merch);
     const options = optionsOf(row?.options ?? merch?.options);
-    const variants = variantsOf(row?.variants, price, options);
+    const parsedVariants = variantsOf(row?.variants, price, options);
+    const forcedOut = MANUAL_OUT_OF_STOCK_VARIANTS[id];
+    const variants = forcedOut
+      ? parsedVariants.map((variant) => (forcedOut.includes(variant.id) ? { ...variant, stock: 0 } : variant))
+      : parsedVariants;
     const badge = recordOf(merch?.badge);
     const badgeLabel = badge?.hidden === true ? "" : text(badge?.label, 24);
     const tags = Array.isArray(row?.tags) ? row.tags.filter((tag): tag is string => typeof tag === "string") : [];
