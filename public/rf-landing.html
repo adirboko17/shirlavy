@@ -794,14 +794,35 @@ try{
 
   /* ---- lead form: save to CRM, then open WhatsApp ---- */
   var CRM_ENDPOINT = "https://crm.shirlavy.co.il/api/leads";
+  /* First-touch attribution (2026-12-28): snapshot UTM + referrer + entry URL
+     once, into a 30-day first-party cookie (sl_attr, same key/format as the
+     main site) mirrored in sessionStorage; later pages never overwrite it. */
+  var ATTR_KEY = "sl_attr";
   function attribution(){
+    try{
+      var m = document.cookie.match(new RegExp("(?:^|; )" + ATTR_KEY + "=([^;]*)"));
+      if(m){ try{ return JSON.parse(decodeURIComponent(m[1])); }catch(err){} }
+      var stored = null;
+      try{ stored = sessionStorage.getItem(ATTR_KEY); }catch(err){}
+      if(stored){
+        try{
+          var parsed = JSON.parse(stored);
+          document.cookie = ATTR_KEY + "=" + encodeURIComponent(stored) + "; path=/; max-age=" + (30 * 24 * 3600) + "; SameSite=Lax";
+          return parsed;
+        }catch(err){}
+      }
+    }catch(err){}
     var q = new URLSearchParams(window.location.search);
-    var out = {};
+    var out = { landing_page: window.location.href.slice(0, 500), landing_path: window.location.pathname };
     ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","gclid","fbclid","ttclid"].forEach(function(k){
       var v = q.get(k); if(v){ out[k] = v.slice(0, 200); }
     });
+    if(document.referrer){ out.referrer = document.referrer.slice(0, 500); }
+    try{ document.cookie = ATTR_KEY + "=" + encodeURIComponent(JSON.stringify(out)) + "; path=/; max-age=" + (30 * 24 * 3600) + "; SameSite=Lax"; }catch(err){}
+    try{ sessionStorage.setItem(ATTR_KEY, JSON.stringify(out)); }catch(err){}
     return out;
   }
+  attribution();
   function sendLead(payload){
     var onSite = /(^|\.)shirlavy\.co\.il$/.test(window.location.hostname);
     if(onSite){
@@ -899,8 +920,9 @@ try{
     payload.consent_marketing = false;
     payload.consent_text_version = "rf_landing_v1";
     payload.event_id = eventId;
-    payload.landing_page = "/rf-landing";
-    payload.referrer = document.referrer || "";
+    payload.landing_page = payload.landing_page || "/rf-landing";
+    payload.page_url = window.location.href.slice(0, 500);
+    payload.referrer = payload.referrer || document.referrer || "";
     payload.website_hp = document.getElementById("fHp").value;
     /* Save to CRM first (keepalive, so it survives the WhatsApp jump), then
        WhatsApp opens automatically and directly. */

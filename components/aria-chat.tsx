@@ -10,6 +10,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { waLink } from "@/lib/data";
 import { pushEvent } from "@/lib/analytics";
+import { captureAttribution } from "@/lib/attribution";
 import { LEAD_SERVICES } from "@/lib/service-pages";
 
 const LEAD_ENDPOINT = process.env.NEXT_PUBLIC_LEAD_ENDPOINT ?? "https://crm.shirlavy.co.il/api/leads";
@@ -319,6 +320,7 @@ export function AriaChat() {
             event_id: eventId,
             page_path: window.location.pathname,
             source: "aria_chat",
+            attribution: captureAttribution(),
           }),
         }).catch(() => undefined);
       } catch {
