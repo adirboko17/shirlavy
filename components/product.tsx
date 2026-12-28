@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useParams } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { findShopProduct, formatMoney, type Currency, type ShopBundle, type ShopProduct, type ShopVariant } from "@/lib/shop-model";
+import { productReadingLink } from "@/lib/product-seo";
 import { productLine, useSite } from "@/lib/site";
 import { pushEvent } from "@/lib/analytics";
 import { ProductCard } from "./product-card";
@@ -182,6 +183,7 @@ function ProductDetails({ slug }: { slug: string }) {
             <details><summary>משלוחים ואיסוף <span aria-hidden="true">+</span></summary><div className="product-details__text">{shop.shipping.length ? shop.shipping.map((method) => method.name).join(" · ") : "אפשרויות המשלוח והאיסוף הזמינות מוצגות בקופה, לפני אישור ההזמנה."}{shop.policies.some((p) => p.id === "shipping") ? <Link href="/policies/shipping" className="commerce-text-link">למדיניות המשלוחים</Link> : null}</div></details>
           </div>
           <Link href="/contact" className="product-advice"><CommerceIcon name="spark" /><span>צריכה הכוונה? <u>אנחנו כאן בשבילך</u></span><CommerceIcon name="arrow" width="18" /></Link>
+          {(() => { const reading = productReadingLink(product); return reading ? <Link href={reading.href} className="product-advice"><CommerceIcon name="spark" /><span>{reading.lead} <u>{reading.label}</u></span><CommerceIcon name="arrow" width="18" /></Link> : null; })()}
         </div>
       </div>
     </section>
