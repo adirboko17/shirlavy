@@ -32,6 +32,46 @@ function isPrefetch(request: NextRequest) {
 
 const PRODUCT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+// Permanent (308) redirects for old-structure URLs that still get search
+// demand but end in a live 404 (indexation investigation, 2026-12-28).
+// Keys are DECODED pathnames without a trailing slash; destinations are the
+// closest live pages in the current structure. /medical-aesthetics is not
+// here: it already redirects from its own page (PR #66).
+const LEGACY_REDIRECTS: Record<string, string> = {
+  // No lips service exists in the current structure (PMU is brows only);
+  // the closest current PMU page is /brows.
+  "/lips": "/brows",
+  "/articles/microblading-needle-types": "/articles/how-to-choose-pmu-needles",
+  "/articles/how-to-choose-microblading-needles": "/articles/how-to-choose-pmu-needles",
+  "/articles/laser-hair-removal-guide": "/articles/laser-hair-removal-beersheba",
+  "/articles/pmu-removal-laser-guide": "/articles/pmu-removal-laser-beersheba",
+  "/articles/pmu-removal-guide": "/articles/pmu-removal-laser-beersheba",
+  "/articles/microblading-course-guide": "/articles/microblading-course-syllabus-beersheba",
+  "/articles/permanent-makeup-guide": "/articles/pmu-brows-beersheba",
+  "/laser": "/laser-hair-removal",
+  "/shop/microblading-pigment": "/shop/קרם-פיגמנט-למיקרובליידינג",
+  "/shop/microblading-needles": "/shop/מחטים-למיקרובליידינג",
+  "/מיקרובליידינג": "/microblading",
+  "/product/מחטים-למיקרובליידינג": "/shop/מחטים-למיקרובליידינג",
+};
+
+function legacyRedirect(request: NextRequest) {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  let pathname = request.nextUrl.pathname;
+  try {
+    pathname = decodeURIComponent(pathname);
+  } catch {
+    return null;
+  }
+  const key = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  const destination = LEGACY_REDIRECTS[key];
+  if (!destination) return null;
+  const url = request.nextUrl.clone();
+  url.pathname = destination;
+  url.search = "";
+  return NextResponse.redirect(url, 308);
+}
+
 async function productRedirect(request: NextRequest) {
   const match = request.nextUrl.pathname.match(/^\/shop\/([^/]+)$/);
   if (!match || (request.method !== "GET" && request.method !== "HEAD")) return null;
@@ -53,6 +93,8 @@ async function productRedirect(request: NextRequest) {
 }
 
 export async function middleware(request: NextRequest) {
+  const legacy = legacyRedirect(request);
+  if (legacy) return legacy;
   const redirected = await productRedirect(request);
   if (redirected) return redirected;
   const response = NextResponse.next();
