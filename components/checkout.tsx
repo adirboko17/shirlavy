@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent, type InputHTMLAttributes } from "react";
 import { formatMoney, formatShippingPrice, isPickupZone, lineKey, storefrontLine, type CartLine, type Currency } from "@/lib/shop-model";
+import { pushEvent } from "@/lib/analytics";
 import { readCustomerDraft, useSite, writeCustomerDraft } from "@/lib/site";
 import { cartSubtotal } from "./cart-drawer";
 import { LegalLinks } from "./legal-controls";
@@ -171,7 +172,23 @@ export function CheckoutPage() {
         return;
       }
       if (!response.ok || !body?.ok || !body.orderNumber) { setReason(body?.reason || "ההזמנה לא נשמרה. הפרטים שלך נשארו כאן, ואפשר לנסות שוב."); return; }
-      setOrderNumber(String(body.orderNumber)); site.clearCart();
+      // Order completed without a payment redirect (e.g. zero-total): this
+      // thank-you path previously never fired a purchase event at all. Fire
+      // it here, before the cart is cleared, with the same event_id the
+      // server-side CAPI send uses for this order (Meta deduplicates).
+      const completedNumber = String(body.orderNumber);
+      try {
+        pushEvent("purchase", {
+          event_id: `order_${completedNumber}`,
+          transaction_id: completedNumber,
+          value: typeof body.total === "number" ? body.total : cartSubtotal(site.cart),
+          currency: typeof body.currency === "string" ? body.currency : "ILS",
+          content_ids: Array.from(new Set(site.cart.map((line) => line.productId).filter(Boolean))),
+          content_type: "product",
+          items: site.cart.map((line) => ({ item_id: line.productId || "", item_name: line.name, price: line.unitPrice, quantity: line.quantity })),
+        });
+      } catch { /* Measurement must never block the order confirmation. */ }
+      setOrderNumber(completedNumber); site.clearCart();
     } catch {
       setReason("לא התקבל אישור מהשרת. הפרטים נשמרו כאן; לפני ניסיון נוסף, בדקי אם התקבל אישור הזמנה.");
     } finally { if (!leaving) { submitting.current = false; setPending(false); } }
