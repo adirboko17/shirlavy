@@ -10,12 +10,14 @@ const slots = slotMap as Record<string, string>;
 export function Slot({
   id,
   placeholder,
+  alt,
   fit = "cover",
   priority = false,
   sizes = "(max-width: 760px) 100vw, 50vw",
 }: {
   id: string;
   placeholder?: string;
+  alt?: string;
   fit?: "cover" | "contain";
   priority?: boolean;
   sizes?: string;
@@ -43,7 +45,7 @@ export function Slot({
   return (
     <Image
       src={src}
-      alt=""
+      alt={alt ?? placeholder ?? ""}
       fill
       sizes={sizes}
       priority={priority}
