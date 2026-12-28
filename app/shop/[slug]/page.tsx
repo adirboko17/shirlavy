@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { ProductPage } from "@/components/product";
 import { findShopProduct, productPath } from "@/lib/shop-model";
+import { productSeo } from "@/lib/product-seo";
 import { loadShop } from "@/lib/storely";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbSchema, pageMetadata, truncateDescription } from "@/lib/seo";
@@ -20,10 +21,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { shop, product } = await loadProduct(slug);
   if (!product) return { title: "מוצר | SHIR LAVY" };
   const path = productPath(product, shop.products);
+  const seo = productSeo(product);
   return pageMetadata({
     path,
-    title: `${product.name} | SHIR LAVY`,
-    description: truncateDescription(`${product.name} מבית SHIR LAVY. ${product.short.trim()}`),
+    title: seo?.title ?? `${product.name} | SHIR LAVY`,
+    description: truncateDescription(seo?.description ?? `${product.name} מבית SHIR LAVY. ${product.short.trim()}`),
     image: product.images[0],
   });
 }
