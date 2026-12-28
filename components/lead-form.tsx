@@ -5,46 +5,11 @@ import Link from "next/link";
 import { waLink } from "@/lib/data";
 import { pushEvent } from "@/lib/analytics";
 import { LEAD_SERVICES } from "@/lib/service-pages";
+import { captureAttribution } from "@/lib/attribution";
 
 // CRM-ready: set NEXT_PUBLIC_LEAD_ENDPOINT to the CRM intake URL to also POST
 // leads server-side. Until then the form works through WhatsApp only.
 const LEAD_ENDPOINT = process.env.NEXT_PUBLIC_LEAD_ENDPOINT ?? "https://crm.shirlavy.co.il/api/leads";
-const ATTR_COOKIE = "sl_attr";
-const ATTR_MAX_AGE = 90 * 24 * 60 * 60;
-
-type Attribution = {
-  utm_source?: string;
-  utm_medium?: string;
-  utm_campaign?: string;
-  utm_term?: string;
-  utm_content?: string;
-  gclid?: string;
-  fbclid?: string;
-  ttclid?: string;
-  landing_path?: string;
-  referrer?: string;
-};
-
-function captureAttribution(): Attribution {
-  try {
-    const existing = document.cookie
-      .split("; ")
-      .find((row) => row.startsWith(`${ATTR_COOKIE}=`))
-      ?.slice(ATTR_COOKIE.length + 1);
-    if (existing) return JSON.parse(decodeURIComponent(existing)) as Attribution;
-    const params = new URLSearchParams(window.location.search);
-    const attr: Attribution = { landing_path: window.location.pathname };
-    for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid", "ttclid"] as const) {
-      const value = params.get(key);
-      if (value) attr[key] = value.slice(0, 200);
-    }
-    if (document.referrer) attr.referrer = document.referrer.slice(0, 200);
-    document.cookie = `${ATTR_COOKIE}=${encodeURIComponent(JSON.stringify(attr))}; path=/; max-age=${ATTR_MAX_AGE}; SameSite=Lax`;
-    return attr;
-  } catch {
-    return {};
-  }
-}
 
 export function LeadForm({ defaultService, heading = "השאירי פרטים, ונחזור אלייך.", intro = "מלאי שם וטלפון, ונכין עבורך הודעת וואטסאפ לשיר. בלי התחייבות." }: {
   defaultService: string;

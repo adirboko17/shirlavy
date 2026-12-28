@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { GTM_ID, pushDataLayer, pushEvent } from "@/lib/analytics";
+import { captureAttribution } from "@/lib/attribution";
 import { browserCookieChoice } from "@/lib/consent";
 
 const CONSENT_GRANTED = {
@@ -33,6 +34,13 @@ function applyConsent() {
 
 export function Analytics() {
   const pathname = usePathname();
+
+  // First-touch attribution snapshot (UTM / referrer / entry URL) on the
+  // first page the visitor lands on, so lead forms later in the visit can
+  // attach how she actually arrived. Runs once; capture is idempotent.
+  useEffect(() => {
+    captureAttribution();
+  }, []);
 
   useEffect(() => {
     const onPreferences = () => {
