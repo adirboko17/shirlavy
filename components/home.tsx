@@ -108,32 +108,14 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
       setVideoReady(true);
     };
     const cleanup = () => {
-      window.removeEventListener("load", onLoad);
       window.removeEventListener("pointerdown", start);
       window.removeEventListener("scroll", start);
       if (idleId && "cancelIdleCallback" in window) (window as unknown as { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(idleId);
       window.clearTimeout(timer);
     };
-    const onLoad = () => {
-      // Desktop keeps the previous behaviour (video shortly after load).
-      // On mobile the hero image is the LCP element: keep the 1.4MB video off
-      // the network until the browser is idle (or the user interacts), so it
-      // cannot compete with the LCP image on throttled connections.
-      if (window.matchMedia("(max-width: 759px)").matches) {
-        const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
-        if (ric) {
-          idleId = ric(start, { timeout: 4000 });
-        } else {
-          timer = window.setTimeout(start, 3000);
-        }
-        window.addEventListener("pointerdown", start, { once: true, passive: true });
-        window.addEventListener("scroll", start, { once: true, passive: true });
-      } else {
-        timer = window.setTimeout(start, 500);
-      }
-    };
-    if (document.readyState === "complete") onLoad();
-    else window.addEventListener("load", onLoad, { once: true });
+    // Shir (2026-12-28): no transition photo before the hero video.
+    // Start loading the video immediately so it is the first thing seen.
+    start();
     return cleanup;
   }, []);
 
@@ -217,7 +199,6 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
             {videoReady && videoSrc ? <source src={videoSrc} type="video/mp4" /> : null}
           </video>
           <div aria-hidden style={{ position: "absolute", inset: 0, zIndex: 1, background: shade }} />
-          {vOk !== true ? <div className="home-hero-fallback" aria-hidden><Slot id="home-hero-main" priority sizes="100vw" alt="שיר לביא, איפור קבוע לגבות בבאר שבע" /></div> : null}
           <div className="home-hero__copy" style={{ position: "absolute", inset: "auto 0 0 0", zIndex: 2, padding: "0 clamp(20px,4.5vw,64px) clamp(32px,6vh,64px)", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 24 }}>
             <h1 style={{ margin: 0, fontWeight: 200, fontSize: "clamp(42px,6.4vw,100px)", lineHeight: 0.94, letterSpacing: "-.045em", textWrap: "balance", color: "#fff" }}>
               שיר לביא. איפור קבוע, הסרת שיער בלייזר, מיצוק העור ואקדמיה בבאר שבע.
