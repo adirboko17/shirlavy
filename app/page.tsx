@@ -9,7 +9,7 @@ import { getInstagramWallData } from "@/lib/instagram";
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
-  title: "איפור קבוע לגבות בבאר שבע | שיר לביא אסתטיקה מתקדמת",
+  title: "שיר לביא | איפור קבוע, הסרת שיער בלייזר, מיצוק העור ואקדמיה בבאר שבע",
   description: "איפור קבוע לגבות, הסרת איפור קבוע בלייזר ואקדמיה מקצועית בבאר שבע. מיקרובליידינג, הצללת פודרה ושיטה משולבת בהתאמה אישית.",
   image: `${SITE_URL}/slots/home-hero-main.webp`,
 });
