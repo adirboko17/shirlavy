@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { quoteShop, type StoreLine } from "@/lib/storely";
+import { loadShop, quoteShop, stockBlockReason, type StoreLine } from "@/lib/storely";
 
 function linesOf(value: unknown): StoreLine[] | null {
   if (!Array.isArray(value)) return null;
@@ -26,6 +26,9 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   const lines = linesOf(body?.lines);
   if (!lines) return NextResponse.json({ ok: false, reason: "העגלה לא תקינה" }, { status: 400 });
+  const shop = await loadShop(request.headers.get("host"));
+  const stockBlock = stockBlockReason(shop, lines);
+  if (stockBlock) return NextResponse.json({ ok: false, reason: stockBlock }, { status: 400 });
   const quote = await quoteShop({
     hostHeader: request.headers.get("host"),
     lines,
