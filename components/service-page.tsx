@@ -95,7 +95,7 @@ export function ServicePage({ page }: { page: ServicePageData }) {
               ))}
             </div>
             {page.pricing.paragraphs.map((paragraph) => <p key={paragraph.slice(0, 24)} className="service-pricing__note">{paragraph}</p>)}
-            <div className="treatment-actions"><TreatmentCta href={wa}>למחיר מדויק ובדיקת התאמה</TreatmentCta></div>
+            <div className="treatment-actions"><TreatmentCta href={wa}>למחיר מדויק ובדיקת התאמה</TreatmentCta>{page.pricing.link ? <Link className="treatment-cta" href={page.pricing.link.href}>{page.pricing.link.text}<span aria-hidden="true">←</span></Link> : null}</div>
           </div>
         </section>
       ) : null}

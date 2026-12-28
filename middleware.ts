@@ -37,10 +37,12 @@ const PRODUCT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12
 // Keys are DECODED pathnames without a trailing slash; destinations are the
 // closest live pages in the current structure. /medical-aesthetics is not
 // here: it already redirects from its own page (PR #66).
+// Permanently removed services (Noam's decision, 2026-12-28): the business
+// has no lips service (PMU is brows only), so /lips answers 410 Gone instead
+// of redirecting to an unrelated page.
+const GONE_PATHS = new Set(["/lips"]);
+
 const LEGACY_REDIRECTS: Record<string, string> = {
-  // No lips service exists in the current structure (PMU is brows only);
-  // the closest current PMU page is /brows.
-  "/lips": "/brows",
   "/articles/microblading-needle-types": "/articles/how-to-choose-pmu-needles",
   "/articles/how-to-choose-microblading-needles": "/articles/how-to-choose-pmu-needles",
   "/articles/laser-hair-removal-guide": "/articles/laser-hair-removal-beersheba",
@@ -54,6 +56,19 @@ const LEGACY_REDIRECTS: Record<string, string> = {
   "/מיקרובליידינג": "/microblading",
   "/product/מחטים-למיקרובליידינג": "/shop/מחטים-למיקרובליידינג",
 };
+
+function goneResponse(request: NextRequest) {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  let pathname = request.nextUrl.pathname;
+  try {
+    pathname = decodeURIComponent(pathname);
+  } catch {
+    return null;
+  }
+  const key = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if (!GONE_PATHS.has(key)) return null;
+  return new NextResponse(null, { status: 410 });
+}
 
 function legacyRedirect(request: NextRequest) {
   if (request.method !== "GET" && request.method !== "HEAD") return null;
@@ -93,6 +108,8 @@ async function productRedirect(request: NextRequest) {
 }
 
 export async function middleware(request: NextRequest) {
+  const gone = goneResponse(request);
+  if (gone) return gone;
   const legacy = legacyRedirect(request);
   if (legacy) return legacy;
   const redirected = await productRedirect(request);

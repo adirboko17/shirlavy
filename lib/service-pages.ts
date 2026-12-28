@@ -23,7 +23,7 @@ export type ServicePageData = {
   benefits: { heading: string; items: readonly (readonly [string, string])[] };
   how: { heading: string; blocks: readonly (readonly [string, string])[] };
   process: { title: string; intro: string; items: readonly (readonly [string, string])[] };
-  pricing?: { heading: string; paragraphs: readonly string[]; options: readonly (readonly [string, string])[] };
+  pricing?: { heading: string; paragraphs: readonly string[]; options: readonly (readonly [string, string])[]; link?: { href: string; text: string } };
   gallery?: { heading: string; note: string; slots: readonly string[] };
   extra?: { id: string; label: string; heading: string; paragraphs: readonly string[]; linkHref: string; linkText: string; slots?: readonly string[] };
   faq: readonly { q: string; a: string }[];
@@ -109,6 +109,9 @@ export const LASER_PAGE: ServicePageData = {
       ["שלושה אזורים", "למי שרוצה לכסות כמה אזורים במפגש אחד."],
       ["גוף מלא", "הבחירה המקיפה, לטיפול בכל האזורים במפגש אחד."],
     ],
+    // Prices live only on the dedicated landing page (Noam's decision,
+    // 2026-12-28): this page links there instead of stating any price.
+    link: { href: "/laser-landing", text: "למחירון המלא של הסרת שיער בלייזר" },
   },
   faq: [
     { q: "כמה טיפולים נדרשים?", a: "אין מספר קבוע. לפי היצרן, בדרך כלל נדרשים מספר מפגשים — לרוב בין שניים לשישה — והמרווחים משתנים לפי האזור, גוון העור וסוג השיער. במודל הטיפול הבודד אינך מתחייבת מראש למספר מפגשים." },
