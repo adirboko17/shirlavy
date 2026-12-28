@@ -210,8 +210,15 @@ function variantsOf(value: unknown, fallbackPrice: number, options: ShopOption[]
     const id = text(row?.id, 80);
     const price = amount(row?.price) ?? fallbackPrice;
     if (!id || price < 0) continue;
-    const stockValue = row?.stock ?? row?.available;
-    const stockNumber = typeof stockValue === "number" ? stockValue : typeof stockValue === "string" ? Number(stockValue) : NaN;
+    const stockValue = row?.stock ?? row?.available ?? row?.quantity ?? row?.inventory_quantity;
+    const stockNumber =
+      typeof stockValue === "number"
+        ? stockValue
+        : typeof stockValue === "string"
+          ? Number(stockValue)
+          : stockValue === false
+            ? 0
+            : NaN;
     const tracked = row?.tracked !== false;
     const title = text(row?.title, 120);
     const image = httpsOrPath(row?.image);
@@ -220,7 +227,16 @@ function variantsOf(value: unknown, fallbackPrice: number, options: ShopOption[]
       title,
       sku: text(row?.sku, 80),
       price,
-      stock: tracked ? (Number.isFinite(stockNumber) ? stockNumber : 0) : null,
+      // A numeric quantity from Storely is authoritative even when the
+      // variant is flagged untracked: a variant whose quantity is 0 is out
+      // of stock and must not be orderable. Before this, `tracked: false`
+      // discarded the quantity and every variant rendered as orderable
+      // (stock: null), including variants with quantity 0 in Storely.
+      // The quantity may arrive under stock / available / quantity /
+      // inventory_quantity, or as a boolean available flag (false = 0).
+      // Only a variant with no quantity information at all stays untracked
+      // (stock: null); a tracked variant with no quantity fails closed at 0.
+      stock: Number.isFinite(stockNumber) ? stockNumber : tracked ? 0 : null,
       selected: selectedOf(row, title, options),
       ...(image.startsWith("https://") ? { image } : {}),
     });
@@ -374,6 +390,31 @@ export const loadShop = cache(async (hostHeader: string | null): Promise<ShopSna
   if (!hostname) return EMPTY_SHOP;
   return cachedShopSnapshot(hostname);
 });
+
+// Server-side stock gate for quote/order lines. Returns a customer-facing
+// reason when a line asks for more units of a variant than Storely has in
+// stock (a quantity of 0 blocks the line entirely), or null when every line
+// is orderable. Variants with stock: null are untracked in Storely and stay
+// orderable; variants missing from the snapshot are left to the Storely RPCs.
+export function stockBlockReason(shop: ShopSnapshot, lines: StoreLine[]): string | null {
+  const wanted = new Map<string, number>();
+  for (const line of lines) {
+    wanted.set(line.variantId, (wanted.get(line.variantId) ?? 0) + line.quantity);
+  }
+  for (const [variantId, quantity] of wanted) {
+    for (const product of shop.products) {
+      const variant = product.variants.find((item) => item.id === variantId);
+      if (!variant) continue;
+      if (variant.stock != null && quantity > variant.stock) {
+        return variant.stock === 0
+          ? `המוצר "${product.name}" אזל מהמלאי ולא ניתן להזמין אותו כרגע`
+          : `המוצר "${product.name}" זמין בכמות של ${variant.stock} יחידות בלבד`;
+      }
+      break;
+    }
+  }
+  return null;
+}
 
 export type StoreLine = { variantId: string; quantity: number; bundle?: boolean; bundleQty?: number };
 

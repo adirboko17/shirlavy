@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { beginPayment, loadShop, quoteShop, type StoreLine } from "@/lib/storely";
+import { beginPayment, loadShop, quoteShop, stockBlockReason, type StoreLine } from "@/lib/storely";
 import { isPickupZone } from "@/lib/shop-model";
 import { allowsAnalytics, CONSENT_COOKIE } from "@/lib/consent";
 import { createVisitorKey, validVisitorKey, VISITOR_COOKIE, visitorCookieOptions } from "@/lib/visitor";
@@ -52,6 +52,8 @@ export async function POST(request: Request) {
   }
 
   const shop = await loadShop(request.headers.get("host"));
+  const stockBlock = stockBlockReason(shop, lines);
+  if (stockBlock) return NextResponse.json({ ok: false, reason: stockBlock }, { status: 400 });
   const choice = shop.shipping.find((method) => method.name === shippingName);
   if (!choice) return NextResponse.json({ ok: false, reason: "אפשרות המשלוח לא זמינה" }, { status: 400 });
   if (!isPickupZone(choice.zone) && !street) {

@@ -192,7 +192,7 @@ export function useSite() {
 
 export function productLine(product: ShopProduct, variantId: string, packs = 1, bundleQty?: number): CartLine | null {
   const variant = product.variants.find((item) => item.id === variantId) ?? product.variants[0];
-  if (!variant) return null;
+  if (!variant || variant.stock === 0) return null;
   const bundle = bundleQty ? product.bundles.find((item) => item.qty === bundleQty) : undefined;
   const quantity = bundle ? bundle.qty * packs : packs;
   return {
