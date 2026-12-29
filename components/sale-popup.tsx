@@ -94,8 +94,8 @@ export function SalePopup() {
         <a href="/shop" aria-label="למבצע סוף השנה בחנות" style={{ display: "block" }}>
           <img
             src="/slots/sale-popup-2026.webp"
-            alt="מבצע סוף שנה: 50% הנחה על המוצר השני, למשך 48 שעות בלבד, בתוקף עד 31.12.26"
-            width={1080}
+            alt="מבצע סוף שנה: 25% הנחה בקניית שני מוצרים על מגוון מוצרים, למשך 48 שעות בלבד, בתוקף עד 31.12.26"
+            width={1072}
             height={1920}
             style={{ display: "block", width: "100%", height: "auto", maxHeight: "88svh", objectFit: "contain", borderRadius: 18 }}
           />
