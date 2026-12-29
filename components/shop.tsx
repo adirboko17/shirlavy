@@ -6,6 +6,7 @@ import { SHOP_INTRO, SHOP_INTRO_SECOND } from "@/lib/content";
 import { useSite } from "@/lib/site";
 import { ProductCard } from "./product-card";
 import { CommerceIcon } from "./commerce-icon";
+import { SaleBanner } from "./sale-banner";
 
 export function ShopPage() {
   const { products, shop } = useSite();
@@ -22,6 +23,7 @@ export function ShopPage() {
   });
 
   return <div className="commerce shop-page">
+    <SaleBanner />
     <section className="shop-intro">
       <div className="commerce-container shop-intro__inner">
         <div>

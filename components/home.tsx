@@ -14,6 +14,7 @@ import { HOME_FAQ } from "@/lib/faq";
 import type { InstagramWallData } from "@/lib/instagram";
 import { INSTAGRAM_HANDLE, INSTAGRAM_PROFILE_URL } from "@/lib/data";
 import { ResponsiveCarousel, ResultPhotoCard, Slot } from "./ui";
+import { SaleBanner } from "./sale-banner";
 
 const TREATMENTS = [
   ["01", "מיקרובליידינג", "MICROBLADING", "הדמיית שיער בגבות בטכניקה טבעית, בכיוון צמיחת השערה.", "/microblading"],
@@ -244,6 +245,8 @@ export function HomePage({ instagram }: { instagram: InstagramWallData }) {
           ) : null}
         </div>
       </section>
+
+      <SaleBanner />
 
       <section className="home-results">
         <div style={{ maxWidth: 1240, margin: "0 auto", display: "flex", flexDirection: "column", gap: "clamp(28px,4vw,48px)" }}>

@@ -13,6 +13,7 @@ import dynamic from "next/dynamic";
 // load their code lazily so it stays out of the initial bundle on every page.
 const CartDrawer = dynamic(() => import("./cart-drawer").then((m) => m.CartDrawer), { ssr: false });
 const StorePopups = dynamic(() => import("./store-popups").then((m) => m.StorePopups), { ssr: false });
+const SalePopup = dynamic(() => import("./sale-popup").then((m) => m.SalePopup), { ssr: false });
 import { Socials } from "./ui";
 import { LegalLinks } from "./legal-controls";
 
@@ -241,6 +242,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
       <CartDrawer />
       <StorePopups />
+      <SalePopup />
 
       {!wide ? (
         <MobileMenu
