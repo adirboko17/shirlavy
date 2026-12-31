@@ -6,7 +6,7 @@ export function SaleBanner() {
       <Link href="/shop" aria-label="מבצע סוף שנה בחנות: 25% הנחה בקניית שני מוצרים" style={{ display: "block" }}>
         <img
           src="/slots/sale-banner-2026.webp"
-          alt="מבצע סוף שנה: 25% הנחה בקניית שני מוצרים על מגוון מוצרים, למשך 48 שעות בלבד, בתוקף עד 31.12.26"
+          alt="מבצע סוף שנה: 25% הנחה בקניית שני מוצרים על מגוון מוצרים, למשך 48 שעות בלבד, בתוקף עד 3.1.27"
           width={2480}
           height={992}
           style={{ display: "block", width: "100%", height: "auto", borderRadius: 16 }}
